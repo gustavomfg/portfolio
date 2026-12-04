@@ -61,11 +61,11 @@ describe("CommandPalette", () => {
     render(<CommandPalette />);
 
     openCommandPalette();
-    await user.type(await screen.findByRole("combobox"), "spring boot");
+    await user.type(await screen.findByRole("combobox"), "mediapipe");
     await user.keyboard("{Enter}");
 
     expect(listener).toHaveBeenCalledTimes(1);
-    expect((listener.mock.calls[0][0] as CustomEvent).detail).toEqual({ key: "atlas" });
+    expect((listener.mock.calls[0][0] as CustomEvent).detail).toEqual({ key: "gesture" });
     window.removeEventListener(OPEN_PROJECT_EVENT, listener);
   });
 

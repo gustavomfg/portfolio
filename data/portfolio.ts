@@ -8,9 +8,9 @@ export const NAV_ITEMS = [
 
 export const TECHNICAL_PROFILE = [
   { label: "Formação", value: "ADS · UniFil (2025–2028)" },
-  { label: "Rust", value: "NOCT, PULS e o motor do FRX" },
-  { label: "Java", value: "Saturn em Java puro · API do ATLS em Spring Boot" },
-  { label: "TypeScript", value: "Frontend do ATLS, interface do FRX e este portfólio" },
+  { label: "Rust", value: "NOCT e o BATTY" },
+  { label: "Java", value: "Ultron, um agente pessoal de IA" },
+  { label: "Python", value: "Controle do computador por gestos" },
   { label: "Linux", value: "UMBRA em QML e GLSL, integrado ao greetd e ao PAM" },
   { label: "Certificação", value: "Fundamentos do GitHub · DataCamp (2026)" },
 ] as const satisfies readonly TechnicalProfileItem[];
@@ -45,83 +45,7 @@ export const PROJECTS = [
     accent: "violet",
   },
   {
-    id: "03",
-    key: "frx",
-    name: "FRX",
-    role: "Conserto de hardware em laptops Linux",
-    status: "v0.5 · versão inicial",
-    description:
-      "Hardware Fixer: app desktop que identifica o modelo do laptop, busca na Arch Wiki as correções de Wi-Fi, áudio, touchpad, suspensão e firmware e mostra a mudança exata em /etc antes de aplicar, com backup e desfazer.",
-    tags: ["Tauri", "Rust", "React", "TypeScript"],
-    image: "/frx/hardware-dashboard.webp",
-    imageAlt: "Hardware Fixer em um ThinkPad X1 Carbon mostrando os cinco sintomas e uma correção de áudio da Arch Wiki com o botão Aplicar correção (dados de exemplo).",
-    problem:
-      "Aplicar no próprio laptop uma correção documentada na Arch Wiki sem copiar comandos às cegas: saber o que muda no sistema, por quê, e conseguir voltar atrás.",
-    highlights: [
-      "Identificação do modelo pelo DMI, sem privilégios e sem ler número de série ou UUID",
-      "Busca na Arch Wiki pela API MediaWiki, aceitando a página só quando os números do modelo batem",
-      "Parser estrito: reconhece apenas opções de módulo e parâmetros do kernel inequívocos",
-      "O app nunca roda sudo: prepara o arquivo, mostra o comando e confere o hash do resultado em /etc",
-      "Escrita restrita a uma allowlist fechada, com backup e desfazer para cada correção",
-      "Pacotes AppImage, .deb e .rpm publicados por CI, além de um pacote nativo para Arch",
-    ],
-    links: [
-      {
-        label: "Ver código-fonte",
-        href: "https://github.com/gustavomfg/FRX",
-        type: "source",
-      },
-    ],
-    accent: "cyan",
-  },
-  {
-    id: "04",
-    key: "atlas",
-    name: "ATLS",
-    role: "Mapa navegável do contexto de um projeto",
-    status: "Em desenvolvimento · full stack",
-    description:
-      "Project Space que conecta documentos, componentes, decisões, pull requests e releases em um mapa navegável. O frontend em Next.js consome uma API em Java com Spring Boot e PostgreSQL.",
-    tags: ["Java", "Spring Boot", "PostgreSQL", "Next.js"],
-    image: "/atls/project-graph.webp",
-    imageAlt: "Project Graph do ATLS em pixel art, com o Checkout Service em foco, suas relações, o Inspector ao lado e a linha do tempo na base.",
-    problem:
-      "Reconstruir o contexto de um projeto (por que uma decisão foi tomada, que mudança alterou a arquitetura, em qual release ela chegou) quando esse conhecimento está espalhado entre repositórios, documentos e conversas.",
-    highlights: [
-      "API em Java 21 e Spring Boot com PostgreSQL, organizada em pacotes por domínio",
-      "Login com GitHub liberado só para contas aprovadas por um administrador",
-      "Sincronização de pull requests e releases do GitHub em modo de leitura",
-      "Project Graph com regiões, filtros por tipo e uma linha do tempo que redesenha o mapa",
-      "Trilhas guiadas, foco compartilhável pela URL e navegação por teclado",
-      "Testes unitários e de ponta a ponta com um servidor OAuth falso do GitHub",
-    ],
-    accent: "blue",
-  },
-  {
-    id: "05",
-    key: "saturn",
-    name: "Saturn",
-    role: "Simulação gravitacional em Java",
-    status: "Java puro · sem dependências",
-    description:
-      "Simulação de Saturno, de 15 das suas luas e dos anéis com dados reais de massa, raio, distância e estrutura dos anéis. Feita em Java com Swing e Java2D, sem bibliotecas externas.",
-    tags: ["Java", "Swing", "Java2D", "Simulação"],
-    image: "/saturn/vista-padrao.webp",
-    imageAlt: "Saturno inclinado a 22 graus com a sombra do planeta nos anéis, as luas Mimas e Encélado em órbita e os painéis com o tempo simulado e os dados do planeta.",
-    problem:
-      "Construir do zero, em Java, a física e o renderizador de uma simulação: manter as órbitas estáveis por muito tempo simulado e desenhar planeta e anéis por pixel em tempo real.",
-    highlights: [
-      "Gravitação N-corpos com integrador leapfrog: desvio de energia de ~2e-12 em 16 dias simulados",
-      "16.384 partículas de anel que mostram onde uma lua perturba a órbita original",
-      "Ray tracing por pixel do planeta achatado e dos anéis, com sombras nos dois sentidos e eclipses das luas",
-      "Perfil real dos anéis, com a Divisão de Cassini, as falhas de Encke e Keeler, spokes e rotação kepleriana",
-      "Física e renderização em paralelo, com testes automáticos de física e de desempenho",
-      "Câmera com zoom, inclinação e foco em um corpo; o botão direito cria uma lua nova",
-    ],
-    accent: "blue",
-  },
-  {
-    id: "06",
+    id: "02",
     key: "greeter",
     name: "UMBRA",
     role: "Tela de login Wayland para Linux",
@@ -150,30 +74,73 @@ export const PROJECTS = [
     ],
     accent: "violet",
   },
+  {
+    id: "03",
+    key: "ultron",
+    name: "Ultron",
+    role: "Agente pessoal de IA em Java",
+    status: "Protótipo · em desenvolvimento",
+    description:
+      "Agente pessoal com memória e personalidade próprias, que usa modelos pelo OpenRouter e vive no meu Linux. Pode abrir aplicativos, ler arquivos e rodar comandos, mas só depois que eu permito.",
+    tags: ["Java", "SQLite", "OpenRouter", "Quickshell", "Linux"],
+    problem:
+      "Dar a um agente a capacidade de agir no computador sem entregar a ele o computador: toda ação precisa de permissão e roda isolada.",
+    highlights: [
+      "Memória em SQLite: o modelo resume as conversas em memórias curtas sobre mim, o mundo e ele mesmo",
+      "Reflexão periódica com histórico de versões que pode ser revertido",
+      "Cada ação passa por um pedido de permissão com o comando exato; sem resposta, é negada",
+      "Comandos isolados com bubblewrap e Landlock, com as credenciais fora do alcance",
+      "Interface em Quickshell com shader próprio: um ícone discreto no canto e uma janela",
+    ],
+    links: [
+      {
+        label: "Ver código-fonte",
+        href: "https://github.com/gustavomfg/prototype-u01",
+        type: "source",
+      },
+    ],
+    accent: "cyan",
+  },
+  {
+    id: "04",
+    key: "gesture",
+    name: "Controle por gestos",
+    role: "O computador controlado pela mão, via webcam",
+    status: "Protótipo · só no meu PC",
+    description:
+      "Mouse, troca de workspace e digitação com as mãos, no Hyprland. O MediaPipe rastreia os dedos e o programa envia os eventos por um mouse e um teclado virtuais.",
+    tags: ["Python", "MediaPipe", "uinput", "Hyprland"],
+    problem:
+      "Usar o computador sem encostar nele, sem que um movimento qualquer da mão vire um clique ou uma tecla por engano.",
+    highlights: [
+      "Indicador move o cursor; pinça com o polegar clica e arrasta, pinça com o médio abre o clique direito",
+      "Mão aberta deslizando para os lados troca de workspace ou de aba",
+      "Teclado virtual na tela, digitando ao juntar os dedos ou ao parar sobre a tecla",
+      "Começa desarmado: nada é enviado antes de apertar espaço, e o punho fechado pausa",
+      "Entrada por /dev/uinput, para funcionar em Wayland",
+    ],
+    accent: "blue",
+  },
 ] as const satisfies readonly Project[];
 
-/** Reading order of the projects section; PULS has its own showcase outside PROJECTS. */
-export const PROJECT_CHAPTERS: readonly { id: string; name: string; anchor: string }[] = [
-  { id: "01", name: "NOCT", anchor: "projeto-studio" },
-  { id: "02", name: "PULS", anchor: "sysmon" },
-  ...PROJECTS.slice(1).map((project) => ({
-    id: project.id,
-    name: project.name,
-    anchor: `projeto-${project.key}`,
-  })),
-];
+/** Reading order of the projects section. */
+export const PROJECT_CHAPTERS: readonly { id: string; name: string; anchor: string }[] = PROJECTS.map((project) => ({
+  id: project.id,
+  name: project.name,
+  anchor: `projeto-${project.key}`,
+}));
 
 export const STACK = [
   "Rust",
   "Java",
-  "Spring Boot",
+  "Python",
   "TypeScript",
-  "React",
-  "Next.js",
   "Tauri",
   "Leptos",
-  "PostgreSQL",
   "SQLite",
   "QML · GLSL",
+  "MediaPipe",
+  "React",
+  "Next.js",
   "Linux",
 ] as const;

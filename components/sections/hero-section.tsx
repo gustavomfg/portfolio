@@ -9,7 +9,7 @@ import VariableProximity from "@/components/react-bits/VariableProximity";
 import { HeroLanyardShell } from "@/components/sections/hero-lanyard-shell";
 import { PROJECT_CHAPTERS } from "@/data/portfolio";
 
-const CRAFT = ["ferramentas de sistema", "apps desktop", "APIs em Java", "ferramentas para Linux"];
+const CRAFT = ["ferramentas de sistema", "apps desktop", "agentes em Java", "ferramentas para Linux"];
 const STAR_COLORS = ["#c6b3ff", "#9167ff", "#5d8aff", "#f4f2f8"];
 
 export function HeroSection() {
