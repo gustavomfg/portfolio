@@ -28,7 +28,7 @@ describe("portfolio data", () => {
   it("publishes the source links of the public repositories", () => {
     const expectedRepositories = {
       studio: "https://github.com/gustavomfg/NOCT",
-      frx: "https://github.com/gustavomfg/FRX",
+      ultron: "https://github.com/gustavomfg/prototype-u01",
       greeter: "https://github.com/gustavomfg/UMBRA",
     } as const;
 
@@ -44,7 +44,7 @@ describe("portfolio data", () => {
   });
 
   it("keeps projects with private or unpublished repositories without links", () => {
-    for (const projectKey of ["atlas", "saturn"]) {
+    for (const projectKey of ["gesture"]) {
       const project = projects.find((item) => item.key === projectKey);
 
       expect(project).toBeDefined();

@@ -51,14 +51,12 @@ function buildCommands(batPetHidden: boolean): PaletteCommand[] {
         .filter((link) => link.type === "source")
         .map((link) => ({ name: project.name, href: link.href, tags: project.tags })),
     ),
-    { name: "PULS", href: "https://github.com/gustavomfg/PULS", tags: ["Rust", "Ratatui"] },
   ];
 
   return [
     { id: "nav-inicio", group: "Navegar", label: "Início", icon: ArrowRight, keywords: ["topo", "home"], action: { kind: "anchor", target: "inicio" } },
     { id: "nav-projetos", group: "Navegar", label: "Projetos", icon: ArrowRight, keywords: ["trabalhos", "portfolio"], action: { kind: "anchor", target: "projetos" } },
-    { id: "nav-studio", group: "Navegar", label: "NOCT", hint: "Projeto principal", icon: ArrowRight, keywords: ["electron", "ia", "ai"], action: { kind: "anchor", target: "projeto-studio" } },
-    { id: "nav-sysmon", group: "Navegar", label: "PULS", hint: "Monitor de sistema em Rust", icon: ArrowRight, keywords: ["rust", "terminal", "tui"], action: { kind: "anchor", target: "sysmon" } },
+    { id: "nav-studio", group: "Navegar", label: "NOCT", hint: "Projeto principal", icon: ArrowRight, keywords: ["rust", "ia", "ai"], action: { kind: "anchor", target: "projeto-studio" } },
     { id: "nav-perfil", group: "Navegar", label: "Perfil", icon: ArrowRight, keywords: ["sobre", "formacao", "java"], action: { kind: "anchor", target: "perfil" } },
     { id: "nav-contato", group: "Navegar", label: "Contato", icon: ArrowRight, keywords: ["email", "falar"], action: { kind: "anchor", target: "contato" } },
     ...studies.map((project): PaletteCommand => ({

@@ -7,7 +7,7 @@ import { siteUrl } from "@/app/site-config";
 
 const title = "Gustavo Maquias — Desenvolvedor Rust e Java";
 const description =
-  "Portfólio de Gustavo Maquias, estudante de Análise e Desenvolvimento de Sistemas na UniFil e desenvolvedor Rust e Java de ferramentas de sistema, apps desktop e APIs, com Linux no dia a dia.";
+  "Portfólio de Gustavo Maquias, estudante de Análise e Desenvolvimento de Sistemas na UniFil e desenvolvedor Rust e Java de ferramentas de sistema, apps desktop e agentes, com Linux no dia a dia.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,

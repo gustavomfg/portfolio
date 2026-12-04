@@ -86,7 +86,7 @@ test("navegação, diálogo e acessibilidade no desktop", async ({ page }, testI
   const studioVersion = page.locator(".studio-feature-heading > span").nth(1);
   await expect(studioVersion).toBeVisible();
   await expect(studioVersion).toHaveText(/Rust/);
-  await expect(page.getByRole("heading", { name: "PULS", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ultron", exact: true })).toBeVisible();
 
   const projectTrigger = page.locator(".project-sheet").first().getByRole("button", {
     name: /Abrir detalhes de/,
@@ -176,60 +176,6 @@ test("menu móvel, links e reduced motion", async ({ page }, testInfo) => {
   expect(accessibility.violations).toEqual([]);
 });
 
-test("carousel navega por setas, tabs e mantém imagens acessíveis", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-chromium");
-  await page.setViewportSize({ width: 1000, height: 900 });
-  await page.goto("/");
-
-  const carousel = page.locator(".depth-carousel-shell");
-  await expect(page.getByRole("heading", { name: "PULS", exact: true })).toBeVisible();
-  await carousel.scrollIntoViewIfNeeded();
-  await expect(carousel.locator(".depth-carousel__img")).toHaveCount(2);
-  await expect(carousel.locator(".depth-carousel__img").first()).toHaveAttribute("loading", "lazy");
-
-  const position = carousel.locator(".depth-carousel__position");
-  await expect(position).toHaveText("01 / 02");
-  await carousel.getByRole("button", { name: "Próxima evidência" }).click();
-  await expect(position).toHaveText("02 / 02");
-  await expect(carousel.locator('.depth-carousel__card').nth(1)).toHaveAttribute("aria-hidden", "false");
-  await expect(carousel.locator('button[role="tab"][aria-selected="true"]')).toHaveAttribute(
-    "aria-label",
-    "Mostrar 02 / Pulse V2",
-  );
-
-  await carousel.locator('button[role="tab"][aria-label="Mostrar 01 / System Monitor"]').click();
-  await expect(position).toHaveText("01 / 02");
-  await carousel.getByRole("button", { name: "Evidência anterior" }).click();
-  await expect(position).toHaveText("02 / 02");
-});
-
-test("carousel respeita reduced motion", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-chromium");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-
-  const carousel = page.locator(".depth-carousel-shell");
-  await carousel.scrollIntoViewIfNeeded();
-  await expect.poll(() => page.evaluate(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  )).toBe(true);
-
-  const cardMotion = await carousel.locator(".depth-carousel__card").first().evaluate((card) => {
-    const styles = getComputedStyle(card);
-    return {
-      transitionProperty: styles.transitionProperty,
-      animationName: styles.animationName,
-      willChange: styles.willChange,
-    };
-  });
-  expect(cardMotion.transitionProperty).toBe("none");
-  expect(cardMotion.animationName).toBe("none");
-  expect(cardMotion.willChange).toBe("auto");
-
-  await carousel.getByRole("button", { name: "Próxima evidência" }).click();
-  await expect(carousel.locator(".depth-carousel__position")).toHaveText("02 / 02");
-});
-
 test("hero monta a cena 3D na primeira viewport", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-chromium");
   await page.goto("/");
@@ -278,23 +224,6 @@ test("hero retoma o canvas após sair e voltar do viewport", async ({ page }, te
   await expect(canvas).toBeVisible({ timeout: 5_000 });
   await expect(stage).toHaveAttribute("data-lanyard-state", "ready");
   await expect.poll(() => canvas.count()).toBe(1);
-});
-
-test("carousel permanece utilizável quando imagens falham", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-chromium");
-  await page.route("**/_next/image**", (route) => route.abort());
-  await page.route("**/sysmon/**", (route) => route.abort());
-  await page.goto("/");
-
-  const carousel = page.locator(".depth-carousel-shell");
-  await carousel.scrollIntoViewIfNeeded();
-  await expect(carousel.locator(".depth-carousel__img")).toHaveCount(2);
-  await expect(carousel.locator(".depth-carousel__img").first()).toHaveAttribute(
-    "alt",
-    /Dashboard do PULS/,
-  );
-  await carousel.getByRole("button", { name: "Próxima evidência" }).click();
-  await expect(carousel.locator(".depth-carousel__position")).toHaveText("02 / 02");
 });
 
 test("contato expõe links e navegação ativa", async ({ page }, testInfo) => {
@@ -360,7 +289,7 @@ test("limites responsivos mantêm superfícies principais contidas", async ({ pa
 
     const dimensions = await page.evaluate(() => ({
       innerWidth: window.innerWidth,
-      regions: Array.from(document.querySelectorAll(".hero-x, .depth-carousel-shell, #contato, .contact-links")).map((element) => {
+      regions: Array.from(document.querySelectorAll(".hero-x, #contato, .contact-links")).map((element) => {
         const rect = element.getBoundingClientRect();
         return { left: rect.left, right: rect.right };
       }),

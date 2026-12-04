@@ -1,6 +1,5 @@
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { Reveal } from "@/components/animations/reveal";
-import { SysmonDepthShowcase } from "@/components/sections/depth-carousel";
 import { NocturneStudioEvidence } from "@/components/sections/nocturne-studio-evidence";
 import { ProjectExplorer } from "@/components/sections/project-explorer";
 import { ProjectStack } from "@/components/sections/project-stack";
@@ -77,24 +76,20 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 </article>
                 <article className="studio-evidence-group">
                   <p className="studio-evidence-group-label">03 / Estado atual</p>
-                  <h4>Migração em fases, registrada em ADR</h4>
+                  <h4>Pré-lançamento 0.1.0 publicado</h4>
                   <p>
-                    Fundação, persistência e o chat com o OpenRouter estão prontos; outros provedores e o loop de ferramentas ainda estão sendo portados. A versão anterior, em Electron e TypeScript, chegou à v1.0.5 e segue preservada em uma tag do repositório.
+                    Há instaladores para Linux, Windows e macOS, e Revisar, Construir e Documentar ganharam agentes próprios. Hoje o chat usa o OpenRouter. A versão anterior, em Electron e TypeScript, segue preservada em uma tag do repositório.
                   </p>
                 </article>
               </div>
             </details>
           </Reveal>
-
-          <section className="priority-secondary" id="sysmon" aria-labelledby="sysmon-title">
-            <SysmonDepthShowcase />
-          </section>
         </div>
 
         <section className="project-deck-section" aria-labelledby="other-projects-title">
           <div className="index-heading section-shell">
             <h3 id="other-projects-title">Outros projetos</h3>
-            <p>Uma ferramenta de hardware para Linux, uma aplicação full stack em Java, uma simulação física e a tela de login do meu sistema</p>
+            <p>A tela de login do meu sistema, um agente pessoal em Java e o controle do computador pela mão</p>
           </div>
           <ProjectStack entries={stackEntries} />
         </section>
