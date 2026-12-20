@@ -1,0 +1,220 @@
+---
+/*
+ * Ilustração da interface do Lume em painéis de vidro. Os textos vêm da captura real
+ * (docs/images do repositório NOCT). Na camada de efeitos, os painéis se montam com o scroll.
+ */
+---
+
+<div class="lume wrap" data-scene="lume">
+  <div class="lume__stage" data-lume-stage aria-hidden="true">
+    <div class="lume__glow"></div>
+
+    <div class="glass lume__side" data-panel="side">
+      <p class="lume__brand">NOCT</p>
+      <p class="lume__label">Projetos</p>
+      <ul>
+        <li class="is-active"><b>noct</b><span>~/noct</span></li>
+        <li><b>site</b><span>~/site</span></li>
+        <li><b>api-gateway</b><span>~/api-gateway</span></li>
+      </ul>
+      <p class="lume__key"><i></i>OpenRouter · chave no cofre</p>
+    </div>
+
+    <div class="glass lume__main" data-panel="main">
+      <div class="lume__tabs" data-panel="tabs">
+        <span class="is-active">Revisar</span><span>Construir</span><span>Documentar</span>
+      </div>
+      <p class="lume__ask" data-panel="ask">Me dê uma visão geral do projeto.</p>
+      <div class="lume__answer" data-panel="answer">
+        <p class="lume__h">Visão geral</p>
+        <p>O projeto é um workspace em <b>Rust</b>: o shell usa Tauri 2 e a interface é Leptos compilado para WebAssembly.</p>
+        <p class="lume__quote">As alterações propostas ficam pendentes até você aprovar cada uma em Construir.</p>
+      </div>
+      <div class="glass lume__composer" data-panel="composer">Pergunte sobre noct…</div>
+    </div>
+  </div>
+  <p class="small lume__note">Ilustração montada a partir da tela real. O nome NOCT ainda aparece no app.</p>
+</div>
+
+<style>
+  .lume__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(180px, 0.32fr) 1fr;
+    gap: 14px;
+    padding: clamp(14px, 2.5vw, 28px);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(120% 90% at 85% 0%, rgba(203, 166, 247, 0.28), transparent 60%),
+      radial-gradient(90% 80% at 0% 100%, rgba(116, 199, 236, 0.16), transparent 60%),
+      linear-gradient(160deg, #1e1e2e, #14141f);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    min-height: clamp(420px, 56vw, 640px);
+    font-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
+  }
+
+  .lume__glow {
+    position: absolute;
+    inset: auto -10% -40% 30%;
+    height: 70%;
+    background: radial-gradient(closest-side, rgba(245, 194, 231, 0.18), transparent);
+    pointer-events: none;
+  }
+
+  .glass {
+    position: relative;
+    border-radius: var(--r-md);
+    border: 1px solid rgba(205, 214, 244, 0.12);
+    background: linear-gradient(160deg, rgba(49, 50, 68, 0.62), rgba(30, 30, 46, 0.5));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 24px 60px -30px rgba(0, 0, 0, 0.7);
+  }
+
+  .lume__side {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 14px;
+  }
+
+  .lume__brand {
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    font-size: 0.8em;
+    padding-inline: 8px;
+  }
+
+  .lume__label {
+    color: var(--muted);
+    padding: 8px 8px 0;
+  }
+
+  .lume__side ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .lume__side li {
+    display: grid;
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+
+  .lume__side li span {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+
+  .lume__side li.is-active {
+    background: rgba(203, 166, 247, 0.16);
+  }
+
+  .lume__side li.is-active b {
+    color: var(--mauve);
+  }
+
+  .lume__key {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    color: var(--subtext);
+    font-size: 0.85em;
+  }
+
+  .lume__key i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .lume__main {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 18px;
+    padding: 16px clamp(16px, 4vw, 56px) 18px;
+  }
+
+  .lume__tabs {
+    justify-self: center;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: rgba(17, 17, 27, 0.5);
+  }
+
+  .lume__tabs span {
+    padding: 6px 14px;
+    border-radius: 10px;
+    color: var(--muted);
+  }
+
+  .lume__tabs .is-active {
+    background: rgba(205, 214, 244, 0.08);
+    color: var(--text);
+  }
+
+  .lume__ask {
+    justify-self: end;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(137, 101, 201, 0.35);
+    border: 1px solid rgba(203, 166, 247, 0.35);
+  }
+
+  .lume__answer {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    color: var(--subtext);
+    max-width: 58ch;
+  }
+
+  .lume__answer b {
+    color: var(--text);
+  }
+
+  .lume__h {
+    color: var(--text);
+    font-weight: 650;
+    font-size: 1.2em;
+  }
+
+  .lume__quote {
+    border-left: 2px solid var(--line-2);
+    padding-left: 12px;
+    color: var(--muted);
+  }
+
+  .lume__composer {
+    padding: 16px;
+    color: var(--muted);
+  }
+
+  .lume__note {
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .lume__stage {
+      grid-template-columns: 1fr;
+    }
+
+    .lume__side {
+      display: none;
+    }
+  }
+</style>

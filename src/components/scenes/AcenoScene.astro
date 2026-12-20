@@ -1,0 +1,180 @@
+---
+/*
+ * Os 21 pontos que o MediaPipe acompanha em cada mão, ligados como no modelo de mão dele.
+ * Os ossos são linhas horizontais giradas até o lugar: desenhá-los é só um scaleX (transform).
+ * O vídeo real fica para o Gustavo gravar (só as mãos, sem rosto).
+ */
+import MediaFrame from "../MediaFrame.astro";
+import { media } from "../../content/media";
+
+// mão direita aberta, palma para a câmera (coordenadas num quadro 400×400)
+const points: readonly [number, number][] = [
+  [200, 362],
+  [152, 334], [117, 298], [93, 264], [72, 233],
+  [166, 242], [156, 182], [151, 142], [147, 106],
+  [201, 234], [199, 166], [198, 121], [197, 82],
+  [234, 242], [241, 182], [245, 142], [248, 109],
+  [263, 260], [280, 214], [290, 184], [299, 156],
+];
+
+const connections: readonly [number, number][] = [
+  [0, 1], [1, 2], [2, 3], [3, 4],
+  [0, 5], [5, 6], [6, 7], [7, 8],
+  [5, 9], [9, 10], [10, 11], [11, 12],
+  [9, 13], [13, 14], [14, 15], [15, 16],
+  [13, 17], [17, 18], [18, 19], [19, 20],
+  [0, 17],
+];
+
+const bones = connections.map(([a, b], i) => {
+  const [x1, y1] = points[a]!;
+  const [x2, y2] = points[b]!;
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  return { x1, y1, length, angle, i };
+});
+
+const gestures = [
+  { g: "Indicador estendido", a: "move o cursor" },
+  { g: "Polegar + indicador", a: "clique e arrasto" },
+  { g: "Polegar + médio", a: "clique direito" },
+  { g: "Mão aberta, de lado", a: "troca de área de trabalho" },
+  { g: "Punho fechado", a: "pausa" },
+] as const;
+---
+
+<div class="aceno wrap" data-scene="aceno">
+  <div class="aceno__track" data-aceno-track>
+    <div class="aceno__sticky">
+      <div class="aceno__grid">
+        <div class="aceno__stage">
+          <MediaFrame media={media.acenoVideo} ratio="4 / 3" />
+          <svg class="aceno__hand" viewBox="0 0 400 400" role="img" aria-label="Os 21 pontos da mão ligados por linhas, como o MediaPipe os desenha.">
+            <g class="aceno__bones">
+              {
+                bones.map((bone) => (
+                  <g transform={`translate(${bone.x1} ${bone.y1}) rotate(${bone.angle.toFixed(2)})`}>
+                    <line class="bone" data-bone x1="0" y1="0" x2={bone.length.toFixed(2)} y2="0" style={`--i:${bone.i}`} />
+                  </g>
+                ))
+              }
+            </g>
+            <g class="aceno__points">
+              {
+                points.map(([x, y], i) => (
+                  <circle class:list={["joint", (i === 4 || i === 8) && "joint--tip"]} data-joint cx={x} cy={y} r={i === 0 ? 7 : 5.5} style={`--i:${i}`} />
+                ))
+              }
+            </g>
+          </svg>
+        </div>
+
+        <div class="aceno__legend">
+          <p class="aceno__count" data-reveal><b>21</b> pontos por mão</p>
+          <dl>
+            {
+              gestures.map((item, i) => (
+                <div data-reveal style={`--i:${i + 1}`}>
+                  <dt>{item.g}</dt>
+                  <dd>{item.a}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .aceno__grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .aceno__grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+
+  .aceno__stage {
+    position: relative;
+  }
+
+  .aceno__stage :global(.pending) {
+    place-items: start;
+    text-align: left;
+    background-color: #0d0d14;
+  }
+
+  .aceno__hand {
+    position: absolute;
+    inset: 14% 0 4%;
+    width: 100%;
+    height: 82%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .bone {
+    stroke: var(--blue);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    opacity: 0.85;
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+  }
+
+  .joint {
+    fill: var(--base);
+    stroke: var(--text);
+    stroke-width: 2.5;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .joint--tip {
+    fill: var(--blue);
+    stroke: var(--blue);
+  }
+
+  .aceno__count {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    color: var(--subtext);
+    margin-bottom: 20px;
+  }
+
+  .aceno__count b {
+    display: block;
+    font-size: clamp(4.5rem, 10vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: var(--accent);
+  }
+
+  dl {
+    margin: 0;
+    display: grid;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--subtext);
+    text-align: right;
+  }
+</style>

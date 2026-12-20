@@ -1,0 +1,82 @@
+---
+import MediaFrame from "./MediaFrame.astro";
+import { hero } from "../content/site";
+import { media } from "../content/media";
+---
+
+<section id="topo" class="hero" data-accent="mauve" data-chapter="mauve" aria-labelledby="hero-title">
+  <div class="hero__text wrap" data-hero-text>
+    <p class="eyebrow" data-reveal>{hero.eyebrow}</p>
+    <h1 id="hero-title" class="display hero__title">
+      {hero.title.map((line, i) => <span class="hero__line" data-reveal style={`--i:${i + 1}`}>{line}</span>)}
+    </h1>
+    <p class="lede hero__lede" data-reveal style="--i:3">{hero.lede}</p>
+    <div class="hero__cta" data-reveal style="--i:4">
+      <a class="btn btn--primary" href={hero.primary.href}>{hero.primary.label}</a>
+      <a class="btn" href={hero.secondary.href} download>
+        {hero.secondary.label}
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__stage" data-hero-stage>
+    <div class="hero__sticky">
+      <div class="hero__window" data-hero-window data-reveal style="--i:5">
+        <MediaFrame media={media.lumeReview} loading="eager" sizes="(min-width: 1200px) 1100px, 94vw" />
+        <p class="hero__caption small">Lume, o primeiro projeto. Captura da tela Revisar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--nav-h) + clamp(56px, 12vh, 140px));
+    text-align: center;
+  }
+
+  .hero__text {
+    display: grid;
+    justify-items: center;
+    gap: clamp(20px, 3vh, 32px);
+  }
+
+  .hero__title {
+    display: grid;
+  }
+
+  .hero__line:last-child {
+    background: linear-gradient(100deg, var(--text) 10%, var(--mauve) 55%, var(--pink) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.06em;
+  }
+
+  .hero__lede {
+    max-width: 40ch;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero__stage {
+    margin-top: clamp(56px, 10vh, 112px);
+    padding-inline: var(--gutter);
+  }
+
+  .hero__window {
+    max-width: 1100px;
+    margin-inline: auto;
+    transform-origin: 50% 0;
+  }
+
+  .hero__caption {
+    margin-top: 16px;
+  }
+</style>

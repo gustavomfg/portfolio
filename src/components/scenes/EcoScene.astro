@@ -1,0 +1,97 @@
+---
+/*
+ * O fluxo de permissão do Eco, passo a passo (tools/Gate.java e interface/Hud.qml do prototype-u01).
+ * Na camada de efeitos, cada passo acende conforme o scroll; o vídeo do HUD acompanha.
+ */
+import MediaFrame from "../MediaFrame.astro";
+import { media } from "../../content/media";
+import { ecoFlow } from "../../content/site";
+---
+
+<div class="eco wrap" data-scene="eco">
+  <div class="eco__track" data-eco-track>
+    <div class="eco__sticky">
+      <div class="eco__grid">
+        <div class="eco__media" data-reveal>
+          <MediaFrame media={media.ecoPermission} ratio="1200 / 760" sizes="(min-width: 1000px) 700px, 92vw" />
+          <p class="small eco__caption">HUD real do Eco, gravado pelo script de demonstração do repositório (sem o modelo e sem dados reais).</p>
+        </div>
+
+        <ol class="eco__flow" aria-label="Como o Eco pede permissão">
+          {
+            ecoFlow.map((item, i) => (
+              <li class="eco__step" data-eco-step data-reveal style={`--i:${i}`}>
+                <span class="eco__n" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h4>{item.step}</h4>
+                  <p>{item.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .eco__grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  @media (min-width: 1000px) {
+    .eco__grid {
+      grid-template-columns: 1.45fr 1fr;
+    }
+  }
+
+  .eco__caption {
+    margin-top: 14px;
+  }
+
+  .eco__flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    counter-reset: step;
+  }
+
+  .eco__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .eco__step h4 {
+    margin: 2px 0 4px;
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .eco__step p {
+    margin: 0;
+    color: var(--subtext);
+  }
+
+  .eco__n {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+</style>

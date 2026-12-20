@@ -1,0 +1,166 @@
+---
+import type { Project } from "../content/site";
+
+interface Props {
+  project: Project;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+const titleId = `${project.id}-nome`;
+---
+
+<section
+  id={project.id}
+  class:list={["chapter", featured && "chapter--featured"]}
+  data-accent={project.accent}
+  data-chapter={project.accent}
+  aria-labelledby={titleId}
+>
+  <header class="chapter__intro wrap">
+    <p class="eyebrow" data-reveal>{project.number} · {project.kicker}</p>
+    <h2 id={titleId} class="chapter__name" data-reveal style="--i:1">{project.name}</h2>
+    <p class="chapter__former small" data-reveal style="--i:2">{project.formerNote}</p>
+  </header>
+
+  <div class="chapter__scene">
+    <slot name="scene" />
+  </div>
+
+  <div class="chapter__body wrap">
+    <div class="chapter__pitch">
+      <h3 class="headline" data-reveal>{project.title}</h3>
+      <div class="chapter__copy">
+        <p class="lede" data-reveal style="--i:1">{project.lede}</p>
+        <p class="chapter__status small" data-reveal style="--i:2">
+          <span class="dot" aria-hidden="true"></span>{project.status}
+        </p>
+        <ul class="chips" aria-label="Tecnologias" data-reveal style="--i:3">
+          {project.stack.map((tech) => <li class="chip">{tech}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <slot name="extra" />
+
+    <ul class="chapter__facts" aria-label={`Destaques do ${project.name}`}>
+      {
+        project.facts.map((fact, i) => (
+          <li class="card card--lift" data-reveal style={`--i:${i}`}>
+            <h4 class="fact__title">{fact.title}</h4>
+            <p>{fact.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      project.repo && (
+        <p class="chapter__repo" data-reveal>
+          <a class="link" href={project.repo.href} rel="noopener" target="_blank">
+            {project.repo.label}
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .chapter {
+    position: relative;
+    padding-block: clamp(120px, 20vh, 220px) clamp(40px, 8vh, 96px);
+  }
+
+  .chapter__intro {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .chapter__name {
+    font-size: clamp(4.5rem, 17vw, 13.5rem);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.06em;
+    color: var(--accent);
+  }
+
+  .chapter__scene {
+    margin-top: clamp(48px, 9vh, 96px);
+  }
+
+  .chapter__body {
+    display: grid;
+    gap: clamp(40px, 7vh, 72px);
+    margin-top: clamp(56px, 10vh, 120px);
+  }
+
+  .chapter__pitch {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 900px) {
+    .chapter__pitch {
+      grid-template-columns: 1.05fr 1fr;
+      align-items: start;
+      gap: 64px;
+    }
+  }
+
+  .chapter__copy {
+    display: grid;
+    gap: 22px;
+  }
+
+  .chapter__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--subtext);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .chapter__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fact__title {
+    margin: 0 0 8px;
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .chapter__facts p {
+    color: var(--subtext);
+    margin: 0;
+  }
+
+  .chapter__repo {
+    text-align: center;
+  }
+
+  .chapter--featured .chapter__name {
+    font-size: clamp(5rem, 20vw, 16rem);
+  }
+</style>

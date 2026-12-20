@@ -1,0 +1,78 @@
+---
+import { Picture, getImage } from "astro:assets";
+import { resolve, type Media } from "../content/media";
+
+interface Props {
+  media: Media;
+  /** proporção do espaço marcado quando a mídia falta */
+  ratio?: string;
+  sizes?: string;
+  widths?: number[];
+  loading?: "lazy" | "eager";
+  class?: string;
+  framed?: boolean;
+}
+
+const {
+  media: raw,
+  ratio = "16 / 10",
+  sizes = "(min-width: 1200px) 1100px, 92vw",
+  widths = [640, 960, 1280, 1600],
+  loading = "lazy",
+  class: className,
+  framed = true,
+} = Astro.props;
+
+const media = resolve(raw, ratio);
+const preview = media.kind !== "pending" && !media.approved;
+const poster = media.kind === "video" ? await getImage({ src: media.poster, format: "webp", width: 1200 }) : null;
+---
+
+{
+  media.kind === "pending" ? (
+    <div class:list={["pending", className]} style={`aspect-ratio: ${media.ratio}`} role="img" aria-label={media.note}>
+      <div>
+        <strong>Espaço reservado</strong>
+        <p>{media.note}</p>
+      </div>
+    </div>
+  ) : (
+    <figure class:list={[framed && "window", "media", className]}>
+      {preview && <span class="badge-preview">prévia · não aprovada</span>}
+      {media.kind === "image" ? (
+        <Picture
+          src={media.src}
+          alt={media.alt}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={widths.filter((w) => w <= media.src.width)}
+          sizes={sizes}
+          loading={loading}
+          decoding="async"
+        />
+      ) : (
+        <video
+          muted
+          controls
+          playsinline
+          loop
+          preload="none"
+          poster={poster?.src}
+          aria-label={media.alt}
+          data-autoplay
+          width={media.poster.width}
+          height={media.poster.height}
+        >
+          <source src={media.webm} type="video/webm" />
+          <source src={media.mp4} type="video/mp4" />
+        </video>
+      )}
+    </figure>
+  )
+}
+
+<style>
+  .media {
+    margin: 0;
+  }
+</style>

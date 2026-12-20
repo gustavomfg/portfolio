@@ -1,0 +1,112 @@
+---
+import { contact, site } from "../content/site";
+
+const channels = [
+  { label: "E-mail", value: site.email, href: `mailto:${site.email}`, copy: site.email },
+  { label: "LinkedIn", value: "linkedin.com/in/gustavomfg", href: site.linkedin },
+  { label: "GitHub", value: "github.com/gustavomfg", href: site.github },
+  { label: "Currículo", value: "PDF", href: site.cv, download: true },
+] as const;
+---
+
+<section id="contato" class="contact" data-accent="mauve" data-chapter="mauve" aria-labelledby="contato-titulo">
+  <div class="wrap contact__inner">
+    <h2 id="contato-titulo" class="display contact__title" data-reveal>{contact.title}</h2>
+    <p class="lede" data-reveal style="--i:1">{contact.lede}</p>
+    <ul class="contact__list">
+      {
+        channels.map((c, i) => (
+          <li class="card card--lift contact__item" data-reveal style={`--i:${i + 2}`}>
+            <a
+              href={c.href}
+              {...("download" in c ? { download: "" } : { target: c.href.startsWith("http") ? "_blank" : undefined, rel: "noopener" })}
+            >
+              <span class="small">{c.label}</span>
+              <span class="contact__value">{c.value}</span>
+            </a>
+            {"copy" in c && (
+              <button class="contact__copy" type="button" data-copy={c.copy} hidden>
+                Copiar
+              </button>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="contact__status small" role="status" aria-live="polite" data-copy-status></p>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-block: clamp(120px, 20vh, 220px) clamp(80px, 12vh, 140px);
+    text-align: center;
+  }
+
+  .contact__inner {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+  }
+
+  .contact__title {
+    font-size: clamp(3rem, 10vw, 8rem);
+  }
+
+  .contact__list {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    text-align: left;
+  }
+
+  .contact__item {
+    padding: 0;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .contact__item a {
+    flex: 1;
+    display: grid;
+    gap: 6px;
+    padding: 22px 24px;
+    text-decoration: none;
+    border-radius: inherit;
+    min-width: 0;
+  }
+
+  .contact__value {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__copy {
+    align-self: center;
+    margin-right: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    background: none;
+    color: var(--text);
+    font: 600 0.875rem/1 var(--font);
+    cursor: pointer;
+  }
+
+  .contact__copy:hover {
+    border-color: var(--accent);
+  }
+
+  .contact__copy[hidden] {
+    display: none;
+  }
+
+  .contact__status {
+    min-height: 1.5em;
+  }
+</style>

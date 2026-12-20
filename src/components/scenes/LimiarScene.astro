@@ -1,0 +1,174 @@
+---
+/*
+ * O "relógio janela" do Limiar: o fundo desfocado e velado, e os números do relógio como janela
+ * para a imagem nítida. Na camada de efeitos, o relógio cresce 2,4x e o véu se dissolve com o scroll,
+ * como na transição real (README do UMBRA). Sem o wallpaper aprovado, usa o gradiente pastel que o
+ * próprio Limiar mostra quando não há imagem.
+ */
+import { getImage } from "astro:assets";
+import MediaFrame from "../MediaFrame.astro";
+import { media, resolve } from "../../content/media";
+
+const wall = resolve(media.limiarWallpaper);
+const wallUrl = wall.kind === "image" ? (await getImage({ src: wall.src, format: "webp", width: 1600 })).src : null;
+const wallSmall = wall.kind === "image" ? (await getImage({ src: wall.src, format: "webp", width: 480 })).src : null;
+const bg = wallSmall ? `url(${wallSmall})` : "linear-gradient(135deg, #F6CFDC, #D6C6F4 50%, #B8D4F2)";
+const sharp = wallUrl ? `url(${wallUrl})` : bg;
+---
+
+<div class="limiar" data-scene="limiar">
+  <div class="limiar__track" data-limiar-track>
+    <div class="limiar__sticky">
+      <div class="limiar__screen wrap" role="img" aria-label="Recriação da tela do Limiar: fundo desfocado e o relógio 13:23 mostrando a imagem nítida.">
+        <div class="limiar__blur" style={`background-image:${bg}`}></div>
+        <div class="limiar__veil" data-limiar-veil></div>
+        <div class="limiar__sharp" style={`background-image:${sharp}`} data-limiar-sharp></div>
+        <svg class="limiar__clock" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-limiar-clock aria-hidden="true">
+          <defs>
+            <linearGradient id="limiar-pastel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F6CFDC" /><stop offset=".5" stop-color="#D6C6F4" /><stop offset="1" stop-color="#B8D4F2" />
+            </linearGradient>
+            <mask id="limiar-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+              <text x="100" y="600" fill="#fff" font-family="Inter Variable, Inter, sans-serif" font-weight="800" font-size="300" letter-spacing="-12">13:23</text>
+            </mask>
+          </defs>
+          {
+            wallUrl ? (
+              <image href={wallUrl} x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice" mask="url(#limiar-mask)" />
+            ) : (
+              <rect width="1600" height="900" fill="url(#limiar-pastel)" mask="url(#limiar-mask)" />
+            )
+          }
+        </svg>
+        <div class="limiar__ui" data-limiar-ui>
+          <p class="limiar__date">Terça-feira, 15 de dezembro</p>
+          <p class="limiar__pill"><span class="limiar__avatar">A</span>Ana Lima<span class="limiar__sep"></span><span class="limiar__ph">Senha</span><span class="limiar__go">→</span></p>
+        </div>
+      </div>
+      <p class="small limiar__caption wrap">Recriação no navegador, com o usuário de demonstração “Ana Lima” das capturas oficiais.</p>
+    </div>
+  </div>
+
+  <div class="limiar__gallery wrap">
+    <MediaFrame media={media.limiarAuth} sizes="(min-width: 900px) 380px, 92vw" widths={[480, 800]} />
+    <MediaFrame media={media.limiarFailure} sizes="(min-width: 900px) 380px, 92vw" widths={[480, 800]} />
+    <MediaFrame media={media.limiarSession} sizes="(min-width: 900px) 380px, 92vw" widths={[480, 800]} />
+  </div>
+  <p class="small limiar__gallery-note wrap">Capturas reais do modo preview, feitas pelo script do repositório: pedindo a senha, senha errada e menu de sessões.</p>
+</div>
+
+<style>
+  .limiar__screen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    isolation: isolate;
+    color: #fbf6ff;
+    container-type: inline-size;
+  }
+
+  .limiar__blur,
+  .limiar__sharp {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .limiar__blur {
+    filter: blur(22px) saturate(1.1);
+    transform: scale(1.12);
+  }
+
+  .limiar__veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(29, 23, 51, 0.5);
+  }
+
+  .limiar__sharp {
+    opacity: 0;
+  }
+
+  .limiar__clock {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: 23% 56%;
+  }
+
+  .limiar__ui {
+    position: absolute;
+    left: 6.6%;
+    top: 70%;
+    display: grid;
+    gap: 2.2cqi;
+    font-size: max(10px, 1.45cqi);
+  }
+
+  .limiar__date {
+    font-size: 1.55em;
+    font-weight: 500;
+  }
+
+  .limiar__pill {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    width: max(31cqi, 210px);
+    padding: 0.45em;
+    border-radius: 999px;
+    background: rgba(29, 23, 51, 0.62);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .limiar__avatar,
+  .limiar__go {
+    display: grid;
+    place-items: center;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 50%;
+    background: #ffc9b5;
+    color: #3a1d14;
+    font-weight: 700;
+    flex: none;
+  }
+
+  .limiar__go {
+    margin-left: auto;
+    opacity: 0.6;
+  }
+
+  .limiar__sep {
+    width: 1px;
+    height: 1.4em;
+    background: rgba(251, 246, 255, 0.2);
+  }
+
+  .limiar__ph {
+    color: #cfc3e3;
+  }
+
+  .limiar__caption,
+  .limiar__gallery-note {
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  .limiar__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: clamp(48px, 8vh, 88px);
+  }
+
+  .limiar__gallery :global(.window),
+  .limiar__gallery :global(.pending) {
+    border-radius: var(--r-md);
+  }
+</style>

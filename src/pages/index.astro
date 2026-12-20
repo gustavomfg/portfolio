@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Chapter from "../components/Chapter.astro";
+import LumeScene from "../components/scenes/LumeScene.astro";
+import LimiarScene from "../components/scenes/LimiarScene.astro";
+import EcoScene from "../components/scenes/EcoScene.astro";
+import AcenoScene from "../components/scenes/AcenoScene.astro";
+import EcoCode from "../components/EcoCode.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import { projects, site } from "../content/site";
+
+const [lume, limiar, eco, aceno] = projects as [typeof projects[number], typeof projects[number], typeof projects[number], typeof projects[number]];
+---
+
+<Base>
+  <Nav />
+  <main id="conteudo">
+    <Hero />
+    <div id="projetos">
+      <h2 class="sr-only">Projetos</h2>
+      <Chapter project={lume}><LumeScene slot="scene" /></Chapter>
+      <Chapter project={limiar}><LimiarScene slot="scene" /></Chapter>
+      <Chapter project={eco} featured><EcoScene slot="scene" /><EcoCode slot="extra" /></Chapter>
+      <Chapter project={aceno}><AcenoScene slot="scene" /></Chapter>
+    </div>
+    <About />
+    <Contact />
+  </main>
+  <footer class="footer wrap">
+    <p class="small">{site.brand} · feito por Gustavo Maquias com Astro e TypeScript.</p>
+    <p class="small">Nenhum dado de visita é coletado.</p>
+  </footer>
+</Base>
+
+<script>
+  import "../scripts/basics";
+</script>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: 28px 40px;
+    border-top: 1px solid var(--line);
+  }
+</style>

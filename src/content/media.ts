@@ -1,0 +1,111 @@
+/**
+ * Capturas e vídeos dos projetos (arquivos em /assets/capturas).
+ *
+ * `approved: false` = ainda não aprovado pelo Gustavo. Em `npm run dev` aparece com o selo "prévia";
+ * no build de produção o espaço fica marcado, sem o arquivo. Para liberar, troque para `true`.
+ */
+import type { ImageMetadata } from "astro";
+
+import lumeDark from "../../assets/capturas/lume/lume-review-dark.webp";
+import limiarIdle from "../../assets/capturas/limiar/limiar-idle.webp";
+import limiarAuth from "../../assets/capturas/limiar/limiar-auth.webp";
+import limiarFailure from "../../assets/capturas/limiar/limiar-failure.webp";
+import limiarSession from "../../assets/capturas/limiar/limiar-session.webp";
+import limiarBlack from "../../assets/capturas/limiar/limiar-black.webp";
+import ecoPedindo from "../../assets/capturas/eco/eco-pedindo.webp";
+import ecoRepouso from "../../assets/capturas/eco/eco-repouso.webp";
+import ecoVideoWebm from "../../assets/capturas/eco/eco-permissao.webm?url";
+import ecoVideoMp4 from "../../assets/capturas/eco/eco-permissao.mp4?url";
+
+export interface Still {
+  kind: "image";
+  src: ImageMetadata;
+  alt: string;
+  approved: boolean;
+}
+
+export interface Clip {
+  kind: "video";
+  webm: string;
+  mp4: string;
+  poster: ImageMetadata;
+  alt: string;
+  approved: boolean;
+}
+
+export interface Pending {
+  kind: "pending";
+  /** o que falta, dito para quem for gravar */
+  note: string;
+  ratio: string;
+}
+
+export type Media = Still | Clip | Pending;
+
+const showUnapproved = import.meta.env.DEV;
+
+/** Se a mídia não foi aprovada e estamos em produção, vira um espaço marcado. */
+export function resolve(media: Media, ratio = "16 / 10"): Media {
+  if (media.kind === "pending" || media.approved || showUnapproved) return media;
+  return { kind: "pending", note: "Captura aguardando aprovação.", ratio };
+}
+
+export const media = {
+  // Já publicada no site anterior e no README do NOCT.
+  lumeReview: {
+    kind: "image",
+    src: lumeDark,
+    alt: "Lume na tela Revisar: a pergunta “Me dê uma visão geral do projeto” e a resposta em Markdown, com a lista de crates, uma citação e um bloco de código Rust, sobre painéis de vidro escuros.",
+    approved: true,
+  },
+  limiarIdle: {
+    kind: "image",
+    src: limiarIdle,
+    alt: "Limiar em repouso: fundo desfocado, o relógio 13:23 em números gigantes mostrando a imagem nítida, a data e a pílula de login.",
+    approved: false,
+  },
+  limiarAuth: {
+    kind: "image",
+    src: limiarAuth,
+    alt: "Limiar pedindo a senha, com a pílula de login aberta sob o relógio.",
+    approved: false,
+  },
+  limiarFailure: {
+    kind: "image",
+    src: limiarFailure,
+    alt: "Limiar depois de uma senha errada: a pílula com contorno de erro e a mensagem.",
+    approved: false,
+  },
+  limiarSession: {
+    kind: "image",
+    src: limiarSession,
+    alt: "Limiar com o menu de sessões aberto no canto superior direito.",
+    approved: false,
+  },
+  /** O wallpaper nítido (último frame), usado na cena do relógio janela. */
+  limiarWallpaper: {
+    kind: "image",
+    src: limiarBlack,
+    alt: "",
+    approved: false,
+  },
+  ecoPermission: {
+    kind: "video",
+    webm: ecoVideoWebm,
+    mp4: ecoVideoMp4,
+    poster: ecoPedindo,
+    alt: "HUD do Eco: um pedido de permissão para rodar “ls -la” aparece no centro, os botões armam e o pedido é permitido.",
+    approved: false,
+  },
+  ecoIdle: {
+    kind: "image",
+    src: ecoRepouso,
+    alt: "HUD do Eco em repouso: conversa ao centro, estado e voz à esquerda, painel de contenção à direita e um buraco negro em shader ao fundo.",
+    approved: false,
+  },
+  acenoVideo: {
+    kind: "pending",
+    note: "Vídeo do Aceno: só as mãos (modo teclado, fundo preto), até 8 s. O Gustavo vai gravar.",
+    ratio: "4 / 3",
+  },
+} as const satisfies Record<string, Media>;

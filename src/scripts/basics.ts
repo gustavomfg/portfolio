@@ -1,0 +1,83 @@
+/**
+ * Etapa 1: entradas, vídeos que tocam só quando visíveis e o botão de copiar o e-mail.
+ * Tudo aqui é melhoria: sem este script, o conteúdo continua completo e navegável.
+ */
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function setupReveals(): void {
+  const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("is-in"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+  );
+  items.forEach((el) => io.observe(el));
+}
+
+function setupVideos(): void {
+  const videos = document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
+  if (reduceMotion.matches) return; // fica com os controles: a pessoa escolhe se toca
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) {
+          video.preload = "auto";
+          void video.play().catch(() => undefined);
+        } else {
+          video.pause();
+        }
+      }
+    },
+    { threshold: 0.35 },
+  );
+  videos.forEach((video) => {
+    video.controls = false;
+    io.observe(video);
+  });
+}
+
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function announce(message: string): void {
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+  if (!status) return;
+  status.textContent = "";
+  requestAnimationFrame(() => (status.textContent = message));
+}
+
+function setupCopy(): void {
+  if (!navigator.clipboard) return;
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const ok = await copyText(button.dataset["copy"] ?? "");
+      announce(ok ? "E-mail copiado." : "Não deu para copiar. O e-mail está no link ao lado.");
+      if (ok) {
+        button.textContent = "Copiado";
+        setTimeout(() => (button.textContent = "Copiar"), 1800);
+      }
+    });
+  });
+}
+
+setupReveals();
+setupVideos();
+setupCopy();
