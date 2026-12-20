@@ -49,6 +49,11 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
     </div>
   </div>
 
+  <div class="limiar__video wrap">
+    <MediaFrame media={media.limiarTransition} ratio="16 / 9" sizes="(min-width: 1200px) 1100px, 92vw" />
+    <p class="small limiar__gallery-note">Gravação real do modo preview (scripts/capture-preview.sh), com o gravador do Caelestia.</p>
+  </div>
+
   <div class="limiar__gallery wrap">
     <MediaFrame media={media.limiarAuth} sizes="(min-width: 900px) 380px, 92vw" widths={[480, 800]} />
     <MediaFrame media={media.limiarFailure} sizes="(min-width: 900px) 380px, 92vw" widths={[480, 800]} />
@@ -158,6 +163,10 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
   .limiar__gallery-note {
     margin-top: 14px;
     text-align: center;
+  }
+
+  .limiar__video {
+    margin-top: clamp(48px, 8vh, 88px);
   }
 
   .limiar__gallery {

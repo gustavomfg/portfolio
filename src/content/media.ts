@@ -12,6 +12,9 @@ import limiarAuth from "../../assets/capturas/limiar/limiar-auth.webp";
 import limiarFailure from "../../assets/capturas/limiar/limiar-failure.webp";
 import limiarSession from "../../assets/capturas/limiar/limiar-session.webp";
 import limiarBlack from "../../assets/capturas/limiar/limiar-black.webp";
+import limiarPoster from "../../assets/capturas/limiar/limiar-transicao-poster.webp";
+import limiarVideoWebm from "../../assets/capturas/limiar/limiar-transicao.webm?url";
+import limiarVideoMp4 from "../../assets/capturas/limiar/limiar-transicao.mp4?url";
 import ecoPedindo from "../../assets/capturas/eco/eco-pedindo.webp";
 import ecoRepouso from "../../assets/capturas/eco/eco-repouso.webp";
 import ecoVideoWebm from "../../assets/capturas/eco/eco-permissao.webm?url";
@@ -80,6 +83,14 @@ export const media = {
     kind: "image",
     src: limiarSession,
     alt: "Limiar com o menu de sessões aberto no canto superior direito.",
+    approved: false,
+  },
+  limiarTransition: {
+    kind: "video",
+    webm: limiarVideoWebm,
+    mp4: limiarVideoMp4,
+    poster: limiarPoster,
+    alt: "Limiar no modo preview: a pílula de login recebe uma senha errada e treme, a senha certa é aceita, o relógio cresce, o véu se dissolve e fica o wallpaper nítido.",
     approved: false,
   },
   /** O wallpaper nítido (último frame), usado na cena do relógio janela. */
