@@ -1,4 +1,6 @@
 ---
+import MediaFrame from "../MediaFrame.astro";
+import { media } from "../../content/media";
 /*
  * Ilustração da interface do Lume em painéis de vidro. Os textos vêm da captura real
  * (docs/images do repositório NOCT). Na camada de efeitos, os painéis se montam com o scroll.
@@ -34,6 +36,11 @@
     </div>
   </div>
   <p class="small lume__note">Ilustração montada a partir da tela real. O nome NOCT ainda aparece no app.</p>
+
+  <div class="lume__video">
+    <MediaFrame media={media.lumeChat} ratio="16 / 10" sizes="(min-width: 1200px) 1100px, 92vw" />
+    <p class="small lume__note">A interface real, compilada do repositório, com o shell simulado e os dados de demonstração dos testes. Sem chave e sem projeto real.</p>
+  </div>
 </div>
 
 <style>
@@ -206,6 +213,10 @@
   .lume__note {
     margin-top: 14px;
     text-align: center;
+  }
+
+  .lume__video {
+    margin-top: clamp(48px, 8vh, 88px);
   }
 
   @media (max-width: 720px) {

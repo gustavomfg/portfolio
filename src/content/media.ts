@@ -7,6 +7,9 @@
 import type { ImageMetadata } from "astro";
 
 import lumeDark from "../../assets/capturas/lume/lume-review-dark.webp";
+import lumePoster from "../../assets/capturas/lume/lume-chat-poster.webp";
+import lumeVideoWebm from "../../assets/capturas/lume/lume-chat.webm?url";
+import lumeVideoMp4 from "../../assets/capturas/lume/lume-chat.mp4?url";
 import limiarIdle from "../../assets/capturas/limiar/limiar-idle.webp";
 import limiarAuth from "../../assets/capturas/limiar/limiar-auth.webp";
 import limiarFailure from "../../assets/capturas/limiar/limiar-failure.webp";
@@ -60,6 +63,14 @@ export const media = {
     src: lumeDark,
     alt: "Lume na tela Revisar: a pergunta “Me dê uma visão geral do projeto” e a resposta em Markdown, com a lista de crates, uma citação e um bloco de código Rust, sobre painéis de vidro escuros.",
     approved: true,
+  },
+  lumeChat: {
+    kind: "video",
+    webm: lumeVideoWebm,
+    mp4: lumeVideoMp4,
+    poster: lumePoster,
+    alt: "Lume na tela Revisar: a pergunta “Me dê uma visão geral do projeto” é digitada e enviada, e a resposta chega aos poucos, em Markdown, com lista, citação e um bloco de código Rust.",
+    approved: false,
   },
   limiarIdle: {
     kind: "image",
