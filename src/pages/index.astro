@@ -11,7 +11,7 @@ import EcoCode from "../components/EcoCode.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import Launcher from "../components/Launcher.astro";
-import { projects, site } from "../content/site";
+import { projects } from "../content/site";
 
 const [lume, limiar, eco, aceno] = projects as [typeof projects[number], typeof projects[number], typeof projects[number], typeof projects[number]];
 ---
@@ -31,7 +31,7 @@ const [lume, limiar, eco, aceno] = projects as [typeof projects[number], typeof 
     <Contact />
   </main>
   <footer class="footer wrap">
-    <p class="small">{site.brand} · feito por Gustavo Maquias com Astro e TypeScript.</p>
+    <p class="small">Feito por Gustavo Maquias com Astro e TypeScript.</p>
     <p class="small">Nenhum dado de visita é coletado.</p>
   </footer>
   <Launcher />

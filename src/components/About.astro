@@ -18,9 +18,9 @@ import { about } from "../content/site";
       />
     </div>
     <div class="about__text">
-      <h2 id="sobre-titulo" class="headline" data-reveal>{about.title}</h2>
-      {about.paragraphs.map((p, i) => <p class="about__p" data-reveal style={`--i:${i + 1}`}>{p}</p>)}
-      <dl class="about__facts" data-reveal style="--i:4">
+      <h2 id="sobre-titulo" class="about__title">{about.title}</h2>
+      {about.paragraphs.map((p) => <p class="about__p">{p}</p>)}
+      <dl class="about__facts">
         {
           about.facts.map((f) => (
             <div>
@@ -30,9 +30,7 @@ import { about } from "../content/site";
           ))
         }
       </dl>
-      <ul class="chips" aria-label="Tecnologias com que já trabalhei" data-reveal style="--i:5">
-        {about.stack.map((t) => <li class="chip">{t}</li>)}
-      </ul>
+      <p class="about__stack">Já trabalhei com {about.stack.slice(0, -1).join(", ")} e {about.stack.at(-1)}.</p>
     </div>
   </div>
 </section>
@@ -74,6 +72,19 @@ import { about } from "../content/site";
   .about__text {
     display: grid;
     gap: 20px;
+  }
+
+  .about__title {
+    font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+    font-weight: 800;
+    font-variation-settings: "opsz" 96;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .about__stack {
+    color: var(--muted);
+    max-width: 52ch;
   }
 
   .about__p {

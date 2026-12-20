@@ -93,9 +93,14 @@ import { nav, site } from "../content/site";
     border-color: var(--muted);
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 600px) {
     .nav__links {
-      gap: 14px;
+      gap: 16px;
+    }
+
+    /* atalho de teclado não faz sentido no celular */
+    .nav__launch {
+      display: none;
     }
   }
 </style>

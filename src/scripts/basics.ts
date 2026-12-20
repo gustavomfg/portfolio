@@ -71,8 +71,9 @@ function setupCopy(): void {
       const ok = await copyText(button.dataset["copy"] ?? "");
       announce(ok ? "E-mail copiado." : "Não deu para copiar. O e-mail está no link ao lado.");
       if (ok) {
-        button.textContent = "Copiado";
-        setTimeout(() => (button.textContent = "Copiar"), 1800);
+        const label = button.textContent;
+        button.textContent = "E-mail copiado";
+        setTimeout(() => (button.textContent = label), 1800);
       }
     });
   });

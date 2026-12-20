@@ -17,11 +17,8 @@ const code = `<span class="k">public</span> <span class="t">String</span> <span 
 <span class="k">if</span> (!approver.approve(p)) <span class="k">return</span> <span class="s">"Gustavo negou."</span>;`;
 ---
 
-<figure class="code card" data-reveal>
-  <figcaption class="code__head">
-    <span class="code__lang">Java</span>
-    <span class="small mono">tools/Gate.java · trecho</span>
-  </figcaption>
+<figure class="code card">
+  <figcaption class="code__head small">Trecho de <code>tools/Gate.java</code>, a trava por onde passa toda ação do Eco.</figcaption>
   <pre tabindex="0"><code><Fragment set:html={code} /></code></pre>
 </figure>
 
@@ -34,22 +31,15 @@ const code = `<span class="k">public</span> <span class="t">String</span> <span 
   }
 
   .code__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
     padding: 14px 20px;
     border-bottom: 1px solid var(--line);
   }
 
-  .code__lang {
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--accent) 18%, transparent);
-    color: var(--accent);
-    font-size: 0.8125rem;
-    font-weight: 700;
+  .code__head code {
+    font-family: var(--mono);
+    color: var(--text);
   }
+
 
   pre {
     margin: 0;

@@ -8,6 +8,8 @@ interface Props {
 
 const { project, featured = false } = Astro.props;
 const titleId = `${project.id}-nome`;
+const list = (items: readonly string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(", ")} e ${items.at(-1)}` : (items[0] ?? "");
 ---
 
 <section
@@ -18,9 +20,9 @@ const titleId = `${project.id}-nome`;
   aria-labelledby={titleId}
 >
   <header class="chapter__intro wrap">
-    <p class="eyebrow" data-reveal>{project.number} · {project.kicker}</p>
-    <h2 id={titleId} class="chapter__name" data-reveal style="--i:1">{project.name}</h2>
-    <p class="chapter__former small" data-reveal style="--i:2">{project.formerNote}</p>
+    <h2 id={titleId} class="chapter__name" data-reveal="name">{project.name}</h2>
+    <p class="chapter__kicker">{project.kicker}</p>
+    <p class="chapter__former">{project.formerNote}</p>
   </header>
 
   <div class="chapter__scene">
@@ -29,25 +31,22 @@ const titleId = `${project.id}-nome`;
 
   <div class="chapter__body wrap">
     <div class="chapter__pitch">
-      <h3 class="headline" data-reveal>{project.title}</h3>
+      <h3 class="chapter__title">{project.title}</h3>
       <div class="chapter__copy">
-        <p class="lede" data-reveal style="--i:1">{project.lede}</p>
-        <p class="chapter__status small" data-reveal style="--i:2">
-          <span class="dot" aria-hidden="true"></span>{project.status}
+        <p class="chapter__lede">{project.lede}</p>
+        <p class="chapter__meta">
+          Feito com {list(project.stack)}. {project.status}
         </p>
-        <ul class="chips" aria-label="Tecnologias" data-reveal style="--i:3">
-          {project.stack.map((tech) => <li class="chip">{tech}</li>)}
-        </ul>
       </div>
     </div>
 
     <slot name="extra" />
 
-    <ul class="chapter__facts" aria-label={`Destaques do ${project.name}`}>
+    <ul class="chapter__facts" aria-label={`O que o ${project.name} faz`}>
       {
-        project.facts.map((fact, i) => (
-          <li class="card card--lift" data-reveal style={`--i:${i}`}>
-            <h4 class="fact__title">{fact.title}</h4>
+        project.facts.map((fact) => (
+          <li>
+            <h4>{fact.title}</h4>
             <p>{fact.text}</p>
           </li>
         ))
@@ -56,12 +55,9 @@ const titleId = `${project.id}-nome`;
 
     {
       project.repo && (
-        <p class="chapter__repo" data-reveal>
-          <a class="link" href={project.repo.href} rel="noopener" target="_blank">
+        <p class="chapter__repo">
+          <a class="btn" href={project.repo.href} rel="noopener" target="_blank">
             {project.repo.label}
-            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
             <span class="sr-only">(abre em nova aba)</span>
           </a>
         </p>
@@ -73,94 +69,130 @@ const titleId = `${project.id}-nome`;
 <style>
   .chapter {
     position: relative;
-    padding-block: clamp(120px, 20vh, 220px) clamp(40px, 8vh, 96px);
+    padding-block: clamp(140px, 22vh, 240px) clamp(40px, 8vh, 96px);
   }
 
   .chapter__intro {
     text-align: center;
     display: grid;
     justify-items: center;
-    gap: 14px;
   }
 
   .chapter__name {
-    font-size: clamp(4.5rem, 17vw, 13.5rem);
-    font-weight: 700;
-    line-height: 0.88;
-    letter-spacing: -0.06em;
+    font-size: clamp(5rem, 19vw, 15rem);
+    font-weight: 800;
+    font-variation-settings: "opsz" 96;
+    line-height: 0.82;
+    letter-spacing: -0.038em;
     color: var(--accent);
   }
 
+  .chapter--featured .chapter__name {
+    font-size: clamp(6rem, 24vw, 19rem);
+  }
+
+  .chapter__kicker {
+    margin-top: clamp(16px, 2.5vh, 28px);
+    font-size: clamp(1.375rem, 2.6vw, 2.125rem);
+    font-weight: 600;
+    font-variation-settings: "opsz" 48;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .chapter__former {
+    margin-top: 10px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
   .chapter__scene {
-    margin-top: clamp(48px, 9vh, 96px);
+    margin-top: clamp(56px, 10vh, 112px);
   }
 
   .chapter__body {
     display: grid;
-    gap: clamp(40px, 7vh, 72px);
-    margin-top: clamp(56px, 10vh, 120px);
+    gap: clamp(48px, 8vh, 88px);
+    margin-top: clamp(64px, 11vh, 128px);
   }
 
   .chapter__pitch {
     display: grid;
-    gap: 28px;
-    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   @media (min-width: 900px) {
     .chapter__pitch {
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: 1fr 1fr;
       align-items: start;
-      gap: 64px;
+      gap: 72px;
     }
+  }
+
+  .chapter__title {
+    font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+    font-weight: 800;
+    font-variation-settings: "opsz" 96;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
   }
 
   .chapter__copy {
     display: grid;
-    gap: 22px;
+    gap: 20px;
+    padding-top: 0.4em;
   }
 
-  .chapter__status {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--subtext);
+  .chapter__lede {
+    font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+    line-height: 1.45;
+    color: var(--text);
+    max-width: 40ch;
   }
 
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  .chapter__meta {
+    color: var(--muted);
+    max-width: 52ch;
   }
 
+  /* os destaques são texto, não cartões: duas colunas que respiram */
   .chapter__facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    column-gap: 72px;
+    row-gap: 40px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .fact__title {
-    margin: 0 0 8px;
-    font-size: 1.125rem;
-    font-weight: 650;
+  .chapter__facts li {
+    display: grid;
+    grid-template-columns: 4px 1fr;
+    column-gap: 20px;
+  }
+
+  .chapter__facts li::before {
+    content: "";
+    grid-row: span 2;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent) 55%, var(--line));
+  }
+
+  .chapter__facts h4 {
+    margin: 0 0 6px;
+    font-size: 1.1875rem;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
 
   .chapter__facts p {
-    color: var(--subtext);
     margin: 0;
+    color: var(--subtext);
+    max-width: 46ch;
   }
 
   .chapter__repo {
     text-align: center;
-  }
-
-  .chapter--featured .chapter__name {
-    font-size: clamp(5rem, 20vw, 16rem);
   }
 </style>

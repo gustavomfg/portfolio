@@ -50,10 +50,9 @@ export const nav: readonly Link[] = [
 ];
 
 export const hero = {
-  eyebrow: "Gustavo, 22 anos · Análise e Desenvolvimento de Sistemas na UniFil",
   title: ["Aprendo", "construindo."],
   lede:
-    "Procuro meu primeiro emprego em TI: estágio, vaga júnior ou suporte técnico. Ainda não tenho experiência formal. O que mostro aqui são projetos que fiz por conta própria.",
+    "Sou o Gustavo, tenho 22 anos e estudo Análise e Desenvolvimento de Sistemas na UniFil. Procuro meu primeiro emprego em TI: estágio, vaga júnior ou suporte técnico. Ainda não tenho experiência formal, então o que mostro aqui são projetos que fiz por conta própria.",
   primary: { label: "Ver os projetos", href: "#projetos" },
   secondary: { label: "Currículo em PDF", href: site.cv },
 } as const;
@@ -64,13 +63,13 @@ export const projects: readonly Project[] = [
     id: "lume",
     number: "01",
     name: "Lume",
-    formerNote: "Antes NOCT · o repositório ainda se chama NOCT",
+    formerNote: "Antes se chamava NOCT, nome que o repositório ainda usa.",
     accent: "mauve",
-    kicker: "Workspace de engenharia com IA",
+    kicker: "Um workspace de engenharia com IA.",
     title: "A IA propõe. Você aprova.",
     lede:
       "Um app desktop para entender e evoluir projetos com o modelo de IA que você escolher. Nenhum arquivo muda sem a sua aprovação, uma alteração por vez.",
-    status: "Reescrita em Rust · em desenvolvimento",
+    status: "Em desenvolvimento. A reescrita em Rust ainda não tem versão publicada.",
     stack: ["Rust", "Tauri 2", "Leptos", "WebAssembly", "SQLite"],
     facts: [
       {
@@ -90,20 +89,20 @@ export const projects: readonly Project[] = [
         text: "CI em Linux, Windows e macOS, com mais de 900 testes em Rust, cargo deny e cargo audit.",
       },
     ],
-    repo: { label: "Código no GitHub (repositório NOCT)", href: "https://github.com/gustavomfg/NOCT" },
+    repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/NOCT" },
   },
   {
     // fonte: ~/Documentos/UMBRA (README.md, DESIGN.md, CHANGELOG.md)
     id: "limiar",
     number: "02",
     name: "Limiar",
-    formerNote: "Antes UMBRA · o repositório ainda se chama UMBRA",
+    formerNote: "Antes se chamava UMBRA, nome que o repositório ainda usa.",
     accent: "pink",
-    kicker: "Tela de login para Linux",
+    kicker: "Uma tela de login para Linux.",
     title: "O relógio é a janela.",
     lede:
       "Uma tela de login para sessões Wayland. O fundo fica desfocado, e só os números do relógio mostram a imagem nítida. Ao entrar, o relógio cresce e o vidro se dissolve.",
-    status: "Versão 1.0 · em uso diário no meu computador",
+    status: "Versão 1.0, em uso diário no meu computador.",
     stack: ["QML", "Quickshell", "C++", "greetd", "PAM"],
     facts: [
       {
@@ -123,20 +122,20 @@ export const projects: readonly Project[] = [
         text: "Se uma atualização do Qt quebrar o módulo, ele é recompilado; se falhar, sobra o login em modo texto.",
       },
     ],
-    repo: { label: "Código no GitHub (repositório UMBRA)", href: "https://github.com/gustavomfg/UMBRA" },
+    repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/UMBRA" },
   },
   {
     // fonte: ~/Documentos/prototype-u01 (README.md, pom.xml, src/, testes/)
     id: "eco",
     number: "03",
     name: "Eco",
-    formerNote: "Antes Ultron · repositório prototype-u01",
+    formerNote: "Antes se chamava Ultron. O repositório é o prototype-u01.",
     accent: "teal",
-    kicker: "Agente pessoal de IA, em Java",
+    kicker: "Um agente pessoal de IA, feito em Java.",
     title: "Ele pede. Eu decido.",
     lede:
       "Um agente com memória que conversa comigo e pode agir no meu Linux: abrir apps, ler arquivos, rodar comandos. Mas só depois que eu permito, e sempre isolado.",
-    status: "Protótipo em Java 27 · em desenvolvimento",
+    status: "Protótipo em Java 27, em desenvolvimento.",
     stack: ["Java 27", "Maven", "SQLite", "Quickshell", "bubblewrap"],
     facts: [
       {
@@ -157,7 +156,7 @@ export const projects: readonly Project[] = [
       },
     ],
     repo: {
-      label: "Código no GitHub (repositório prototype-u01)",
+      label: "Ver o código no GitHub",
       href: "https://github.com/gustavomfg/prototype-u01",
     },
   },
@@ -166,13 +165,13 @@ export const projects: readonly Project[] = [
     id: "aceno",
     number: "04",
     name: "Aceno",
-    formerNote: "Antes “controle por gestos” · código privado",
+    formerNote: "Antes se chamava controle por gestos.",
     accent: "blue",
-    kicker: "O computador pela webcam",
+    kicker: "O computador controlado pela webcam.",
     title: "Um gesto vale um clique.",
     lede:
       "Mouse, troca de área de trabalho e digitação com as mãos, no Hyprland. O MediaPipe acompanha 21 pontos de cada mão e o programa envia os eventos por um mouse e um teclado virtuais.",
-    status: "Protótipo · só no meu computador · código privado",
+    status: "Protótipo que roda só no meu computador. O código é privado.",
     stack: ["Python", "MediaPipe", "uinput", "Hyprland"],
     facts: [
       {
@@ -211,8 +210,8 @@ export const about = {
     "Quero começar na área de tecnologia. Pode ser desenvolvimento, suporte técnico ou outra área de TI.",
   ],
   facts: [
-    { label: "Formação", value: "ADS · UniFil · 2025–2028" },
-    { label: "Certificação", value: "Fundamentos do GitHub · DataCamp · 2026" },
+    { label: "Formação", value: "ADS na UniFil, de 2025 a 2028" },
+    { label: "Certificação", value: "Fundamentos do GitHub, DataCamp, 2026" },
     { label: "Procuro", value: "Estágio, vaga júnior ou suporte técnico" },
   ],
   stack: ["Rust", "Java", "Python", "TypeScript", "QML", "SQLite", "Linux", "Git"],
