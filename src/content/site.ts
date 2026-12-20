@@ -50,9 +50,9 @@ export const nav: readonly Link[] = [
 ];
 
 export const hero = {
-  title: ["Aprendo", "construindo."],
+  title: ["Gustavo", "Maquias"],
   lede:
-    "Sou o Gustavo, tenho 22 anos e estudo Análise e Desenvolvimento de Sistemas na UniFil. Procuro meu primeiro emprego em TI: estágio, vaga júnior ou suporte técnico. Ainda não tenho experiência formal, então o que mostro aqui são projetos que fiz por conta própria.",
+    "Tenho 22 anos e estudo Análise e Desenvolvimento de Sistemas na UniFil. Procuro meu primeiro emprego em TI: estágio, vaga júnior ou suporte técnico. Ainda não tenho experiência formal, então o que mostro aqui são projetos que fiz por conta própria.",
   primary: { label: "Ver os projetos", href: "#projetos" },
   secondary: { label: "Currículo em PDF", href: site.cv },
 } as const;
@@ -205,7 +205,7 @@ export const ecoFlow = [
 export const about = {
   title: "Sobre mim",
   paragraphs: [
-    "Sou o Gustavo, tenho 22 anos e estudo Análise e Desenvolvimento de Sistemas na UniFil, de 2025 a 2028.",
+    "Estou na UniFil desde 2025, no curso de Análise e Desenvolvimento de Sistemas, que vai até 2028.",
     "Aprendo construindo coisas que eu mesmo uso: a tela de login do meu Linux, o agente que conversa comigo, o app onde reviso código. Gosto de entender como o sistema funciona por baixo e de deixar tudo testado.",
     "Quero começar na área de tecnologia. Pode ser desenvolvimento, suporte técnico ou outra área de TI.",
   ],
