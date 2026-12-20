@@ -127,7 +127,7 @@ export const media = {
   },
   acenoVideo: {
     kind: "pending",
-    note: "Vídeo do Aceno: só as mãos (modo teclado, fundo preto), até 8 s. O Gustavo vai gravar.",
+    note: "Vídeo do Aceno: só as mãos (modo teclado, fundo preto), até 8 s. Por enquanto o capítulo usa só o desenho dos 21 pontos.",
     ratio: "4 / 3",
   },
 } as const satisfies Record<string, Media>;

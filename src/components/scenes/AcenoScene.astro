@@ -48,7 +48,7 @@ const gestures = [
     <div class="aceno__sticky">
       <div class="aceno__grid">
         <div class="aceno__stage">
-          <MediaFrame media={media.acenoVideo} ratio="4 / 3" />
+          {media.acenoVideo.kind === "pending" ? <div class="aceno__canvas" aria-hidden="true" /> : <MediaFrame media={media.acenoVideo} ratio="4 / 3" />}
           <svg class="aceno__hand" viewBox="0 0 400 400" role="img" aria-label="Os 21 pontos da mão ligados por linhas, como o MediaPipe os desenha.">
             <g class="aceno__bones">
               {
@@ -104,17 +104,23 @@ const gestures = [
     position: relative;
   }
 
-  .aceno__stage :global(.pending) {
-    place-items: start;
-    text-align: left;
-    background-color: #0d0d14;
+  .aceno__canvas {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(60% 55% at 50% 55%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%),
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 40px,
+      #0d0d14;
+    background-blend-mode: normal, soft-light, soft-light, normal;
   }
 
   .aceno__hand {
     position: absolute;
-    inset: 14% 0 4%;
+    inset: 9% 0 7%;
     width: 100%;
-    height: 82%;
+    height: 84%;
     pointer-events: none;
     overflow: visible;
   }
