@@ -98,7 +98,7 @@ const release = "https://github.com/gustavomfg/NOCT/releases/tag/rust-v0.1.0";
 </div>
 
 <style>
-  /* abertura: o vídeo primeiro, o nome ao lado (no celular, embaixo) */
+  /* abertura: o vídeo primeiro e o nome ao lado; em telas estreitas o nome vem antes, para o vídeo não abrir sem contexto */
   .lume__open {
     display: grid;
     gap: 24px;
@@ -118,6 +118,12 @@ const release = "https://github.com/gustavomfg/NOCT/releases/tag/rust-v0.1.0";
     margin-top: 14px;
     font-size: 0.9375rem;
     color: var(--subtext);
+  }
+
+  @media (max-width: 1099px) {
+    .lume__id {
+      order: -1;
+    }
   }
 
   .lume__id {
