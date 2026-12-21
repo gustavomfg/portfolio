@@ -7,7 +7,6 @@ import LumeScene from "../components/scenes/LumeScene.astro";
 import LimiarScene from "../components/scenes/LimiarScene.astro";
 import EcoScene from "../components/scenes/EcoScene.astro";
 import AcenoScene from "../components/scenes/AcenoScene.astro";
-import EcoCode from "../components/EcoCode.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import Launcher from "../components/Launcher.astro";
@@ -22,10 +21,10 @@ const [lume, limiar, eco, aceno] = projects as [typeof projects[number], typeof 
     <Hero />
     <div id="projetos">
       <h2 class="sr-only">Projetos</h2>
-      <Chapter project={lume}><LumeScene slot="scene" /></Chapter>
-      <Chapter project={limiar}><LimiarScene slot="scene" /></Chapter>
-      <Chapter project={eco} featured><EcoScene slot="scene" /><EcoCode slot="extra" /></Chapter>
-      <Chapter project={aceno}><AcenoScene slot="scene" /></Chapter>
+      <Chapter project={lume}><LumeScene project={lume} /></Chapter>
+      <Chapter project={limiar} align="center"><LimiarScene project={limiar} /></Chapter>
+      <Chapter project={eco} featured><EcoScene project={eco} /></Chapter>
+      <Chapter project={aceno}><AcenoScene project={aceno} /></Chapter>
     </div>
     <About />
     <Contact />

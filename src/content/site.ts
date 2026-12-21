@@ -1,9 +1,6 @@
 /**
- * Todo o texto do site fica aqui.
- *
- * PROVISÓRIO: o Figma (home e "Roteiro de scroll") não pôde ser lido, porque a API bateu no limite do
- * plano. Estes textos foram escritos a partir do código de cada projeto e devem ser trocados pelos do
- * Figma. Nenhum número aqui foi inventado: cada um vem do repositório indicado no comentário.
+ * Todo o texto do site fica aqui, na voz do Gustavo.
+ * Nenhum número foi inventado: cada um vem do repositório indicado no comentário de cada projeto.
  */
 
 export type Accent = "mauve" | "pink" | "teal" | "blue";
@@ -16,7 +13,6 @@ export interface Link {
 export interface Project {
   /** âncora da seção */
   id: string;
-  number: string;
   name: string;
   /** nome antigo e onde ele ainda aparece (ajuda quem for ao GitHub) */
   formerNote: string;
@@ -26,7 +22,8 @@ export interface Project {
   lede: string;
   status: string;
   stack: readonly string[];
-  facts: readonly { title: string; text: string }[];
+  /** frases curtas, em primeira pessoa */
+  points: readonly string[];
   repo?: Link;
 }
 
@@ -50,147 +47,89 @@ export const nav: readonly Link[] = [
 ];
 
 export const hero = {
+  badge: "22 anos · procurando o primeiro emprego em TI",
   title: ["Gustavo", "Maquias"],
   lede:
-    "Tenho 22 anos e estudo Análise e Desenvolvimento de Sistemas na UniFil. Procuro meu primeiro emprego em TI: estágio, vaga júnior ou suporte técnico. Ainda não tenho experiência formal, então o que mostro aqui são projetos que fiz por conta própria.",
+    "Estudo Análise e Desenvolvimento de Sistemas na UniFil e topo estágio, vaga júnior ou suporte técnico, em qualquer área de TI. Ainda não tenho experiência formal. O que mostro aqui são projetos que fiz por conta própria e uso no meu computador.",
   primary: { label: "Ver os projetos", href: "#projetos" },
   secondary: { label: "Currículo em PDF", href: site.cv },
 } as const;
 
 export const projects: readonly Project[] = [
   {
-    // fonte: ~/Documentos/NOCT (README.pt-BR.md, CHANGELOG.md, crates/)
+    // fonte: ~/Documentos/NOCT (README.pt-BR.md, crates/, release rust-v0.1.0 no GitHub)
     id: "lume",
-    number: "01",
     name: "Lume",
     formerNote: "Antes se chamava NOCT, nome que o repositório ainda usa.",
     accent: "mauve",
-    kicker: "Um workspace de engenharia com IA.",
-    title: "A IA propõe. Você aprova.",
+    kicker: "Um app desktop para programar com IA sem perder o controle.",
+    title: "A IA propõe. Eu aprovo.",
     lede:
-      "Um app desktop para entender e evoluir projetos com o modelo de IA que você escolher. Nenhum arquivo muda sem a sua aprovação, uma alteração por vez.",
-    status: "Em desenvolvimento. A reescrita em Rust ainda não tem versão publicada.",
+      "Uso o modelo de IA que eu escolher para entender e mudar meus projetos. Nenhum arquivo muda sem a minha aprovação, uma mudança por vez, e dá para desfazer.",
+    status:
+      "A versão 0.1.0 em Rust saiu como pré-lançamento em 26 de novembro de 2026, com instaladores para Linux, Windows e macOS.",
     stack: ["Rust", "Tauri 2", "Leptos", "WebAssembly", "SQLite"],
-    facts: [
-      {
-        title: "Revisar, Construir, Documentar",
-        text: "O chat responde sobre o projeto. As mudanças propostas esperam em Construir ou Documentar até serem aprovadas, com desfazer.",
-      },
-      {
-        title: "Reescrito do zero",
-        text: "Chegou à versão 1.0.5 em Electron e foi reescrito em Rust: shell Tauri 2 e interface Leptos compilada para WebAssembly.",
-      },
-      {
-        title: "Dados locais, chave no cofre",
-        text: "SQLite com 32 migrações e backups. A chave do provedor fica num cofre cifrado; a interface nunca a lê de volta.",
-      },
-      {
-        title: "Testado em três sistemas",
-        text: "CI em Linux, Windows e macOS, com mais de 900 testes em Rust, cargo deny e cargo audit.",
-      },
+    points: [
+      "Comecei em Electron e cheguei à versão 1.0.5. Depois reescrevi tudo em Rust, com Tauri 2 e a interface em Leptos compilada para WebAssembly.",
+      "A chave da API fica num cofre cifrado. A interface nunca lê a chave de volta.",
+      "Os dados ficam no meu computador, num SQLite com 32 migrações e backup.",
+      "O CI roda em Linux, Windows e macOS, com mais de 900 testes em Rust.",
     ],
     repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/NOCT" },
   },
   {
     // fonte: ~/Documentos/UMBRA (README.md, DESIGN.md, CHANGELOG.md)
     id: "limiar",
-    number: "02",
     name: "Limiar",
     formerNote: "Antes se chamava UMBRA, nome que o repositório ainda usa.",
     accent: "pink",
-    kicker: "Uma tela de login para Linux.",
+    kicker: "A tela de login do meu Linux.",
     title: "O relógio é a janela.",
     lede:
-      "Uma tela de login para sessões Wayland. O fundo fica desfocado, e só os números do relógio mostram a imagem nítida. Ao entrar, o relógio cresce e o vidro se dissolve.",
-    status: "Versão 1.0, em uso diário no meu computador.",
+      "O fundo fica desfocado, e só os números do relógio mostram a imagem nítida. Quando a senha está certa, o relógio cresce e o vidro some.",
+    status: "Versão 1.0. Uso todo dia.",
     stack: ["QML", "Quickshell", "C++", "greetd", "PAM"],
-    facts: [
-      {
-        title: "Login de verdade",
-        text: "Autentica pelo greetd e pelo PAM do sistema, com mensagens de erro e de conta bloqueada.",
-      },
-      {
-        title: "Sem frame preto",
-        text: "Um módulo em C++ confirma que o compositor mostrou o último frame antes de pedir a sessão.",
-      },
-      {
-        title: "Feito para teclado",
-        text: "Menus com setas, Home e End, foco visível, aviso de Caps Lock e opção de movimento reduzido.",
-      },
-      {
-        title: "Recuperação segura",
-        text: "Se uma atualização do Qt quebrar o módulo, ele é recompilado; se falhar, sobra o login em modo texto.",
-      },
+    points: [
+      "Autentica pelo greetd e pelo PAM do sistema, com aviso de senha errada e de conta bloqueada.",
+      "Um módulo em C++ espera o compositor mostrar o último frame antes de abrir a sessão, para a tela não piscar preta.",
+      "Dá para usar só com o teclado, com aviso de Caps Lock e opção de movimento reduzido.",
+      "Se uma atualização do Qt quebrar o módulo, ele é recompilado. Se falhar de novo, sobra o login em modo texto.",
     ],
     repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/UMBRA" },
   },
   {
     // fonte: ~/Documentos/prototype-u01 (README.md, pom.xml, src/, testes/)
     id: "eco",
-    number: "03",
     name: "Eco",
     formerNote: "Antes se chamava Ultron. O repositório é o prototype-u01.",
     accent: "teal",
-    kicker: "Um agente pessoal de IA, feito em Java.",
+    kicker: "Um agente de IA que mora no meu computador.",
     title: "Ele pede. Eu decido.",
     lede:
-      "Um agente com memória que conversa comigo e pode agir no meu Linux: abrir apps, ler arquivos, rodar comandos. Mas só depois que eu permito, e sempre isolado.",
-    status: "Protótipo em Java 27, em desenvolvimento.",
+      "O Eco conversa comigo, lembra do que falamos e pode mexer no meu Linux: abrir apps, ler arquivos, rodar comandos. Mas só age depois que eu permito, e cada ação roda isolada.",
+    status: "É um protótipo, em desenvolvimento.",
     stack: ["Java 27", "Maven", "SQLite", "Quickshell", "bubblewrap"],
-    facts: [
-      {
-        title: "Memória que se resume",
-        text: "A cada 8 mensagens, o modelo transforma a conversa em memórias curtas, guardadas em SQLite.",
-      },
-      {
-        title: "Reflexão com histórico",
-        text: "De tempos em tempos ele reescreve o que pensa. Cada versão fica salva e pode ser revertida.",
-      },
-      {
-        title: "Jaula para cada ação",
-        text: "Comandos rodam com bubblewrap e Landlock: credenciais ocultas e rede só nas portas 80, 443 e 53.",
-      },
-      {
-        title: "Testes de fuga",
-        text: "Um script tenta escapar das jaulas e ler o token da interface. Ele falha se alguma porta abrir.",
-      },
+    points: [
+      "A cada 8 mensagens, a conversa vira memórias curtas, guardadas em SQLite.",
+      "De tempos em tempos ele reescreve o que pensa. Cada versão fica salva e pode ser revertida.",
+      "Os comandos rodam com bubblewrap e Landlock, sem acesso às minhas credenciais e com rede só nas portas 80, 443 e 53.",
+      "Escrevi um script que tenta fugir da jaula e ler o token da interface. O teste falha se ele conseguir.",
     ],
-    repo: {
-      label: "Ver o código no GitHub",
-      href: "https://github.com/gustavomfg/prototype-u01",
-    },
+    repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/prototype-u01" },
   },
   {
     // fonte: repositório privado (só leitura). Sem link e sem nome de repositório.
     id: "aceno",
-    number: "04",
     name: "Aceno",
     formerNote: "Antes se chamava controle por gestos.",
     accent: "blue",
-    kicker: "O computador controlado pela webcam.",
+    kicker: "Mouse e teclado pela webcam.",
     title: "Um gesto vale um clique.",
     lede:
-      "Mouse, troca de área de trabalho e digitação com as mãos, no Hyprland. O MediaPipe acompanha 21 pontos de cada mão e o programa envia os eventos por um mouse e um teclado virtuais.",
+      "Movo o cursor, clico, troco de área de trabalho e digito com as mãos, no Hyprland. O MediaPipe acha 21 pontos em cada mão, e o programa transforma os gestos em eventos de um mouse e de um teclado virtuais.",
     status: "Protótipo que roda só no meu computador. O código é privado.",
     stack: ["Python", "MediaPipe", "uinput", "Hyprland"],
-    facts: [
-      {
-        title: "Pinça para clicar",
-        text: "O indicador move o cursor. Polegar com indicador clica e arrasta; polegar com médio abre o clique direito.",
-      },
-      {
-        title: "Mão aberta para trocar",
-        text: "Deslizar a mão aberta para os lados troca de área de trabalho ou de aba.",
-      },
-      {
-        title: "Teclado no ar",
-        text: "Com as duas mãos, um teclado na tela digita ao juntar os dedos ou ao parar sobre a tecla.",
-      },
-      {
-        title: "Começa desarmado",
-        text: "Nada é enviado antes de apertar espaço, e o punho fechado pausa tudo.",
-      },
-    ],
+    points: [],
   },
 ];
 

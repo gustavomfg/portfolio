@@ -1,36 +1,25 @@
 /**
- * Etapa 2: cenas ligadas ao scroll (GSAP + ScrollTrigger) e rolagem suave (Lenis).
+ * Cenas ligadas ao scroll (GSAP + ScrollTrigger), com o scroll nativo do navegador.
  *
  * Regras: só transform e opacity; nada de pin do GSAP (as cenas usam position: sticky, então a página
- * nunca prende o scroll); só em telas largas e sem prefers-reduced-motion. No resto, ficam as entradas
- * simples da etapa 1.
+ * nunca prende o scroll); só em telas largas e sem prefers-reduced-motion.
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const root = document.documentElement;
 
-function smoothScroll(): Lenis {
-  const lenis = new Lenis({ lerp: 0.12, smoothWheel: true, anchors: { offset: -64 } });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
-  return lenis;
-}
-
-/** Hero: o título sobe e some; a janela do Lume sobe e cresce até a largura toda. */
+/** Hero: a janela do Lume cresce até a largura toda enquanto entra na tela. */
 function heroScene(): void {
   const stage = document.querySelector<HTMLElement>("[data-hero-stage]");
   const win = document.querySelector<HTMLElement>("[data-hero-window]");
-  const text = document.querySelector<HTMLElement>("[data-hero-text]");
-  if (!stage || !win || !text) return;
+  if (!stage || !win) return;
 
   gsap.fromTo(
     win,
-    { yPercent: 14, scale: 0.78 },
+    { yPercent: 6, scale: 0.9 },
     {
       yPercent: 0,
       scale: 1,
@@ -38,34 +27,6 @@ function heroScene(): void {
       scrollTrigger: { trigger: stage, start: "top bottom", end: "top 12%", scrub: 0.6 },
     },
   );
-  gsap.to(text, {
-    yPercent: -18,
-    opacity: 0,
-    ease: "none",
-    scrollTrigger: { trigger: stage, start: "top 75%", end: "top 15%", scrub: 0.6 },
-  });
-}
-
-/** Lume: os painéis de vidro chegam de lugares diferentes e se encaixam. */
-function lumeScene(): void {
-  const stage = document.querySelector<HTMLElement>("[data-lume-stage]");
-  if (!stage) return;
-  const from: Record<string, gsap.TweenVars> = {
-    side: { xPercent: -40, y: 60, rotate: -4, opacity: 0 },
-    main: { y: 140, scale: 0.92, opacity: 0 },
-    tabs: { y: -50, opacity: 0 },
-    ask: { x: 120, opacity: 0 },
-    answer: { y: 40, opacity: 0 },
-    composer: { y: 90, opacity: 0 },
-  };
-  const tl = gsap.timeline({
-    defaults: { ease: "power3.out" },
-    scrollTrigger: { trigger: stage, start: "top 85%", end: "center 55%", scrub: 0.8 },
-  });
-  for (const [key, vars] of Object.entries(from)) {
-    const el = stage.querySelector(`[data-panel="${key}"]`);
-    if (el) tl.from(el, vars, key === "side" || key === "main" ? 0 : ">-0.35");
-  }
 }
 
 /** Limiar: o relógio cresce 2,4x, o véu e a interface somem, e fica a imagem nítida. */
@@ -110,13 +71,12 @@ function ecoScene(): void {
 function acenoScene(): void {
   const track = document.querySelector<HTMLElement>("[data-aceno-track]");
   if (!track) return;
-  track.classList.add("is-scene");
   const bones = track.querySelectorAll("[data-bone]");
   const joints = track.querySelectorAll("[data-joint]");
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: track, start: "top 60%", end: "bottom bottom", scrub: 0.6 },
+    scrollTrigger: { trigger: track, start: "top 80%", end: "center 45%", scrub: 0.6 },
   });
-  tl.from(joints, { scale: 0, opacity: 0, transformOrigin: "50% 50%", stagger: 0.04, duration: 0.2, ease: "back.out(2.4)" }, 0).from(
+  tl.from(joints, { scale: 0, opacity: 0, transformOrigin: "50% 50%", stagger: 0.04, duration: 0.2, ease: "power2.out" }, 0).from(
     bones,
     { scaleX: 0, transformOrigin: "0% 50%", stagger: 0.04, duration: 0.25, ease: "power2.out" },
     0.06,
@@ -140,15 +100,13 @@ function chapterAccent(onChange: (accent: string) => void): void {
   });
 }
 
-export function startScenes(onAccent: (accent: string) => void): Lenis {
+export function startScenes(onAccent: (accent: string) => void): void {
   chapterAccent(onAccent);
 
-  const lenis = smoothScroll();
   const mm = gsap.matchMedia();
   mm.add("(min-width: 900px) and (min-height: 600px)", () => {
     root.classList.add("has-scenes");
     heroScene();
-    lumeScene();
     limiarScene();
     ecoScene();
     acenoScene();
@@ -159,5 +117,4 @@ export function startScenes(onAccent: (accent: string) => void): Lenis {
   });
   // imagens lazy mudam a altura da página: recalcula quando terminam
   window.addEventListener("load", () => ScrollTrigger.refresh());
-  return lenis;
 }

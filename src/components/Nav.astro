@@ -170,12 +170,19 @@ import { nav, site } from "../content/site";
     }
   }
 
+  .nav__inner > nav {
+    min-width: 0;
+  }
+
   .nav__links {
     display: flex;
     gap: clamp(14px, 3vw, 28px);
     list-style: none;
     margin: 0;
     padding: 0;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .nav__links a {
@@ -210,7 +217,21 @@ import { nav, site } from "../content/site";
 
   @media (max-width: 600px) {
     .nav__links {
-      gap: 16px;
+      gap: 14px;
+    }
+
+    .nav__links a {
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .nav__inner {
+      gap: 12px;
+    }
+
+    .nav__links {
+      gap: 12px;
     }
 
     /* atalho de teclado não faz sentido no celular */

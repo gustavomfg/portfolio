@@ -1,0 +1,98 @@
+---
+/*
+ * Código ou terminal de verdade, copiado dos repositórios (ou da saída de um comando que rodei).
+ * O HTML vem pronto (com <span> de cor) porque o Astro interpreta chaves dentro de <pre>.
+ */
+interface Props {
+  html: string;
+  /** nome do arquivo ou "terminal" */
+  title: string;
+  caption?: string;
+  terminal?: boolean;
+}
+
+const { html, title, caption, terminal = false } = Astro.props;
+---
+
+<figure class:list={["code", terminal && "code--terminal"]}>
+  <div class="code__bar">
+    <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="code__file">{title}</span>
+  </div>
+  <pre tabindex="0"><code set:html={html} /></pre>
+  {caption && <figcaption class="code__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .code {
+    margin: 0;
+    min-width: 0;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--crust);
+    overflow: hidden;
+  }
+
+  .code__bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .code__dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .code__dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line-2);
+  }
+
+  .code__file {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font: 0.8125rem/1.35 var(--mono);
+    color: var(--subtext);
+  }
+
+  pre {
+    margin: 0;
+    padding: 18px 20px 20px;
+    overflow-x: auto;
+    /* rola para o lado no celular: a barra fina mostra que há mais código */
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+    font: 0.8125rem/1.7 var(--mono);
+    color: var(--text);
+    tab-size: 4;
+  }
+
+  @media (min-width: 900px) {
+    pre {
+      font-size: 0.875rem;
+    }
+  }
+
+  .code__caption {
+    padding: 14px 20px 16px;
+    border-top: 1px solid var(--line);
+    background: var(--card);
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+
+  /* cores de sintaxe, Catppuccin Mocha */
+  .code :global(.k) { color: var(--mauve); }
+  .code :global(.t) { color: var(--yellow); }
+  .code :global(.f) { color: var(--blue); }
+  .code :global(.s) { color: var(--green); }
+  .code :global(.c) { color: #7f849c; }
+  .code :global(.p) { color: var(--accent); user-select: none; }
+  .code :global(.o) { color: var(--subtext); }
+</style>

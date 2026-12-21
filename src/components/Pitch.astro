@@ -1,0 +1,75 @@
+---
+/* O texto de um projeto: título, explicação, com o que foi feito e em que pé está. */
+import type { Project } from "../content/site";
+
+interface Props {
+  project: Project;
+  /** split: título à esquerda e texto à direita; stack: tudo numa coluna */
+  layout?: "split" | "stack";
+  center?: boolean;
+}
+
+const { project, layout = "split", center = false } = Astro.props;
+const list = (items: readonly string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(", ")} e ${items.at(-1)}` : (items[0] ?? "");
+---
+
+<div class:list={["pitch", `pitch--${layout}`, center && "pitch--center"]}>
+  <h3 class="pitch__title">{project.title}</h3>
+  <div class="pitch__copy">
+    <p class="pitch__lede">{project.lede}</p>
+    <p class="pitch__meta">Feito com {list(project.stack)}. {project.status}</p>
+  </div>
+</div>
+
+<style>
+  .pitch {
+    display: grid;
+    gap: 24px;
+  }
+
+  @media (min-width: 900px) {
+    .pitch--split {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 72px;
+    }
+  }
+
+  .pitch--center {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pitch__title {
+    font-size: clamp(2rem, 9vw, 4.5rem);
+    font-weight: 800;
+    font-variation-settings: "opsz" 96;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .pitch__copy {
+    display: grid;
+    gap: 18px;
+  }
+
+  .pitch--split .pitch__copy {
+    padding-top: 0.4em;
+  }
+
+  .pitch--center .pitch__copy {
+    justify-items: center;
+  }
+
+  .pitch__lede {
+    font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+    line-height: 1.45;
+    max-width: 40ch;
+  }
+
+  .pitch__meta {
+    color: var(--subtext);
+    max-width: 52ch;
+  }
+</style>

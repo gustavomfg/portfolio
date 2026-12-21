@@ -79,7 +79,7 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.lenis) {
+  html {
     scroll-behavior: smooth;
   }
 }
@@ -164,7 +164,7 @@ a {
 
 .small {
   font-size: 0.9375rem;
-  color: var(--muted);
+  color: var(--subtext);
 }
 
 .mono {
@@ -190,19 +190,17 @@ a {
   text-decoration: none;
   cursor: pointer;
   transition:
-    transform 0.5s var(--spring),
+    transform 0.16s var(--ease-out),
     background-color 0.2s,
     border-color 0.2s;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
   border-color: var(--muted);
 }
 
 .btn:active {
   transform: scale(0.97);
-  transition-duration: 0.12s;
 }
 
 .btn--primary {
@@ -244,29 +242,6 @@ kbd {
 }
 
 /* ------------------------------------------------------------------ surfaces */
-
-.card {
-  position: relative;
-  border-radius: var(--r-lg);
-  border: 1px solid var(--line);
-  background: var(--card);
-  padding: clamp(22px, 3vw, 32px);
-  transition:
-    transform 0.7s var(--spring),
-    border-color 0.3s;
-}
-
-.card h3 {
-  font-size: 1.1875rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  margin-bottom: 8px;
-}
-
-.card p {
-  color: var(--subtext);
-  font-size: 1rem;
-}
 
 .window {
   position: relative;
@@ -333,11 +308,10 @@ html.js [data-reveal] {
 }
 
 html.js [data-reveal="name"] {
-  transform: translate3d(0, 0.18em, 0) scale(0.9);
-  transform-origin: 50% 80%;
+  transform: translate3d(0, 0.12em, 0);
   transition:
     opacity 0.6s var(--ease-out),
-    transform 1.3s var(--spring-bouncy);
+    transform 0.9s var(--ease-out);
 }
 
 html.js [data-reveal].is-in {
@@ -358,27 +332,21 @@ html.js [data-reveal].is-in {
     scroll-behavior: auto !important;
   }
 
-  .btn,
-  .card {
+  .btn {
     transition-duration: 0.01ms;
   }
 }
 
 /* ------------------------------------------------------------------ cenas (etapa 2) */
 
-html {
-  transition: --accent 0.6s ease;
-}
-
 /* trilhos: a cena fica parada (sticky) enquanto o scroll avança; nada prende a página */
-html.has-scenes .is-scene > :is(.limiar__sticky, .eco__sticky, .aceno__sticky) {
+html.has-scenes .is-scene > :is(.limiar__sticky, .eco__sticky) {
   position: sticky;
   top: calc(var(--nav-h) + 4vh);
 }
 
 html.has-scenes .limiar__track.is-scene { height: 280vh; }
 html.has-scenes .eco__track.is-scene { height: 320vh; }
-html.has-scenes .aceno__track.is-scene { height: 200vh; }
 
 html.has-scenes .limiar__track.is-scene .limiar__screen {
   width: min(100% - 2 * var(--gutter), var(--max), 76vh * 16 / 9);
@@ -389,9 +357,8 @@ html.has-scenes .eco__track.is-scene > .eco__sticky {
 }
 
 /* elementos movidos pelo GSAP não podem ter transição CSS no transform */
-html.has-scenes [data-hero-window],
 html.has-scenes .is-scene [data-eco-step] {
-  transition: opacity 0.5s var(--ease-out), transform 0.7s var(--spring), border-color 0.3s;
+  transition: opacity 0.3s var(--ease-out), border-color 0.3s;
 }
 
 html.has-scenes [data-hero-window] {
@@ -399,36 +366,20 @@ html.has-scenes [data-hero-window] {
   will-change: transform;
 }
 
-html.has-scenes .is-scene [data-eco-step].is-in {
-  opacity: 0.42;
+/* Eco: o passo atual fica aceso; os anteriores, marcados; os próximos, apagados */
+html.has-scenes .is-scene [data-eco-step] {
+  opacity: 0.45;
 }
 
-html.has-scenes .is-scene [data-eco-step].is-done.is-in {
+html.has-scenes .is-scene [data-eco-step].is-done {
   opacity: 0.75;
 }
 
-html.has-scenes .is-scene [data-eco-step].is-active.is-in {
+html.has-scenes .is-scene [data-eco-step].is-active {
   opacity: 1;
-  transform: translate3d(-10px, 0, 0) scale(1.03);
   border-color: var(--accent);
 }
 
-[data-limiar-clock],
-[data-lume-stage] [data-panel] {
+[data-limiar-clock] {
   will-change: transform, opacity;
-}
-
-.bg-shader {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100vw !important;
-  height: 100vh !important;
-  opacity: 0;
-  transition: opacity 1.6s ease;
-  pointer-events: none;
-}
-
-.bg-shader.is-on {
-  opacity: 1;
 }

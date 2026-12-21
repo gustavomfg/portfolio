@@ -8,7 +8,7 @@ import { contact, site } from "../content/site";
     <p class="contact__lede">{contact.lede}</p>
 
     <div class="contact__mail">
-      <a class="contact__address" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="contact__address" href={`mailto:${site.email}`}>{site.email.split("@")[0]}<wbr />@{site.email.split("@")[1]}</a>
       <button class="btn contact__copy" type="button" data-copy={site.email} hidden>Copiar e-mail</button>
     </div>
     <p class="contact__status small" role="status" aria-live="polite" data-copy-status></p>
@@ -33,7 +33,7 @@ import { contact, site } from "../content/site";
   }
 
   .contact__title {
-    font-size: clamp(3.25rem, 11vw, 9rem);
+    font-size: clamp(2.25rem, 11vw, 9rem);
     font-weight: 800;
     font-variation-settings: "opsz" 96;
     line-height: 0.9;
@@ -57,20 +57,32 @@ import { contact, site } from "../content/site";
 
   /* o e-mail é a ação principal: grande, na cor de destaque, sublinhado que cresce no hover */
   .contact__address {
-    font-size: clamp(1.5rem, 4.4vw, 3.25rem);
+    font-size: clamp(1.25rem, 6vw, 3.25rem);
     font-weight: 700;
     font-variation-settings: "opsz" 72;
     letter-spacing: -0.03em;
     color: var(--accent);
     text-decoration: none;
     overflow-wrap: anywhere;
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 3px no-repeat;
+    position: relative;
     padding-bottom: 4px;
-    transition: background-size 0.6s var(--spring);
   }
 
-  .contact__address:hover {
-    background-size: 100% 3px;
+  /* sublinhado que cresce no hover, só com transform */
+  .contact__address::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    border-radius: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .contact__address:hover::after {
+    transform: scaleX(1);
   }
 
   .contact__copy[hidden] {

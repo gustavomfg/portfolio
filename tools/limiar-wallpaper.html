@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  Fundo próprio do Limiar no portfólio: um shader GLSL com a paleta Catppuccin Mocha.
+  Abra no navegador em 1920x1080 e capture a tela; o resultado vai para assets/capturas/limiar/limiar-fundo.webp
+  e serve de UMBRA_WALLPAPER para refazer as capturas do modo preview.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Limiar: fundo</title>
+<style>html,body{margin:0;height:100%;background:#11111b}canvas{display:block;width:100vw;height:100vh}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const frag = `
+precision highp float;
+uniform vec2 uRes;
+
+// Catppuccin Mocha
+const vec3 CRUST  = vec3(0.067, 0.067, 0.106);
+const vec3 BASE   = vec3(0.118, 0.118, 0.180);
+const vec3 SURF0  = vec3(0.192, 0.196, 0.267);
+const vec3 SURF1  = vec3(0.271, 0.278, 0.353);
+const vec3 MAUVE  = vec3(0.796, 0.651, 0.969);
+const vec3 PINK   = vec3(0.961, 0.761, 0.906);
+const vec3 PEACH  = vec3(0.980, 0.702, 0.529);
+const vec3 LAVEN  = vec3(0.706, 0.745, 0.996);
+const vec3 BLUE   = vec3(0.537, 0.706, 0.980);
+
+float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+float noise(float x){ float i=floor(x), f=fract(x); float a=hash(vec2(i,1.7)), b=hash(vec2(i+1.,1.7)); return mix(a,b,f*f*(3.-2.*f)); }
+float fbm(float x){ float v=0., a=.5; for(int i=0;i<6;i++){ v+=a*noise(x); x*=2.03; a*=.5; } return v; }
+
+// altura de uma serra na coordenada x
+float ridge(float x, float seed, float base, float amp){ return base + amp*(fbm(x*2.2+seed) - .5) + amp*.35*(1.-abs(fbm(x*7.+seed*3.)*2.-1.)); }
+
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;          // 0..1, y para cima
+  float ar = uRes.x / uRes.y;
+  vec2 p = vec2(uv.x*ar, uv.y);
+
+  // céu: do crust no topo a um brilho rosa e pêssego no horizonte
+  vec3 col = mix(BASE, CRUST, smoothstep(.35, 1., uv.y));
+  float glowY = .34;
+  float h = exp(-pow((uv.y-glowY)*3.2, 2.));
+  col = mix(col, mix(MAUVE, PINK, .45), h*.55);
+  col = mix(col, PEACH, exp(-pow((uv.y-glowY+.02)*9., 2.))*.35);
+
+  // estrelas
+  vec2 cell = p*90.; vec2 g = floor(cell); float s = hash(g);
+  vec2 sp = g + .2 + .6*vec2(hash(g+7.), hash(g+13.));
+  float sd = length(cell - sp);
+  float star = step(.94, s) * smoothstep(.09, .0, sd/ (0.6+1.4*hash(g+3.))) * smoothstep(.38, .85, uv.y);
+  col += star * mix(LAVEN, vec3(1.), .4) * (.5+.5*hash(g+5.));
+
+  // lua grande e baixa, rosada, à direita
+  vec2 mc = vec2(ar*.70, .58);
+  float d = length(p - mc);
+  col += PINK * .18 * exp(-d*5.5);
+  col = mix(col, mix(PINK, vec3(1.), .25), smoothstep(.135, .13, d));
+
+  // serras, da mais distante para a mais próxima
+  float r1 = ridge(p.x*.55, 3.1, .36, .22);
+  col = mix(col, mix(SURF1, MAUVE, .28), smoothstep(r1+.002, r1-.002, uv.y));
+  float r2 = ridge(p.x*.8, 11.7, .27, .20);
+  col = mix(col, mix(SURF0, BLUE, .12), smoothstep(r2+.002, r2-.002, uv.y));
+  float r3 = ridge(p.x*1.1, 27.3, .17, .17);
+  col = mix(col, mix(BASE, SURF0, .5), smoothstep(r3+.002, r3-.002, uv.y));
+  float r4 = ridge(p.x*1.5, 41.9, .07, .14);
+  col = mix(col, CRUST, smoothstep(r4+.002, r4-.002, uv.y));
+
+  // névoa entre as serras
+  col = mix(col, mix(MAUVE, PINK, .5), .10*exp(-pow((uv.y-.24)*14., 2.)));
+
+  // grão leve para não ter faixas no gradiente
+  col += (hash(gl_FragCoord.xy) - .5) / 255. * 2.;
+  gl_FragColor = vec4(col, 1.);
+}`;
+const vert = `attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
+const c = document.getElementById("c");
+c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio;
+const gl = c.getContext("webgl", { preserveDrawingBuffer: true });
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vert)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, frag)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+gl.uniform2f(gl.getUniformLocation(pr, "uRes"), c.width, c.height);
+gl.viewport(0, 0, c.width, c.height); gl.drawArrays(gl.TRIANGLES, 0, 3);
+document.title = "pronto";
+</script>
+</body>
+</html>

@@ -1,13 +1,20 @@
 ---
 /*
- * O "relógio janela" do Limiar: o fundo desfocado e velado, e os números do relógio como janela
- * para a imagem nítida. Na camada de efeitos, o relógio cresce 2,4x e o véu se dissolve com o scroll,
- * como na transição real (README do UMBRA). Sem o wallpaper aprovado, usa o gradiente pastel que o
- * próprio Limiar mostra quando não há imagem.
+ * Limiar: centralizado. O "relógio janela" recriado no navegador (o relógio cresce e o véu some com o
+ * scroll, como na transição real), depois o texto, a gravação real, as capturas e os detalhes.
+ * O fundo é o shader de tools/limiar-wallpaper.html, feito para o portfólio (sem imagem de terceiros).
  */
 import { getImage } from "astro:assets";
 import MediaFrame from "../MediaFrame.astro";
+import Pitch from "../Pitch.astro";
 import { media, resolve } from "../../content/media";
+import type { Project } from "../../content/site";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
 
 const wall = resolve(media.limiarWallpaper);
 const wallUrl = wall.kind === "image" ? (await getImage({ src: wall.src, format: "webp", width: 1600 })).src : null;
@@ -45,13 +52,17 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
           <p class="limiar__pill"><span class="limiar__avatar">A</span>Ana Lima<span class="limiar__sep"></span><span class="limiar__ph">Senha</span><span class="limiar__go">→</span></p>
         </div>
       </div>
-      <p class="small limiar__caption wrap">Recriação no navegador, com o usuário de demonstração “Ana Lima” das capturas oficiais.</p>
+      <p class="limiar__note wrap">Recriação no navegador. O fundo é um shader que escrevi para o portfólio.</p>
     </div>
+  </div>
+
+  <div class="wrap limiar__pitch">
+    <Pitch project={project} layout="stack" center />
   </div>
 
   <div class="limiar__video wrap">
     <MediaFrame media={media.limiarTransition} ratio="16 / 9" sizes="(min-width: 1200px) 1100px, 92vw" />
-    <p class="small limiar__gallery-note">Gravação real do modo preview (scripts/capture-preview.sh), com o gravador do Caelestia.</p>
+    <p class="limiar__note">Gravação real do modo de prévia do Limiar: senha errada, senha certa e a entrada na sessão.</p>
   </div>
 
   <div class="limiar__gallery wrap">
@@ -59,10 +70,18 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
     <MediaFrame media={media.limiarFailure} sizes="(min-width: 900px) 380px, 92vw" widths={[480, 800]} />
     <MediaFrame media={media.limiarSession} sizes="(min-width: 900px) 380px, 92vw" widths={[480, 800]} />
   </div>
-  <p class="small limiar__gallery-note wrap">Capturas reais do modo preview, feitas pelo script do repositório: pedindo a senha, senha errada e menu de sessões.</p>
+  <p class="limiar__note wrap">Pedindo a senha, depois de uma senha errada e com o menu de sessões aberto.</p>
+
+  <ul class="limiar__points wrap">
+    {project.points.map((point) => <li>{point}</li>)}
+  </ul>
 </div>
 
 <style>
+  .limiar {
+    margin-top: clamp(56px, 10vh, 112px);
+  }
+
   .limiar__screen {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -159,10 +178,33 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
     color: #cfc3e3;
   }
 
-  .limiar__caption,
-  .limiar__gallery-note {
+  .limiar__note {
     margin-top: 14px;
     text-align: center;
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+
+  .limiar__pitch {
+    margin-top: clamp(64px, 11vh, 128px);
+  }
+
+  .limiar__points {
+    list-style: none;
+    margin-top: clamp(56px, 9vh, 96px);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px 56px;
+    max-width: 960px;
+    font-size: 1.0625rem;
+    color: var(--subtext);
+  }
+
+  @media (min-width: 760px) {
+    .limiar__points {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   .limiar__video {
@@ -171,7 +213,7 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
 
   .limiar__gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 16px;
     margin-top: clamp(48px, 8vh, 88px);
   }

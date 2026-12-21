@@ -5,7 +5,15 @@
  * O vídeo real fica para o Gustavo gravar (só as mãos, sem rosto).
  */
 import MediaFrame from "../MediaFrame.astro";
+import Pitch from "../Pitch.astro";
 import { media } from "../../content/media";
+import type { Project } from "../../content/site";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
 
 // mão direita aberta, palma para a câmera (coordenadas num quadro 400×400)
 const points: readonly [number, number][] = [
@@ -35,17 +43,18 @@ const bones = connections.map(([a, b], i) => {
 });
 
 const gestures = [
-  { g: "Indicador estendido", a: "move o cursor" },
-  { g: "Polegar + indicador", a: "clique e arrasto" },
-  { g: "Polegar + médio", a: "clique direito" },
-  { g: "Mão aberta, de lado", a: "troca de área de trabalho" },
-  { g: "Punho fechado", a: "pausa" },
+  { g: "Indicador estendido", a: "Move o cursor" },
+  { g: "Polegar com indicador", a: "Clica e arrasta" },
+  { g: "Polegar com médio", a: "Clique direito" },
+  { g: "Mão aberta para o lado", a: "Troca de área de trabalho ou de aba" },
+  { g: "Duas mãos", a: "Abre um teclado na tela" },
+  { g: "Punho fechado", a: "Pausa tudo" },
 ] as const;
 ---
 
 <div class="aceno wrap" data-scene="aceno">
-  <div class="aceno__track" data-aceno-track>
-    <div class="aceno__sticky">
+  <div data-aceno-track>
+    <div>
       <div class="aceno__grid">
         <div class="aceno__stage">
           {media.acenoVideo.kind === "pending" ? <div class="aceno__canvas" aria-hidden="true" /> : <MediaFrame media={media.acenoVideo} ratio="4 / 3" />}
@@ -70,17 +79,19 @@ const gestures = [
         </div>
 
         <div class="aceno__legend">
-          <p class="aceno__count">O MediaPipe acompanha 21 pontos em cada mão. Cada gesto vira um evento de mouse ou de teclado.</p>
-          <dl>
-            {
-              gestures.map((item, i) => (
-                <div>
-                  <dt>{item.g}</dt>
-                  <dd>{item.a}</dd>
-                </div>
-              ))
-            }
-          </dl>
+          <Pitch project={project} layout="stack" />
+          <table class="aceno__table">
+            <caption class="sr-only">Gestos e o que cada um faz</caption>
+            <thead>
+              <tr><th scope="col">Gesto</th><th scope="col">O que faz</th></tr>
+            </thead>
+            <tbody>
+              {gestures.map((item) => (
+                <tr><th scope="row">{item.g}</th><td>{item.a}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="aceno__note">Começa desarmado: nada é enviado antes de eu apertar espaço.</p>
         </div>
       </div>
     </div>
@@ -88,6 +99,10 @@ const gestures = [
 </div>
 
 <style>
+  .aceno {
+    margin-top: clamp(56px, 10vh, 112px);
+  }
+
   .aceno__grid {
     display: grid;
     gap: clamp(28px, 4vw, 56px);
@@ -96,7 +111,8 @@ const gestures = [
 
   @media (min-width: 960px) {
     .aceno__grid {
-      grid-template-columns: 1.3fr 1fr;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: start;
     }
   }
 
@@ -147,34 +163,48 @@ const gestures = [
     stroke: var(--blue);
   }
 
-  .aceno__count {
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
-    line-height: 1.4;
-    color: var(--text);
-    margin-bottom: 24px;
-    max-width: 30ch;
-  }
-
-  dl {
-    margin: 0;
+  .aceno__legend {
     display: grid;
+    gap: 32px;
   }
 
-  dl div {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
+  .aceno__legend :global(.pitch__title) {
+    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
   }
 
-  dt {
+  .aceno__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+
+  .aceno__table thead th {
+    padding: 0 0 10px;
+    font-size: 0.875rem;
     font-weight: 600;
+    color: var(--subtext);
+    text-align: left;
   }
 
-  dd {
-    margin: 0;
+  .aceno__table tbody th,
+  .aceno__table td {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .aceno__table tbody th {
+    font-weight: 600;
+    padding-right: 20px;
+  }
+
+  .aceno__table td {
     color: var(--subtext);
-    text-align: right;
+  }
+
+  .aceno__note {
+    font-size: 0.9375rem;
+    color: var(--subtext);
   }
 </style>

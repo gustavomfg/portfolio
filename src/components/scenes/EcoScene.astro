@@ -1,12 +1,26 @@
 ---
 /*
- * O fluxo de permissão do Eco, passo a passo (tools/Gate.java e interface/Hud.qml do prototype-u01).
- * Na camada de efeitos, cada passo acende conforme o scroll; o vídeo do HUD acompanha.
+ * Eco: o texto primeiro, depois o pedido de permissão passo a passo ao lado do HUD real
+ * (tools/Gate.java e interface/Hud.qml do prototype-u01) e, no fim, o código da trava com as proteções.
+ * Na camada de efeitos, cada passo acende conforme o scroll.
  */
 import MediaFrame from "../MediaFrame.astro";
+import Pitch from "../Pitch.astro";
+import Code from "../Code.astro";
 import { media } from "../../content/media";
-import { ecoFlow } from "../../content/site";
+import { ecoFlow, type Project } from "../../content/site";
+import { ecoGate } from "../../content/code";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
 ---
+
+<div class="wrap eco__pitch">
+  <Pitch project={project} />
+</div>
 
 <div class="eco wrap" data-scene="eco">
   <div class="eco__track" data-eco-track>
@@ -14,13 +28,13 @@ import { ecoFlow } from "../../content/site";
       <div class="eco__grid">
         <div class="eco__media">
           <MediaFrame media={media.ecoPermission} ratio="1200 / 760" sizes="(min-width: 1000px) 700px, 92vw" />
-          <p class="small eco__caption">HUD real do Eco, gravado pelo script de demonstração do repositório (sem o modelo e sem dados reais).</p>
+          <p class="eco__caption">O HUD real do Eco, gravado pelo script de demonstração do repositório, sem o modelo e sem dados reais.</p>
         </div>
 
         <ol class="eco__flow" aria-label="Como o Eco pede permissão">
           {
             ecoFlow.map((item, i) => (
-              <li class="eco__step" data-eco-step data-reveal style={`--i:${i}`}>
+              <li class="eco__step" data-eco-step>
                 <span class="eco__n" aria-hidden="true">{i + 1}</span>
                 <div>
                   <h4>{item.step}</h4>
@@ -35,7 +49,46 @@ import { ecoFlow } from "../../content/site";
   </div>
 </div>
 
+<div class="wrap eco__guard">
+  <Code title="src/main/java/ultron/tools/Gate.java" html={ecoGate} caption="Toda ação do Eco passa por esta trava. Se eu não aprovar, nada roda." />
+  <ul class="eco__points">
+    {project.points.map((point) => <li>{point}</li>)}
+  </ul>
+</div>
+
 <style>
+  .eco__pitch {
+    margin-top: clamp(64px, 11vh, 128px);
+  }
+
+  .eco {
+    margin-top: clamp(56px, 10vh, 112px);
+  }
+
+  .eco__guard {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+    margin-top: clamp(64px, 11vh, 128px);
+  }
+
+  @media (min-width: 1000px) {
+    .eco__guard {
+      grid-template-columns: 1.5fr 1fr;
+      gap: 56px;
+    }
+  }
+
+  .eco__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 22px;
+    font-size: 1.0625rem;
+    color: var(--subtext);
+  }
+
   .eco__grid {
     display: grid;
     gap: clamp(28px, 4vw, 56px);
@@ -50,6 +103,8 @@ import { ecoFlow } from "../../content/site";
 
   .eco__caption {
     margin-top: 14px;
+    font-size: 0.9375rem;
+    color: var(--subtext);
   }
 
   .eco__flow {

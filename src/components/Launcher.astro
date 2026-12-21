@@ -81,7 +81,7 @@ const items: Item[] = [
   .launcher::backdrop {
     background: rgba(17, 17, 27, 0.5);
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity 0.2s;
   }
 
   .launcher.is-open::backdrop {
@@ -95,16 +95,14 @@ const items: Item[] = [
     padding: 10px;
     border-radius: 30px;
     border: 1px solid var(--line-2);
-    background: color-mix(in srgb, var(--card) 97%, transparent);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    background: var(--card);
     box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
-    transform: translate3d(0, 40px, 0) scale(0.96);
+    transform: translate3d(0, 12px, 0) scale(0.98);
     opacity: 0;
     transform-origin: 50% 100%;
     transition:
-      transform 0.55s var(--spring-bouncy),
-      opacity 0.25s var(--ease-out);
+      transform 0.2s var(--ease-out),
+      opacity 0.16s var(--ease-out);
   }
 
   .launcher.is-open .launcher__panel {
@@ -130,7 +128,7 @@ const items: Item[] = [
     background: color-mix(in srgb, var(--accent) 16%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
     transform: translate3d(0, var(--y, 0), 0);
-    transition: transform 0.45s var(--spring);
+    transition: transform 0.16s var(--ease-out);
     pointer-events: none;
   }
 
