@@ -50,6 +50,10 @@ export function setupLauncher(go: Go): void {
       return match;
     });
     empty!.hidden = visible.length > 0;
+    // um título de grupo só aparece se sobrou algum item dele
+    list!.querySelectorAll<HTMLElement>("[data-launcher-heading]").forEach((heading) => {
+      heading.hidden = !visible.some((item) => item.dataset["group"] === heading.dataset["launcherHeading"]);
+    });
     select(0);
   }
 
@@ -87,13 +91,23 @@ export function setupLauncher(go: Go): void {
       }
       case "open":
         close();
-        window.open(value, value.startsWith("http") ? "_blank" : "_self", "noopener");
+        window.open(value, "_blank", "noopener");
         break;
+      case "download": {
+        // como o link do hero: baixa o PDF sem sair do portfólio
+        close();
+        const link = Object.assign(document.createElement("a"), { href: value, download: "" });
+        document.body.append(link);
+        link.click();
+        link.remove();
+        break;
+      }
     }
   }
 
   window.addEventListener("keydown", (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    // só Ctrl+K / ⌘K puros: com Shift ou Alt o atalho continua sendo do navegador
+    if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "k") {
       event.preventDefault();
       dialog.open ? close() : open();
     }

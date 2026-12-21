@@ -27,11 +27,13 @@ function setupReveals(): void {
 function setupVideos(): void {
   const videos = document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
   if (reduceMotion.matches) return; // fica com os controles: a pessoa escolhe se toca
+  // vídeos que a pessoa pausou não voltam a tocar sozinhos
+  const pausedByUser = new WeakSet<HTMLVideoElement>();
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && !pausedByUser.has(video)) {
           video.preload = "auto";
           void video.play().catch(() => undefined);
         } else {
@@ -44,6 +46,21 @@ function setupVideos(): void {
   videos.forEach((video) => {
     video.controls = false;
     io.observe(video);
+    const toggle = video.parentElement?.querySelector<HTMLButtonElement>("[data-video-toggle]");
+    if (!toggle) return;
+    toggle.hidden = false;
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.addEventListener("click", () => {
+      const pause = !pausedByUser.has(video);
+      if (pause) {
+        pausedByUser.add(video);
+        video.pause();
+      } else {
+        pausedByUser.delete(video);
+        void video.play().catch(() => undefined);
+      }
+      toggle.setAttribute("aria-pressed", String(pause));
+    });
   });
 }
 

@@ -271,11 +271,7 @@ kbd {
   border-radius: var(--r-lg);
   border: 1.5px dashed var(--line-2);
   color: var(--muted);
-  background: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, var(--card) 70%, transparent) 0 12px,
-    transparent 12px 24px
-  );
+  background: color-mix(in srgb, var(--card) 50%, transparent);
   font-size: 0.9375rem;
 }
 

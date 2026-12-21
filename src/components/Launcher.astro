@@ -3,7 +3,12 @@ import { projects, site } from "../content/site";
 
 type Item = { id: string; label: string; hint: string; group: string; action: string; value: string; keywords: string };
 
+// contato primeiro: é o que quem abre o atalho mais provavelmente quer
 const items: Item[] = [
+  { id: "copiar-email", label: "Copiar e-mail", hint: site.email, group: "Ações", action: "copy", value: site.email, keywords: "email e-mail copiar contato" },
+  { id: "abrir-linkedin", label: "Abrir LinkedIn", hint: "linkedin.com/in/gustavomfg", group: "Ações", action: "open", value: site.linkedin, keywords: "linkedin perfil contato" },
+  { id: "baixar-cv", label: "Baixar currículo", hint: "PDF", group: "Ações", action: "download", value: site.cv, keywords: "currículo cv pdf baixar" },
+  { id: "abrir-github", label: "Abrir GitHub", hint: "github.com/gustavomfg", group: "Ações", action: "open", value: site.github, keywords: "github código repositórios" },
   ...projects.map((p) => ({
     id: `ir-${p.id}`,
     label: p.name,
@@ -15,11 +20,9 @@ const items: Item[] = [
   })),
   { id: "ir-sobre", label: "Sobre mim", hint: "Formação e o que procuro", group: "Ir para", action: "go", value: "#sobre", keywords: "sobre perfil formação" },
   { id: "ir-contato", label: "Contato", hint: "E-mail, LinkedIn e GitHub", group: "Ir para", action: "go", value: "#contato", keywords: "contato falar" },
-  { id: "copiar-email", label: "Copiar e-mail", hint: site.email, group: "Ações", action: "copy", value: site.email, keywords: "email e-mail copiar contato" },
-  { id: "abrir-github", label: "Abrir GitHub", hint: "github.com/gustavomfg", group: "Ações", action: "open", value: site.github, keywords: "github código repositórios" },
-  { id: "abrir-linkedin", label: "Abrir LinkedIn", hint: "linkedin.com/in/gustavomfg", group: "Ações", action: "open", value: site.linkedin, keywords: "linkedin perfil" },
-  { id: "baixar-cv", label: "Baixar currículo", hint: "PDF", group: "Ações", action: "open", value: site.cv, keywords: "currículo cv pdf baixar" },
 ];
+const groups = [...new Set(items.map((item) => item.group))];
+---
 ---
 
 <dialog class="launcher" data-launcher aria-label="Atalho rápido">
@@ -27,20 +30,29 @@ const items: Item[] = [
     <ul class="launcher__list" id="launcher-list" role="listbox" aria-label="Resultados" data-launcher-list>
       <li class="launcher__indicator" aria-hidden="true" data-launcher-indicator></li>
       {
-        items.map((item) => (
-          <li
-            id={item.id}
-            class="launcher__item"
-            role="option"
-            aria-selected="false"
-            data-action={item.action}
-            data-value={item.value}
-            data-keywords={`${item.label} ${item.keywords}`.toLowerCase()}
-          >
-            <span class="launcher__group">{item.group}</span>
-            <span class="launcher__label">{item.label}</span>
-            <span class="launcher__hint">{item.hint}</span>
-          </li>
+        groups.map((group) => (
+          <>
+            <li class="launcher__heading" role="presentation" data-launcher-heading={group}>
+              {group}
+            </li>
+            {items
+              .filter((item) => item.group === group)
+              .map((item) => (
+                <li
+                  id={item.id}
+                  class="launcher__item"
+                  role="option"
+                  aria-selected="false"
+                  data-group={group}
+                  data-action={item.action}
+                  data-value={item.value}
+                  data-keywords={`${item.label} ${item.keywords}`.toLowerCase()}
+                >
+                  <span class="launcher__label">{item.label}</span>
+                  <span class="launcher__hint">{item.hint}</span>
+                </li>
+              ))}
+          </>
         ))
       }
       <li class="launcher__empty" data-launcher-empty hidden>Nada encontrado.</li>
@@ -135,8 +147,7 @@ const items: Item[] = [
   .launcher__item {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "label group" "hint group";
+    grid-template-columns: minmax(0, 1fr);
     padding: 9px 16px;
     border-radius: 20px;
     cursor: pointer;
@@ -147,21 +158,28 @@ const items: Item[] = [
   }
 
   .launcher__label {
-    grid-area: label;
     font-weight: 600;
   }
 
   .launcher__hint {
-    grid-area: hint;
     font-size: 0.875rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .launcher__heading {
+    padding: 12px 16px 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
     color: var(--muted);
   }
 
-  .launcher__group {
-    grid-area: group;
-    align-self: center;
-    font-size: 0.75rem;
-    color: var(--muted);
+  .launcher__heading:first-of-type {
+    padding-top: 4px;
+  }
+
+  .launcher__heading[hidden] {
+    display: none;
   }
 
   .launcher__empty {

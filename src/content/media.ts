@@ -2,7 +2,7 @@
  * Capturas e vídeos dos projetos (arquivos em /assets/capturas).
  *
  * `approved: false` = ainda não aprovado pelo Gustavo. Em `npm run dev` aparece com o selo "prévia";
- * no build de produção o espaço fica marcado, sem o arquivo. Para liberar, troque para `true`.
+ * no build de produção ela simplesmente não aparece. Para liberar, troque para `true`.
  */
 import type { ImageMetadata } from "astro";
 
@@ -50,7 +50,7 @@ export type Media = Still | Clip | Pending;
 
 const showUnapproved = import.meta.env.DEV;
 
-/** Se a mídia não foi aprovada e estamos em produção, vira um espaço marcado. */
+/** Se a mídia não foi aprovada e estamos em produção, vira "pending" (e o MediaFrame não mostra nada). */
 export function resolve(media: Media, ratio = "16 / 10"): Media {
   if (media.kind === "pending" || media.approved || showUnapproved) return media;
   return { kind: "pending", note: "Captura aguardando aprovação.", ratio };

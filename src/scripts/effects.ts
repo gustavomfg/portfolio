@@ -12,8 +12,10 @@ function focusTarget(hash: string): void {
   const target = document.querySelector<HTMLElement>(hash);
   if (!target) return;
   history.replaceState(null, "", hash);
-  target.setAttribute("tabindex", "-1");
-  target.focus({ preventScroll: true });
+  // foca o título da seção, não a seção inteira (que ganharia um contorno de milhares de pixels)
+  const heading = target.querySelector<HTMLElement>("h2") ?? target;
+  heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
 }
 
 setupLauncher((hash) => {
