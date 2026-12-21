@@ -39,3 +39,6 @@ skills-lock.json
 /.claude/agents/impeccable-*
 /.claude/settings.local.json
 /.claude/impeccable-home
+
+# worktrees dos agentes do Claude Code
+/.claude/worktrees

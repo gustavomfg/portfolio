@@ -1,8 +1,10 @@
 ---
 import { hero, heroFeatured, heroProof, projects, site } from "../content/site";
+import HeroBackdrop from "./HeroBackdrop.astro";
 ---
 
 <section id="topo" class="hero" data-accent="mauve" data-chapter="mauve" aria-labelledby="hero-title">
+  <HeroBackdrop />
   <div class="hero__inner wrap">
     <div class="hero__text">
       <p class="hero__badge">{hero.badge}</p>
@@ -55,6 +57,9 @@ import { hero, heroFeatured, heroProof, projects, site } from "../content/site";
 
 <style>
   .hero {
+    /* o fundo (HeroBackdrop) fica preso aqui, atrás do conteúdo */
+    position: relative;
+    isolation: isolate;
     padding-block: calc(var(--nav-h) + clamp(40px, 9vh, 112px)) clamp(24px, 6vh, 64px);
   }
 
@@ -94,9 +99,8 @@ import { hero, heroFeatured, heroProof, projects, site } from "../content/site";
     /* mínimo em vw: com o texto do navegador a 200%, o nome não pode alargar a página */
     font-size: clamp(2.75rem, 17vw, 9.5rem);
     font-weight: 800;
-    font-variation-settings: "opsz" 96;
     line-height: 0.86;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
     margin-left: -0.04em;
   }
 
@@ -205,7 +209,6 @@ import { hero, heroFeatured, heroProof, projects, site } from "../content/site";
   .hero__pname {
     font-size: clamp(1.625rem, 2.6vw, 2.125rem);
     font-weight: 800;
-    font-variation-settings: "opsz" 48;
     letter-spacing: -0.03em;
     line-height: 1.05;
     color: var(--accent);

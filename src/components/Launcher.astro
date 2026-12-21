@@ -90,7 +90,7 @@ const groups = [...new Set(items.map((item) => item.group))];
   }
 
   .launcher::backdrop {
-    background: rgba(17, 17, 27, 0.5);
+    background: color-mix(in srgb, var(--crust) 50%, transparent);
     opacity: 0;
     transition: opacity 0.2s;
   }
