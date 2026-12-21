@@ -1,0 +1,146 @@
+---
+/*
+ * Código ou terminal de verdade, copiado dos repositórios (ou da saída de um comando que rodei).
+ * O HTML vem pronto (com <span> de cor) porque o Astro interpreta chaves dentro de <pre>.
+ */
+interface Props {
+  html: string;
+  /** nome do arquivo ou "terminal" */
+  title: string;
+  caption?: string;
+  terminal?: boolean;
+  /** linhas comentadas: [índice da linha (0 = primeira), número da nota] */
+  marks?: readonly (readonly [number, number])[];
+}
+
+const { html, title, caption, terminal = false, marks } = Astro.props;
+// com marcas, cada linha vira um <span>; os spans de cor nunca atravessam linhas
+const marked = marks
+  ? html
+      .split("\n")
+      .map((line, i) => {
+        const mark = marks.find(([at]) => at === i)?.[1];
+        return mark ? `<span class="code__line" data-mark="${mark}">${line}</span>` : `<span class="code__line">${line}</span>`;
+      })
+      .join("\n")
+  : html;
+---
+
+<figure class:list={["code", terminal && "code--terminal", marks && "code--marked"]}>
+  <div class="code__bar">
+    <span class="code__file">{title}</span>
+  </div>
+  <pre tabindex="0"><code set:html={marked} /></pre>
+  {/* a legenda pode trazer um link (slot "caption"), além do texto simples */}
+  {(caption || Astro.slots.has("caption")) && (
+    <figcaption class="code__caption">
+      {caption}
+      <slot name="caption" />
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .code {
+    margin: 0;
+    min-width: 0;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--crust);
+    overflow: hidden;
+  }
+
+  .code__bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .code__file {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font: 0.8125rem/1.35 var(--mono);
+    font-variation-settings: "MONO" 1;
+    color: var(--subtext);
+  }
+
+  pre {
+    margin: 0;
+    padding: 18px 20px 20px;
+    overflow-x: auto;
+    /* rola para o lado no celular: a barra fina mostra que há mais código */
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+    font: 0.8125rem/1.7 var(--mono);
+    font-variation-settings: "MONO" 1;
+    color: var(--text);
+    tab-size: 4;
+  }
+
+  @media (min-width: 900px) {
+    pre {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* no celular as linhas quebram, em vez de esconder o fim (onde costuma estar o que importa) */
+  @media (max-width: 600px) {
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* linhas com nota: número na margem e a linha levemente acesa */
+  .code--marked pre {
+    padding-left: 48px;
+  }
+
+  .code :global(.code__line) {
+    position: relative;
+    display: inline-block;
+    min-width: 100%;
+  }
+
+  .code :global(.code__line[data-mark]) {
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    box-shadow: -48px 0 0 color-mix(in srgb, var(--accent) 9%, transparent);
+  }
+
+  .code :global(.code__line[data-mark])::before {
+    content: attr(data-mark);
+    position: absolute;
+    left: -38px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--crust);
+    font: 700 0.6875rem/1 var(--font);
+  }
+
+  .code__caption {
+    padding: 14px 20px 16px;
+    border-top: 1px solid var(--line);
+    background: var(--card);
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+
+  /* cores de sintaxe da paleta do site: palavra-chave no lilás do wallpaper do Limiar,
+     tipos em amarelo; comentário com 4.9:1 sobre o fundo do bloco */
+  .code :global(.k) { color: #cbbaeb; }
+  .code :global(.t) { color: var(--yellow); }
+  .code :global(.f) { color: var(--blue); }
+  .code :global(.s) { color: var(--green); }
+  .code :global(.c) { color: #897c84; }
+  .code :global(.p) { color: var(--accent); user-select: none; }
+  .code :global(.o) { color: var(--subtext); }
+</style>

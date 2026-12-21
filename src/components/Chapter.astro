@@ -1,0 +1,167 @@
+---
+/*
+ * Moldura de um projeto. A abertura padrão (nome, frase e o link do código) só serve ao Limiar, cujo nome é
+ * uma janela; Lume, Eco e Aceno abrem do próprio jeito (opener="none") e põem o link do código perto do nome.
+ * O nome antigo aparece uma vez só: aqui, junto do link, ou na legenda onde ele está visível na tela.
+ * O corpo vem no slot e é diferente em cada projeto.
+ */
+import { getImage } from "astro:assets";
+import type { Project } from "../content/site";
+import { media } from "../content/media";
+
+interface Props {
+  project: Project;
+  align?: "start" | "center" | "end";
+  featured?: boolean;
+  /**
+   * Como o nome abre o capítulo (cada projeto do seu jeito):
+   * name: o nome gigante; window: o nome é uma janela para o fundo do Limiar (como o relógio dele);
+   * none: o próprio projeto põe o título (h2 com id `${id}-nome`) dentro do layout.
+   */
+  opener?: "name" | "window" | "none";
+}
+
+const { project, align = "start", featured = false, opener = "name" } = Astro.props;
+const clip =
+  opener === "window" && media.limiarWallpaper.kind === "image"
+    ? (await getImage({ src: media.limiarWallpaper.src, format: "webp", width: 1600 })).src
+    : null;
+const titleId = `${project.id}-nome`;
+// "github.com/gustavomfg/NOCT": o nome real do repositório já responde de onde vem o código
+const repoPath = (href: string) => href.replace(/^https?:\/\//, "");
+---
+
+<section
+  id={project.id}
+  class:list={["chapter", `chapter--${align}`, featured && "chapter--featured"]}
+  data-accent={project.accent}
+  data-chapter={project.accent}
+  aria-labelledby={titleId}
+>
+  {
+    opener !== "none" && (
+      <header class="chapter__intro wrap">
+        <h2
+          id={titleId}
+          class:list={["chapter__name", clip && "chapter__name--window"]}
+          style={clip ? `--clip: url(${clip})` : undefined}
+          data-reveal="name"
+        >
+          {project.name}
+        </h2>
+        <p class="chapter__kicker">{project.kicker}</p>
+        {project.repo && (
+          <p class="chapter__code">
+            <a class="repo-link" href={project.repo.href} rel="noopener" target="_blank">
+              {repoPath(project.repo.href)}<span class="repo-link__arrow" aria-hidden="true">↗</span>
+              <span class="sr-only">: código do {project.name} no GitHub (abre em nova aba)</span>
+            </a>
+            <span class="chapter__former">{project.formerNote}</span>
+          </p>
+        )}
+      </header>
+    )
+  }
+
+  <slot />
+
+</section>
+
+<style>
+  .chapter {
+    position: relative;
+    padding-block: clamp(84px, 14vh, 152px) 0;
+  }
+
+  .chapter__intro {
+    display: grid;
+  }
+
+  .chapter--center .chapter__intro {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .chapter__name {
+    font-size: clamp(3rem, 19vw, 15rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.038em;
+    color: var(--accent);
+    /* o nome encosta na margem óptica: a perna do L e do E começam antes da caixa */
+    margin-left: -0.05em;
+  }
+
+  .chapter--center .chapter__name {
+    margin-left: 0;
+  }
+
+  .chapter--end .chapter__intro {
+    text-align: right;
+    justify-items: end;
+  }
+
+  .chapter--end .chapter__name {
+    margin-left: 0;
+    margin-right: -0.04em;
+  }
+
+  /* Limiar: as letras mostram o fundo nítido, como os números do relógio dele */
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .chapter__name--window {
+      background: var(--clip) 70% 46% / 150% auto no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      /* o fundo é escuro atrás das letras: clareia como o relógio da cena (.limiar__lit) */
+      filter: brightness(1.35) saturate(1.2);
+    }
+  }
+
+  .chapter--featured .chapter__name {
+    font-size: clamp(3.5rem, 24vw, 19rem);
+  }
+
+  /* a frase que define o projeto, um degrau abaixo do título do texto (que é a afirmação principal) */
+  .chapter__kicker {
+    margin-top: clamp(16px, 2.5vh, 28px);
+    max-width: 32ch;
+    font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  /* o link do código, logo abaixo da frase: o caminho do repositório e, embaixo, o nome antigo */
+  .chapter__code {
+    display: grid;
+    gap: 4px;
+    margin-top: clamp(16px, 2.5vh, 24px);
+    font-size: 0.875rem;
+  }
+
+  .chapter__code a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.25em;
+    width: fit-content;
+    min-height: 24px;
+  }
+
+  .chapter__code a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .chapter--center .chapter__code {
+    justify-items: center;
+  }
+
+  .chapter--end .chapter__code {
+    justify-items: end;
+  }
+
+  .chapter__former {
+    color: var(--subtext);
+  }
+</style>

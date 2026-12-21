@@ -1,0 +1,247 @@
+---
+/*
+ * Os 21 pontos que o MediaPipe acompanha em cada mão, ligados como no modelo de mão dele.
+ * Os ossos são linhas horizontais giradas até o lugar: desenhá-los é só um scaleX (transform).
+ * O vídeo real fica para o Gustavo gravar (só as mãos, sem rosto).
+ */
+import MediaFrame from "../MediaFrame.astro";
+import Pitch from "../Pitch.astro";
+import { media } from "../../content/media";
+import type { Project } from "../../content/site";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+// mão direita aberta, palma para a câmera (coordenadas num quadro 400×400)
+const points: readonly [number, number][] = [
+  [200, 362],
+  [152, 334], [117, 298], [93, 264], [72, 233],
+  [166, 242], [156, 182], [151, 142], [147, 106],
+  [201, 234], [199, 166], [198, 121], [197, 82],
+  [234, 242], [241, 182], [245, 142], [248, 109],
+  [263, 260], [280, 214], [290, 184], [299, 156],
+];
+
+const connections: readonly [number, number][] = [
+  [0, 1], [1, 2], [2, 3], [3, 4],
+  [0, 5], [5, 6], [6, 7], [7, 8],
+  [5, 9], [9, 10], [10, 11], [11, 12],
+  [9, 13], [13, 14], [14, 15], [15, 16],
+  [13, 17], [17, 18], [18, 19], [19, 20],
+  [0, 17],
+];
+
+const bones = connections.map(([a, b], i) => {
+  const [x1, y1] = points[a]!;
+  const [x2, y2] = points[b]!;
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  return { x1, y1, length, angle, i };
+});
+
+const gestures = [
+  { g: "Indicador estendido", a: "Move o cursor" },
+  { g: "Polegar com indicador", a: "Clica e arrasta" },
+  { g: "Polegar com médio", a: "Clique direito" },
+  { g: "Mão aberta para o lado", a: "Troca de área de trabalho ou de aba" },
+  { g: "Duas mãos", a: "Abre um teclado na tela" },
+  { g: "Punho fechado", a: "Pausa tudo" },
+] as const;
+---
+
+<div class="aceno wrap" data-scene="aceno">
+  <div data-aceno-track>
+    <div>
+      <div class="aceno__grid">
+        <header class="aceno__intro">
+          <h2 id={`${project.id}-nome`} class="aceno__name" data-reveal="name">{project.name}</h2>
+          <p class="aceno__kicker">{project.kicker}</p>
+        </header>
+        <div class="aceno__stage">
+          {media.acenoVideo.kind === "pending" ? <div class="aceno__canvas" aria-hidden="true" /> : <MediaFrame media={media.acenoVideo} ratio="4 / 3" />}
+          <svg class="aceno__hand" viewBox="0 0 400 400" role="img" aria-label="Os 21 pontos da mão ligados por linhas, como o MediaPipe os desenha.">
+            <g class="aceno__bones">
+              {
+                bones.map((bone) => (
+                  <g transform={`translate(${bone.x1} ${bone.y1}) rotate(${bone.angle.toFixed(2)})`}>
+                    <line class="bone" data-bone x1="0" y1="0" x2={bone.length.toFixed(2)} y2="0" style={`--i:${bone.i}`} />
+                  </g>
+                ))
+              }
+            </g>
+            <g class="aceno__points">
+              {
+                points.map(([x, y], i) => (
+                  <circle class:list={["joint", (i === 4 || i === 8) && "joint--tip"]} data-joint cx={x} cy={y} r={i === 0 ? 7 : 5.5} style={`--i:${i}`} />
+                ))
+              }
+            </g>
+          </svg>
+        </div>
+
+        <div class="aceno__legend">
+          <Pitch project={project} layout="stack" />
+          <table class="aceno__table">
+            <caption class="sr-only">Gestos e o que cada um faz</caption>
+            <thead>
+              <tr><th scope="col">Gesto</th><th scope="col">O que faz</th></tr>
+            </thead>
+            <tbody>
+              {gestures.map((item) => (
+                <tr><th scope="row">{item.g}</th><td>{item.a}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="aceno__note">Começa desarmado: nada é enviado antes de eu apertar espaço.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .aceno__intro {
+    display: grid;
+    gap: 12px;
+  }
+
+  .aceno__name {
+    font-size: clamp(3rem, 12vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.038em;
+    margin-left: -0.05em;
+    color: var(--accent);
+  }
+
+  .aceno__kicker {
+    font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  .aceno__grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  /* no celular: nome, mão, texto; no desktop: a mão à esquerda ocupando as duas linhas */
+  @media (min-width: 960px) {
+    .aceno__grid {
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-areas: "stage intro" "stage legend";
+      grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+
+    .aceno__intro {
+      grid-area: intro;
+    }
+
+    .aceno__stage {
+      grid-area: stage;
+    }
+
+    .aceno__legend {
+      grid-area: legend;
+    }
+  }
+
+  .aceno__stage {
+    position: relative;
+  }
+
+  /* a mão fica na tela enquanto a legenda, mais longa, passa ao lado */
+  @media (min-width: 960px) {
+    .aceno__stage {
+      position: sticky;
+      top: calc(var(--nav-h) + 6vh);
+    }
+  }
+
+  .aceno__canvas {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(60% 55% at 50% 48%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%),
+      var(--crust);
+  }
+
+  .aceno__hand {
+    position: absolute;
+    inset: 3% 0 13%;
+    width: 100%;
+    height: 84%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .bone {
+    stroke: var(--blue);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    opacity: 0.85;
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+  }
+
+  .joint {
+    fill: var(--base);
+    stroke: var(--text);
+    stroke-width: 2.5;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .joint--tip {
+    fill: var(--blue);
+    stroke: var(--blue);
+  }
+
+  .aceno__legend {
+    display: grid;
+    gap: 32px;
+  }
+
+  .aceno__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+
+  .aceno__table thead th {
+    padding: 0 0 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--subtext);
+    text-align: left;
+  }
+
+  .aceno__table tbody th,
+  .aceno__table td {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .aceno__table tbody th {
+    font-weight: 600;
+    padding-right: 20px;
+  }
+
+  .aceno__table td {
+    color: var(--subtext);
+  }
+
+  .aceno__note {
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+</style>

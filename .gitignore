@@ -1,68 +1,44 @@
-# ------------------------------------------------------------------------------
-# Dependencies
-# ------------------------------------------------------------------------------
-
 node_modules/
-
-# ------------------------------------------------------------------------------
-# Build outputs
-# ------------------------------------------------------------------------------
-
-.next/
 dist/
-out/
-out-tsc/
-coverage/
-*.tsbuildinfo
-
-# ------------------------------------------------------------------------------
-# Environment
-# ------------------------------------------------------------------------------
-
+.astro/
+.vercel/
 .env
 .env.*
-!.env.example
-
-# ------------------------------------------------------------------------------
-# Package managers
-# ------------------------------------------------------------------------------
-
-.pnp
-.pnp.js
-
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# ------------------------------------------------------------------------------
-# IDEs & Editors
-# ------------------------------------------------------------------------------
-
-.idea/
-.vscode/*
-!.vscode/extensions.json
-
-# ------------------------------------------------------------------------------
-# Local project tooling
-# ------------------------------------------------------------------------------
-
-.agents/
-.codex/
-.nocturne/
-.playwright-mcp/
-
-# ------------------------------------------------------------------------------
-# Operating System
-# ------------------------------------------------------------------------------
-
+*.log
 .DS_Store
-Thumbs.db
 
-# ------------------------------------------------------------------------------
-# Temporary files
-# ------------------------------------------------------------------------------
+# skills:start
+/.claude/skills/animate
+/.claude/skills/animate-expo
+/.claude/skills/animation-performance
+/.claude/skills/animation-vocabulary
+/.claude/skills/apple-design
+/.claude/skills/ask-emil
+/.claude/skills/ask-sonner
+/.claude/skills/break-ui
+/.claude/skills/choreograph
+/.claude/skills/emil-design-eng
+/.claude/skills/find-animation-opportunities
+/.claude/skills/fix-layout-shift
+/.claude/skills/gestures
+/.claude/skills/improve-animations
+/.claude/skills/interrupt-ui
+/.claude/skills/learn-taste
+/.claude/skills/mobile-native
+/.claude/skills/pick-ui-library
+/.claude/skills/prototype
+/.claude/skills/remove-animations
+/.claude/skills/review-animations
+/.claude/skills/ui-research
+/.claude/skills/write-swift
+# skills:end
+skills-lock.json
 
-tmp/
-temp/
-*.tmp
+# Impeccable (instalado com npx impeccable install)
+/.claude/skills/impeccable
+/.claude/agents/impeccable-*
+/.claude/settings.local.json
+/.claude/impeccable-home
+
+# worktrees dos agentes do Claude Code
+/.claude/worktrees

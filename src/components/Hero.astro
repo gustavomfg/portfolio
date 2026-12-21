@@ -1,0 +1,289 @@
+---
+import { hero, heroFeatured, heroProof, projects, site } from "../content/site";
+import HeroBackdrop from "./HeroBackdrop.astro";
+---
+
+<section id="topo" class="hero" data-accent="mauve" data-chapter="mauve" aria-labelledby="hero-title">
+  <HeroBackdrop />
+  <div class="hero__inner wrap">
+    <div class="hero__text">
+      <p class="hero__badge">{hero.badge}</p>
+      <h1 id="hero-title" class="hero__title">
+        {
+          hero.title.map((line, i) => (
+            <span class="hero__mask">
+              <span class="hero__line" style={`--d:${i * 80}ms`}>{line}</span>
+            </span>
+          ))
+        }
+      </h1>
+      <p class="hero__lede">{hero.lede}</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href={hero.primary.href}>{hero.primary.label}</a>
+        <a class="btn" href={hero.secondary.href} download>
+          {hero.secondary.label}
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </div>
+      <p class="hero__contact">
+        {hero.contactLead}
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span>ou</span>
+        <a href={site.linkedin} rel="me">LinkedIn</a>
+      </p>
+    </div>
+
+    <!-- o que tem na página, já com a cor de cada projeto: o recrutador vê o conteúdo antes de rolar -->
+    <nav class="hero__index" aria-label="Projetos nesta página">
+      <ol>
+        {
+          projects.map((p) => (
+            <li data-accent={p.accent} class:list={[p.id === heroFeatured.id && "is-featured"]}>
+              <a href={`#${p.id}`}>
+                <span class="hero__phead">
+                  <span class="hero__pname">{p.name}</span>
+                  {p.id === heroFeatured.id && <span class="hero__pfeat">{heroFeatured.label}</span>}
+                </span>
+                <span class="hero__pkicker">{p.kicker}</span>
+                {heroProof[p.id] && <span class="hero__pproof">{heroProof[p.id]}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero {
+    /* o fundo (HeroBackdrop) fica preso aqui, atrás do conteúdo */
+    position: relative;
+    isolation: isolate;
+    padding-block: calc(var(--nav-h) + clamp(40px, 9vh, 112px)) clamp(24px, 6vh, 64px);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    /* no celular o índice vem logo depois dos contatos (que já têm 10px de respiro no link) */
+    gap: 28px;
+  }
+
+  /* assimétrico: o nome e a conversa à esquerda, o índice dos projetos à direita, alinhado à base */
+  @media (min-width: 1000px) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: end;
+      column-gap: clamp(48px, 6vw, 96px);
+      row-gap: clamp(48px, 8vh, 72px);
+    }
+  }
+
+  /* o fundo de commits nunca passa atrás do índice: um chão da cor da página, que entra suave por cima */
+  @media (min-width: 1000px) {
+    .hero__index {
+      position: relative;
+    }
+
+    .hero__index::before {
+      content: "";
+      position: absolute;
+      inset: -56px -32px 0;
+      z-index: -1;
+      background: linear-gradient(to bottom, transparent, var(--base) 56px);
+      pointer-events: none;
+    }
+  }
+
+  .hero__text {
+    display: grid;
+    justify-items: start;
+    gap: clamp(20px, 3vh, 32px);
+  }
+
+  .hero__badge {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-wrap: balance;
+    animation: hero-appear 0.5s var(--ease-out) both;
+  }
+
+  .hero__title {
+    display: grid;
+    /* mínimo em vw: com o texto do navegador a 200%, o nome não pode alargar a página */
+    font-size: clamp(2.75rem, 17vw, 9.5rem);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    margin-left: -0.04em;
+  }
+
+  /* cada linha sobe por trás da própria máscara: um único momento de entrada */
+  .hero__mask {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    padding-bottom: 0.04em;
+  }
+
+  .hero__line {
+    display: block;
+    animation: hero-rise 0.9s var(--ease-out) both;
+    animation-delay: var(--d);
+  }
+
+  .hero__lede,
+  .hero__cta,
+  .hero__contact,
+  .hero__index {
+    animation: hero-fade 0.6s var(--ease-out) both;
+    animation-delay: 180ms;
+  }
+
+  .hero__cta,
+  .hero__contact {
+    animation-delay: 240ms;
+  }
+
+  .hero__index {
+    animation-delay: 320ms;
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translate3d(0, 105%, 0);
+    }
+  }
+
+  @keyframes hero-appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+  }
+
+  .hero__lede {
+    max-width: 42ch;
+    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+    line-height: 1.5;
+    color: var(--subtext);
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5em;
+    max-width: 100%;
+    font-size: 1rem;
+    color: var(--subtext);
+  }
+
+  .hero__contact a {
+    color: var(--text);
+    overflow-wrap: anywhere;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.25em;
+    padding-block: 10px;
+  }
+
+  .hero__contact a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .hero__index ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero__index li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .hero__index a {
+    display: grid;
+    gap: 2px;
+    padding-block: 14px;
+    text-decoration: none;
+  }
+
+  .hero__pname {
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--accent);
+  }
+
+  .hero__phead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+  }
+
+  .hero__pkicker {
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+
+  /* a prova de cada projeto, num tom abaixo da frase: versão, uso, situação do código */
+  .hero__pproof {
+    margin-top: 2px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* o Eco é o capítulo em destaque: no índice, o nome cresce e ganha a palavra, sem selo */
+  .hero__pfeat {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .is-featured .hero__pname {
+    font-size: clamp(2.125rem, 3.6vw, 2.875rem);
+  }
+
+  .is-featured a {
+    padding-block: 18px;
+  }
+
+  .hero__index a:hover .hero__pkicker {
+    color: var(--text);
+  }
+
+  .hero__index a:hover .hero__pname {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* movimento reduzido: tudo aparece junto, só com opacidade */
+    .hero__badge,
+    .hero__line,
+    .hero__lede,
+    .hero__cta,
+    .hero__contact,
+    .hero__index {
+      animation: hero-appear 0.4s linear both;
+    }
+  }
+</style>

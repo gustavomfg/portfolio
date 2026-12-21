@@ -1,9 +1,7 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# gustavo.mfg — notas para agentes
 
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- Site estático em Astro 7 + TypeScript estrito. `npm run dev` (o dev server roda em segundo plano: `npx astro dev stop` encerra), `npm run build` (sync, tsc e build).
+- Todo texto fica em `src/content/site.ts`; mídia em `src/content/media.ts`, com os arquivos em `assets/capturas/`. Mídia com `approved: false` só aparece no dev.
+- Sem JS o conteúdo precisa continuar completo: entradas e cenas só escondem coisas com `html.js`.
+- Animar só `transform` e `opacity`. Respeitar `prefers-reduced-motion`. Nada de scroll-jacking.
+- O projeto Aceno vem de um repositório privado: nunca publicar link, nome do repositório nem código dele.

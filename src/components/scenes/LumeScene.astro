@@ -1,0 +1,306 @@
+---
+/*
+ * Lume: abre com a gravação real da interface, e o nome fica ao lado dela (não num cabeçalho gigante acima).
+ * Depois o texto, o código que garante "nada muda sem aprovação" e o que desfaz uma mudança, lidos como numa
+ * revisão, e por fim os pontos ao lado do release 0.1.0 no terminal.
+ */
+import MediaFrame from "../MediaFrame.astro";
+import Pitch from "../Pitch.astro";
+import Code from "../Code.astro";
+import { media } from "../../content/media";
+import { lumeApprove, lumeRelease, lumeUndo } from "../../content/code";
+import type { Project } from "../../content/site";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+// sem as duas linhas de comentário do topo: as notas ao lado já dizem o mesmo, e assim o código cabe sem rolar
+const body = (code: string) => code.split("\n").slice(2).join("\n");
+// a primeira frase de cada ponto vira o destaque; o resto fica em tom mais baixo
+const lead = (point: string): [string, string] => {
+  const at = point.indexOf(". ");
+  return at === -1 ? [point, ""] : [point.slice(0, at + 1), point.slice(at + 2)];
+};
+const release = "https://github.com/gustavomfg/NOCT/releases/tag/rust-v0.1.0";
+---
+
+<div class="lume">
+  <div class="lume__open">
+    <div class="lume__film">
+      <MediaFrame media={media.lumeChat} ratio="16 / 10" sizes="(min-width: 1100px) 980px, 96vw" />
+      <p class="lume__note">Gravação da interface real, rodando com dados de demonstração. Na tela ainda aparece NOCT, o nome antigo.</p>
+    </div>
+
+    <div class="lume__id">
+      <h2 id={`${project.id}-nome`} class="lume__name" data-reveal="name">{project.name}</h2>
+      <p class="lume__kicker">{project.kicker}</p>
+      {
+        project.repo && (
+          <a class="lume__repo repo-link" href={project.repo.href} rel="noopener" target="_blank">
+            {project.repo.href.replace(/^https?:\/\//, "")}<span class="repo-link__arrow" aria-hidden="true">↗</span>
+            <span class="sr-only">: código do {project.name} no GitHub (abre em nova aba)</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="wrap lume__body">
+    <Pitch project={project} layout="stack" meta={false} />
+
+    <!-- o código que garante "nada muda sem aprovação", lido como numa revisão: cada nota aponta uma linha -->
+    <div class="lume__proof">
+      <Code title="crates/noct-app/src/file_changes.rs" html={body(lumeApprove)} marks={[[6, 1], [8, 2], [9, 3], [10, 4], [13, 5]]} />
+      <ol class="lume__review" aria-label="O que a função approve confere antes de gravar">
+        <li>Acha a mudança no histórico. Se ela não existe, para.</li>
+        <li>Confere se o projeto está salvo, autorizado e disponível, como em toda escrita.</li>
+        <li>Confere o caminho de novo: o que vem do histórico não vale mais que um pedido.</li>
+        <li>Lê o arquivo e compara com a versão de quando a mudança foi proposta.</li>
+        <li>Se o arquivo mudou, nada é escrito e a mudança continua pendente.</li>
+      </ol>
+    </div>
+
+    <!-- e o "dá para desfazer" do título: a função undo, no mesmo arquivo -->
+    <div class="lume__proof">
+      <Code title="crates/noct-app/src/file_changes.rs" html={body(lumeUndo)} marks={[[7, 6], [13, 7], [14, 7]]} />
+      <ol class="lume__review lume__review--undo" aria-label="Como a função undo desfaz uma mudança aprovada">
+        <li>Para desfazer, o arquivo ainda precisa ter o que a mudança escreveu. Se alguém mexeu depois, nada é escrito.</li>
+        <li>Volta o conteúdo de antes. Se a mudança tinha criado o arquivo, ele é apagado.</li>
+      </ol>
+    </div>
+
+    <div class="lume__facts">
+      <ul class="lume__points">
+        {
+          project.points.map((point) => {
+            const [first, rest] = lead(point);
+            return (
+              <li>
+                <strong class="point__lead">{first}</strong> {rest}
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <div class="lume__release">
+        <Code title="terminal" terminal html={lumeRelease}>
+          <Fragment slot="caption">
+            Os instaladores do 0.1.0, publicado como pré-lançamento em 26/11/2026.{" "}
+            <a href={release} rel="noopener" target="_blank">Ver o release no GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+          </Fragment>
+        </Code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* abertura: o vídeo primeiro e o nome ao lado; em telas estreitas o nome vem antes, para o vídeo não abrir sem contexto */
+  .lume__open {
+    display: grid;
+    gap: 24px;
+    width: min(100% - 2 * clamp(8px, 2vw, 32px), 1380px);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 1100px) {
+    .lume__open {
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
+      align-items: start;
+      gap: clamp(32px, 3.5vw, 56px);
+    }
+  }
+
+  .lume__note {
+    margin-top: 14px;
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+
+  @media (max-width: 1099px) {
+    .lume__id {
+      order: -1;
+    }
+  }
+
+  .lume__id {
+    display: grid;
+    gap: 18px;
+    padding-inline: clamp(12px, 3vw, 16px);
+  }
+
+  /* no desktop o nome alinha com o pé do vídeo, não com a legenda */
+  @media (min-width: 1100px) {
+    .lume__id {
+      padding: 0 0 calc(14px + 1.5em);
+    }
+  }
+
+  .lume__name {
+    font-size: clamp(4rem, 17vw, 8rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.038em;
+    color: var(--accent);
+    margin-left: -0.05em;
+  }
+
+  @media (min-width: 1100px) {
+    .lume__name {
+      font-size: clamp(5rem, 7.4vw, 7.5rem);
+    }
+  }
+
+  .lume__kicker {
+    max-width: 26ch;
+    font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  .lume__repo {
+    width: fit-content;
+    min-height: 24px;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.25em;
+  }
+
+  .lume__repo:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .lume__body {
+    display: grid;
+    gap: clamp(32px, 6vh, 60px);
+    margin-top: clamp(44px, 8vh, 88px);
+  }
+
+  .lume__proof {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (min-width: 1100px) {
+    .lume__proof {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+
+  .lume__review {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: nota;
+    display: grid;
+    gap: 16px;
+  }
+
+  /* as notas do undo continuam a numeração do approve (6 e 7) */
+  .lume__review--undo {
+    counter-reset: nota 5;
+  }
+
+  .lume__review li {
+    counter-increment: nota;
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    max-width: 44ch;
+  }
+
+  .lume__review li::before {
+    content: counter(nota);
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 0.2em;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--crust);
+    font-size: 0.6875rem;
+    font-weight: 700;
+  }
+
+  /* os pontos ao lado do terminal: o terminal só tem a largura do que mostra */
+  .lume__facts {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (min-width: 1180px) {
+    .lume__facts {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 56px;
+    }
+  }
+
+  .lume__release {
+    min-width: 0;
+  }
+
+  .lume__release :global(.code) {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .lume__release :global(.code__caption a) {
+    color: var(--text);
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.25em;
+    white-space: nowrap;
+  }
+
+  .lume__release :global(.code__caption a:hover) {
+    text-decoration-color: var(--accent);
+  }
+
+  .lume__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 22px;
+    font-size: 1.0625rem;
+    color: var(--subtext);
+  }
+
+  .lume__points li {
+    max-width: 44ch;
+  }
+
+  .point__lead {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* no celular a janela inteira fica ilegível: mostra só a conversa, ampliada (x 410–1090, y 60–800 de 1280×800) */
+  @media (max-width: 699px) {
+    .lume__film :global(.window) {
+      overflow: clip;
+      aspect-ratio: 680 / 740;
+    }
+
+    /* no recorte, o botão de pausa iria para cima do botão de enviar do próprio app: vai para o canto de cima */
+    .lume__film :global(.media__toggle) {
+      top: 12px;
+      bottom: auto;
+    }
+
+    .lume__film :global(.window video) {
+      width: 100%;
+      height: auto;
+      transform: scale(1.882);
+      transform-origin: 68.35% 16%;
+    }
+  }
+</style>

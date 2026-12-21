@@ -1,0 +1,342 @@
+---
+/*
+ * Limiar: centralizado. O texto, depois o "relógio janela" recriado no navegador (o relógio cresce e o véu
+ * some com o scroll, como na transição real) que termina na gravação real, na mesma tela; depois as
+ * capturas e os detalhes. Sem a cena (celular, sem JS, movimento reduzido) a recriação não aparece:
+ * fica só a gravação real, que é a prova.
+ * Os recortes da senha só aparecem no celular, onde o texto da gravação fica pequeno demais para ler.
+ * O fundo é o shader de tools/limiar-wallpaper.html, feito para o portfólio (sem imagem de terceiros).
+ */
+import { getImage } from "astro:assets";
+import MediaFrame from "../MediaFrame.astro";
+import Pitch from "../Pitch.astro";
+import { media, resolve } from "../../content/media";
+import type { Project } from "../../content/site";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+/** A primeira frase de cada ponto vira o título dele; o resto fica como detalhe. */
+function splitPoint(point: string): { lead: string; rest: string } {
+  const cut = point.indexOf(". ");
+  if (cut === -1) return { lead: point, rest: "" };
+  return { lead: point.slice(0, cut + 1), rest: point.slice(cut + 2) };
+}
+
+const wall = resolve(media.limiarWallpaper);
+const wallUrl = wall.kind === "image" ? (await getImage({ src: wall.src, format: "webp", width: 1600 })).src : null;
+const wallSmall = wall.kind === "image" ? (await getImage({ src: wall.src, format: "webp", width: 480 })).src : null;
+const bg = wallSmall ? `url(${wallSmall})` : "linear-gradient(135deg, #F6CFDC, #D6C6F4 50%, #B8D4F2)";
+const sharp = wallUrl ? `url(${wallUrl})` : bg;
+---
+
+<div class="limiar" data-scene="limiar">
+  <!-- o texto vem antes da cena: quem vê o relógio crescer já sabe que ele é a janela -->
+  <div class="wrap limiar__pitch">
+    <Pitch project={project} layout="stack" center />
+  </div>
+
+  <div class="limiar__track" data-limiar-track>
+    <div class="limiar__sticky">
+      <div class="limiar__screen wrap" role="img" aria-label="Recriação da tela do Limiar: fundo desfocado e o relógio 04:20 mostrando a imagem nítida.">
+        <div class="limiar__blur" style={`background-image:${bg}`}></div>
+        <div class="limiar__veil" data-limiar-veil></div>
+        <div class="limiar__sharp" style={`background-image:${sharp}`} data-limiar-sharp></div>
+        <svg class="limiar__clock" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-limiar-clock aria-hidden="true">
+          <defs>
+            <linearGradient id="limiar-pastel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F6CFDC" /><stop offset=".5" stop-color="#D6C6F4" /><stop offset="1" stop-color="#B8D4F2" />
+            </linearGradient>
+            <mask id="limiar-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+              <text x="100" y="600" fill="#fff" font-family="Recursive Variable, sans-serif" font-weight="800" font-size="300" letter-spacing="-12">04:20</text>
+            </mask>
+          </defs>
+          {
+            wallUrl ? (
+              <image class="limiar__lit" href={wallUrl} x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice" mask="url(#limiar-mask)" />
+            ) : (
+              <rect width="1600" height="900" fill="url(#limiar-pastel)" mask="url(#limiar-mask)" />
+            )
+          }
+        </svg>
+        <div class="limiar__ui" data-limiar-ui>
+          <p class="limiar__date">Segunda-feira, 21 de dezembro</p>
+          <p class="limiar__pill"><span class="limiar__avatar">A</span>Ana Lima<span class="limiar__sep"></span><span class="limiar__ph">Senha</span><span class="limiar__go">→</span></p>
+        </div>
+      </div>
+      <!-- a gravação real: com a cena, aparece por cima da recriação, na mesma tela; sem ela, é a prova -->
+      <div class="limiar__real wrap" data-limiar-real>
+        <MediaFrame media={media.limiarTransition} ratio="16 / 9" sizes="(min-width: 1200px) 1100px, 92vw" />
+      </div>
+      <div class="limiar__notes wrap">
+        <p class="limiar__note limiar__note--rec" data-limiar-note-rec>Recriação no navegador. O fundo é um shader que escrevi para o portfólio.</p>
+        <p class="limiar__note" data-limiar-note-real>Gravação real do modo de prévia do Limiar: senha errada, senha certa e a entrada na sessão.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- recortes em tamanho real: só o que muda entre os estados, legível também no celular -->
+  <div class="limiar__states wrap">
+    <figure class="limiar__state limiar__state--pill">
+      <MediaFrame media={media.limiarAuth} sizes="(min-width: 560px) 500px, 92vw" widths={[500]} />
+      <figcaption class="limiar__note">Pedindo a senha.</figcaption>
+    </figure>
+    <figure class="limiar__state limiar__state--pill">
+      <MediaFrame media={media.limiarFailure} sizes="(min-width: 560px) 500px, 92vw" widths={[500]} />
+      <figcaption class="limiar__note">Depois de uma senha errada.</figcaption>
+    </figure>
+    <figure class="limiar__state limiar__state--menu">
+      <MediaFrame media={media.limiarSession} sizes="280px" widths={[280]} />
+      <figcaption class="limiar__note">O menu de sessões.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="limiar__points wrap">
+    {
+      project.points.map((point) => {
+        const { lead, rest } = splitPoint(point);
+        return (
+          <li>
+            <strong class="point__lead">{lead}</strong>
+            {rest && ` ${rest}`}
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<style>
+  .limiar {
+    margin-top: clamp(40px, 7vh, 80px);
+  }
+
+  /* a recriação só existe quando pode animar: sem a cena, a gravação real fica no lugar dela */
+  .limiar__screen {
+    display: none;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    isolation: isolate;
+    color: #fbf6ff;
+    container-type: inline-size;
+  }
+
+  .limiar__blur,
+  .limiar__sharp {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .limiar__blur {
+    filter: blur(28px) saturate(1.05);
+    transform: scale(1.12);
+  }
+
+  /* véu mais escuro e números mais claros: a ideia (os números mostram a imagem nítida) lê na hora */
+  .limiar__veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(24, 19, 42, 0.66);
+  }
+
+  .limiar__lit {
+    filter: brightness(1.35) saturate(1.2);
+  }
+
+  .limiar__sharp {
+    opacity: 0;
+  }
+
+  .limiar__clock {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: 23% 56%;
+  }
+
+  .limiar__ui {
+    position: absolute;
+    left: 6.6%;
+    top: 70%;
+    display: grid;
+    gap: 2.2cqi;
+    font-size: max(10px, 1.45cqi);
+  }
+
+  .limiar__date {
+    font-size: 1.55em;
+    font-weight: 500;
+  }
+
+  .limiar__pill {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    width: max(31cqi, 210px);
+    padding: 0.45em;
+    border-radius: 999px;
+    background: rgba(29, 23, 51, 0.62);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .limiar__avatar,
+  .limiar__go {
+    display: grid;
+    place-items: center;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 50%;
+    background: #ffc9b5;
+    color: #3a1d14;
+    font-weight: 700;
+    flex: none;
+  }
+
+  .limiar__go {
+    margin-left: auto;
+    opacity: 0.6;
+  }
+
+  .limiar__sep {
+    width: 1px;
+    height: 1.4em;
+    background: rgba(251, 246, 255, 0.2);
+  }
+
+  .limiar__ph {
+    color: #cfc3e3;
+  }
+
+  :global(html.has-scenes) .limiar__screen {
+    display: block;
+  }
+
+  /* com a cena, a gravação ocupa a mesma tela da recriação e aparece por cima dela (só opacidade) */
+  :global(html.has-scenes) .limiar__sticky {
+    display: grid;
+  }
+
+  :global(html.has-scenes) .limiar__screen,
+  :global(html.has-scenes) .limiar__real {
+    grid-area: 1 / 1;
+  }
+
+  :global(html.has-scenes) .limiar__real {
+    width: min(100% - 2 * var(--gutter), var(--max), 76vh * 16 / 9);
+    opacity: 0;
+  }
+
+  :global(html.has-scenes) .limiar__real :global(.window) {
+    height: 100%;
+    border-radius: var(--r-xl);
+  }
+
+  :global(html.has-scenes) .limiar__real :global(video) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .limiar__notes {
+    display: grid;
+    margin-top: 14px;
+  }
+
+  .limiar__note--rec {
+    display: none;
+  }
+
+  :global(html.has-scenes) .limiar__note {
+    grid-area: 1 / 1;
+  }
+
+  :global(html.has-scenes) .limiar__note--rec {
+    display: block;
+  }
+
+  :global(html.has-scenes) [data-limiar-note-real] {
+    opacity: 0;
+  }
+
+  .limiar__note {
+    margin-top: 0;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+
+  .limiar__track {
+    margin-top: clamp(44px, 8vh, 88px);
+  }
+
+  .limiar__points {
+    list-style: none;
+    margin-top: clamp(40px, 6vh, 68px);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px 56px;
+    max-width: 960px;
+    font-size: 1.0625rem;
+    color: var(--subtext);
+  }
+
+  .limiar__points :global(.point__lead) {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media (min-width: 760px) {
+    .limiar__points {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .limiar__states {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px 32px;
+    margin-top: clamp(32px, 6vh, 60px);
+  }
+
+  .limiar__state {
+    flex: 0 1 500px;
+    margin: 0;
+  }
+
+  .limiar__state--menu {
+    flex-basis: 280px;
+  }
+
+  /* na tela larga a gravação já mostra a senha legível: os recortes ficariam repetidos */
+  @media (min-width: 760px) {
+    .limiar__state--pill {
+      display: none;
+    }
+  }
+
+  .limiar__state :global(.window) {
+    border-radius: var(--r-md);
+  }
+
+  .limiar__state :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .limiar__state figcaption {
+    margin-top: 10px;
+  }
+</style>

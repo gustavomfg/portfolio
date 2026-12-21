@@ -1,0 +1,474 @@
+/* o arquivo com o eixo MONO: a mesma família serve o texto e, com "MONO" 1, o código */
+@import "@fontsource-variable/recursive/mono.css";
+
+/* ------------------------------------------------------------------ tokens */
+
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3d489;
+}
+
+:root {
+  /* "04:20": a hora do login do Limiar. Fundo de tinta quente (grafite com um fio de ameixa,
+     não o azul-violeta do Catppuccin), texto cor de lua e a primeira luz como cor do site.
+     Os nomes dos tokens ficaram os antigos porque o resto do código usa eles: "mauve" é a cor
+     do site (amarelo-manteiga), "peach" o Lume, "pink" o Limiar (rosa do wallpaper), "teal" o
+     Eco e "blue" o Aceno. Contraste conferido: todo texto passa de 4.5:1 sobre card-2. */
+  --base: #181216;
+  --card: #20181d;
+  --card-2: #271f24;
+  --line: #342b30;
+  --line-2: #4a3f46;
+  --text: #eee5ea;
+  --subtext: #c2b7be;
+  --muted: #9d9199;
+  --crust: #110b0f;
+  --mauve: #f3d489;
+  --pink: #f2b7d0;
+  --teal: #82d7c8;
+  --blue: #97bdf1;
+  --red: #eb8186;
+  --green: #9ed691;
+  --yellow: #e9d38f;
+  --peach: #f89d79;
+  --accent: var(--mauve);
+
+  --font: "Recursive Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Recursive Variable", ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  --r-xl: 36px;
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 14px;
+
+  --gutter: clamp(20px, 5vw, 48px);
+  --max: 1200px;
+  --nav-h: 56px;
+
+  /* Molas (Caelestia usa curvas "expressive"; aqui, linear() aproximando uma mola amortecida) */
+  --spring: linear(
+    0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%,
+    0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1
+  );
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-accent="mauve"] { --accent: var(--mauve); }
+[data-accent="pink"] { --accent: var(--pink); }
+[data-accent="teal"] { --accent: var(--teal); }
+[data-accent="blue"] { --accent: var(--blue); }
+[data-accent="peach"] { --accent: var(--peach); }
+
+/* ------------------------------------------------------------------ base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--base);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  hanging-punctuation: first;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--crust);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+/* ------------------------------------------------------------------ type */
+
+.small {
+  font-size: 0.9375rem;
+  color: var(--subtext);
+}
+
+/* o link do código de cada projeto: a mesma forma em todo capítulo, o caminho em mono e a seta de "abre fora" */
+.repo-link {
+  font-family: var(--mono);
+  font-variation-settings: "MONO" 1;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+
+.repo-link__arrow {
+  margin-left: 0.35em;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variation-settings: "MONO" 1;
+  font-size: 0.875em;
+}
+
+/* ------------------------------------------------------------------ buttons */
+
+.btn {
+  --btn-bg: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--btn-bg);
+  color: var(--text);
+  font: 600 1rem/1 var(--font);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.16s var(--ease-out),
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--muted);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  --btn-bg: var(--accent);
+  border-color: transparent;
+  color: var(--crust);
+}
+
+.btn--primary:hover {
+  border-color: transparent;
+}
+
+.btn svg {
+  width: 1em;
+  height: 1em;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+kbd {
+  font: 500 0.8125rem/1 var(--font);
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--subtext);
+}
+
+/* ------------------------------------------------------------------ surfaces */
+
+.window {
+  position: relative;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+}
+
+.window img,
+.window video {
+  width: 100%;
+  height: auto;
+}
+
+/* espaço marcado para mídia que falta */
+.pending {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  border-radius: var(--r-lg);
+  border: 1.5px dashed var(--line-2);
+  color: var(--muted);
+  background: color-mix(in srgb, var(--card) 50%, transparent);
+  font-size: 0.9375rem;
+}
+
+.pending strong {
+  color: var(--subtext);
+  font-weight: 600;
+}
+
+.badge-preview {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--crust);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ entradas */
+
+/* Só com JS: sem JS, nada fica escondido.
+   Poucas entradas: o nome de cada projeto chega com mola; o resto só aparece. */
+html.js [data-reveal] {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+html.js [data-reveal="name"] {
+  transform: translate3d(0, 0.12em, 0);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.9s var(--ease-out);
+}
+
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    transform: none;
+    transition: opacity 0.5s linear;
+    transition-delay: calc(var(--i, 0) * 40ms);
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .btn {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ------------------------------------------------------------------ cenas (etapa 2) */
+
+/* trilhos: a cena fica parada (sticky) enquanto o scroll avança; nada prende a página */
+html.has-scenes .is-scene > :is(.limiar__sticky, .eco__sticky) {
+  position: sticky;
+  top: calc(var(--nav-h) + 4vh);
+}
+
+html.has-scenes .limiar__track.is-scene { height: 260vh; }
+html.has-scenes .eco__track.is-scene { height: 220vh; }
+
+html.has-scenes .limiar__track.is-scene .limiar__screen {
+  width: min(100% - 2 * var(--gutter), var(--max), 76vh * 16 / 9);
+}
+
+/* o palco do Eco fica no meio da tela enquanto os passos avançam, sem sobrar um vão embaixo */
+html.has-scenes .eco__track.is-scene > .eco__sticky {
+  top: var(--nav-h);
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--nav-h));
+  padding-block: 2vh;
+}
+
+/* Eco: um quadro da gravação por passo, por cima do vídeo (só na cena).
+   Os quadros cobrem o HUD inteiro; a marca mostra a parte do cartão de que o passo fala. */
+.eco__stills {
+  display: none;
+}
+
+html.has-scenes .is-scene .eco__stills {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+html.has-scenes .is-scene .eco__stills.is-off {
+  opacity: 0;
+}
+
+/* do tamanho do vídeo (1200×760), por cima dele */
+.eco__shots {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1200 / 760;
+}
+
+.eco__shots img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.eco__shots img.is-on {
+  opacity: 1;
+}
+
+/* a marca: um contorno na cor do Eco, o resto do cartão escurece um pouco */
+.eco__spot {
+  position: absolute;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--crust) 50%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.eco__spot.is-on {
+  opacity: 1;
+}
+
+.eco__spot-n {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--crust);
+  font: 700 0.75rem/1 var(--font);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco__stills,
+  .eco__shots img,
+  .eco__spot {
+    transition: none;
+  }
+}
+
+html.has-scenes .is-scene [data-eco-step] .eco__n {
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), border-color 0.3s;
+}
+
+html.has-scenes .is-scene [data-eco-step]:not(.is-active, .is-done) .eco__n {
+  border-color: var(--line-2);
+  color: var(--subtext);
+}
+
+html.has-scenes .is-scene [data-eco-step]:not(.is-active) h3 {
+  color: var(--subtext);
+}
+
+html.has-scenes .is-scene [data-eco-step].is-active .eco__n {
+  background: var(--accent);
+  color: var(--crust);
+}
+
+[data-limiar-clock] {
+  will-change: transform, opacity;
+}

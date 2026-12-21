@@ -1,0 +1,123 @@
+---
+import { Picture } from "astro:assets";
+import photo from "../assets/gustavo.jpeg";
+import { about } from "../content/site";
+const list = (items: readonly string[]) => `${items.slice(0, -1).join(", ")} e ${items.at(-1)}`;
+---
+
+<section id="sobre" class="about" data-accent="mauve" data-chapter="mauve" aria-labelledby="sobre-titulo">
+  <div class="wrap about__grid">
+    <div class="about__photo" data-reveal>
+      <Picture
+        src={photo}
+        alt="Gustavo ao ar livre, de camiseta escura, com o céu azul ao fundo."
+        formats={["avif", "webp"]}
+        widths={[360, 560, 800]}
+        sizes="(min-width: 900px) 400px, 80vw"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="about__text">
+      <h2 id="sobre-titulo" class="about__title">{about.title}</h2>
+      {about.paragraphs.map((p) => <p class="about__p">{p}</p>)}
+      <dl class="about__facts">
+        {
+          about.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="about__stack">Programo em {list(about.languages)}. No dia a dia uso {list(about.tools)}.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-block: clamp(84px, 14vh, 152px) clamp(40px, 7vh, 84px);
+  }
+
+  .about__grid {
+    display: grid;
+    gap: clamp(36px, 6vw, 88px);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .about__grid {
+      grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
+    }
+  }
+
+  .about__photo {
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    aspect-ratio: 4 / 5;
+    max-width: 440px;
+    justify-self: center;
+    width: 100%;
+  }
+
+  .about__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 75%;
+  }
+
+  .about__text {
+    display: grid;
+    gap: 20px;
+  }
+
+  .about__title {
+    font-size: clamp(2rem, 9vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .about__stack {
+    color: var(--muted);
+    max-width: 52ch;
+  }
+
+  .about__p {
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    color: var(--subtext);
+    max-width: 52ch;
+  }
+
+  .about__facts {
+    display: grid;
+    margin: 8px 0 0;
+  }
+
+  .about__facts div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .about__facts dt {
+    color: var(--muted);
+  }
+
+  .about__facts dd {
+    margin: 0;
+  }
+
+  @media (max-width: 520px) {
+    .about__facts div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

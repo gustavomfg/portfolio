@@ -1,0 +1,411 @@
+---
+/*
+ * Eco: o nome e a frase abrem o capítulo, e logo abaixo vem o palco: o cartão de permissão do HUD real
+ * (tools/Gate.java e interface/Hud.qml do prototype-u01), ampliado para ser lido, com o estado do projeto e o
+ * link do código na barra de cima, como o HUD mostra o estado dele. Ao lado, o pedido passo a passo.
+ * Depois o texto e o código da trava, com as proteções.
+ * Na camada de efeitos, cada passo acende conforme o scroll e marca no cartão a parte de que fala.
+ */
+import MediaFrame from "../MediaFrame.astro";
+import Pitch from "../Pitch.astro";
+import Code from "../Code.astro";
+import { media } from "../../content/media";
+import { ecoFlow, type Project } from "../../content/site";
+import { ecoGate } from "../../content/code";
+import { getImage } from "astro:assets";
+import passo1 from "../../../assets/capturas/eco/eco-passo-1.webp";
+import passo2 from "../../../assets/capturas/eco/eco-passo-2.webp";
+import passo3 from "../../../assets/capturas/eco/eco-passo-3.webp";
+import passo4 from "../../../assets/capturas/eco/eco-passo-4.webp";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+// um quadro da própria gravação para cada passo (0,1 s, 0,5 s, 2 s e 4,4 s). Na tela larga, o scroll troca
+// o quadro em vez de o vídeo rodar sozinho; imagens, e não seek no vídeo, porque o seek falha em alguns navegadores
+const stills = await Promise.all([passo1, passo2, passo3, passo4].map((src) => getImage({ src, format: "webp", width: 1200 })));
+
+// a parte do cartão de que cada passo fala, em % do quadro inteiro de 1200×760 (o cartão fica em x 230–735, y 215–530)
+const spots = [
+  { left: 20.0, top: 29.5, width: 40.4, height: 7.9 }, // o pedido: o que e por quê
+  { left: 20.3, top: 56.3, width: 30.7, height: 12.0 }, // os botões apagados e a barra "armando…"
+  { left: 20.4, top: 41.8, width: 39.3, height: 14.5 }, // o comando exato e a jaula
+  { left: 20.3, top: 56.3, width: 31.8, height: 12.0 }, // Permitir ou Negar, e o prazo
+];
+
+// a primeira frase de cada ponto vira o destaque; o resto fica em tom mais baixo
+const lead = (point: string): [string, string] => {
+  const at = point.indexOf(". ");
+  return at === -1 ? [point, ""] : [point.slice(0, at + 1), point.slice(at + 2)];
+};
+---
+
+<header class="wrap eco__open">
+  <h2 id={`${project.id}-nome`} class="eco__name" data-reveal="name">{project.name}</h2>
+  <p class="eco__kicker">{project.kicker}</p>
+</header>
+
+<div class="eco wrap" data-scene="eco">
+  <div class="eco__track" data-eco-track>
+    <div class="eco__sticky">
+      <div class="eco__grid">
+        <div class="eco__media">
+          <!-- a barra do palco: em que pé está e onde está o código -->
+          <div class="eco__bar">
+            <p class="eco__state"><span class="eco__led" aria-hidden="true"></span>{project.status}</p>
+            {
+              project.repo && (
+                <a class="eco__repo repo-link" href={project.repo.href} rel="noopener" target="_blank">
+                  {project.repo.href.replace(/^https?:\/\//, "")}<span class="repo-link__arrow" aria-hidden="true">↗</span>
+                  <span class="sr-only">: código do {project.name} no GitHub (abre em nova aba)</span>
+                </a>
+              )
+            }
+          </div>
+          <MediaFrame media={media.ecoPermission} ratio="1200 / 760" sizes="(min-width: 900px) 920px, 92vw">
+            <div class="eco__stills" data-eco-stills aria-hidden="true">
+              <div class="eco__shots">
+                {stills.map((still) => <img src={still.src} alt="" width="1200" height="760" loading="lazy" decoding="async" data-eco-still />)}
+              </div>
+              {
+                spots.map((spot, i) => (
+                  <span
+                    class="eco__spot"
+                    data-eco-spot
+                    style={`left:${spot.left}%;top:${spot.top}%;width:${spot.width}%;height:${spot.height}%`}
+                  >
+                    <span class="eco__spot-n">{i + 1}</span>
+                  </span>
+                ))
+              }
+            </div>
+          </MediaFrame>
+          <p class="eco__caption">
+            O HUD real do Eco, feito em Quickshell e gravado pelo script de demonstração do repositório, sem o
+            modelo e sem dados reais. Na tela aparece Ultron, o nome antigo.
+          </p>
+          <div class="eco__actions">
+          <button class="eco__play" type="button" data-eco-play>
+            <svg class="eco__play-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"></path></svg>
+            <svg class="eco__play-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" fill="currentColor"></path></svg>
+            <span data-eco-play-label>Ver a gravação inteira</span>
+          </button>
+          <!-- a cena segura a tela por alguns scrolls: quem já entendeu pula direto para os detalhes -->
+          <a class="eco__skip" href="#eco-detalhes">Pular para os detalhes</a>
+          </div>
+        </div>
+
+        <ol class="eco__flow" aria-label="Como o Eco pede permissão">
+          {
+            ecoFlow.map((item, i) => (
+              <li class="eco__step" data-eco-step>
+                <span class="eco__n" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3>{item.step}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap eco__pitch" id="eco-detalhes">
+  <Pitch project={project} meta={false} status={false} />
+</div>
+
+<div class="wrap eco__guard">
+  <Code title="src/main/java/ultron/tools/Gate.java" html={ecoGate} caption="Toda ação do Eco passa por esta trava. Se eu não aprovar, nada roda." />
+  <ul class="eco__points">
+    {
+      project.points.map((point) => {
+        const [first, rest] = lead(point);
+        return (
+          <li>
+            <strong class="point__lead">{first}</strong> {rest}
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<style>
+  /* abertura: o nome e a frase numa linha, encostados à direita (o Lume abre à esquerda) */
+  .eco__open {
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (min-width: 760px) {
+    .eco__open {
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(24px, 3vw, 44px);
+    }
+  }
+
+  .eco__name {
+    font-size: clamp(4.5rem, 22vw, 12rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.038em;
+    color: var(--accent);
+    margin-left: -0.05em;
+  }
+
+  .eco__kicker {
+    max-width: 22ch;
+    font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 760px) {
+    .eco__kicker {
+      /* a última linha da frase senta na linha de base do nome */
+      padding-bottom: 0.35em;
+    }
+  }
+
+  .eco {
+    margin-top: clamp(16px, 2vh, 28px);
+  }
+
+  /* a barra de cima do palco, como a do HUD: o estado com um quadradinho aceso e, do outro lado, o código */
+  .eco__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-bottom: 12px;
+    font-size: 0.9375rem;
+  }
+
+  .eco__state {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .eco__led {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+  }
+
+  .eco__repo {
+    min-height: 24px;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.25em;
+  }
+
+  .eco__repo:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /* no celular o HUD inteiro fica ilegível: mostra só o cartão de permissão, ampliado
+     (x 230–735, y 215–530 de 1200×760). Na tela larga o HUD aparece inteiro, e a marca de cada passo
+     aponta a parte do cartão. overflow: clip, e não hidden, para o scrollIntoView não rolar o recorte */
+  @media (max-width: 899px) {
+    .eco__media :global(.window) {
+      overflow: clip;
+      aspect-ratio: 505 / 315;
+    }
+
+    .eco__media :global(.window video) {
+      transform: scale(2.376);
+      transform-origin: 33.1% 48.85%;
+    }
+  }
+
+  /* só existem na cena (tela larga): ali o ▶ de cima do vídeo some */
+  .eco__play,
+  .eco__skip {
+    display: none;
+  }
+
+  :global(html.has-scenes) .eco__track:global(.is-scene) .eco__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin-top: 12px;
+  }
+
+  :global(html.has-scenes) .eco__track:global(.is-scene) .eco__skip {
+    display: inline-block;
+    padding-block: 8px;
+    font-size: 0.875rem;
+    color: var(--subtext);
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 0.25em;
+  }
+
+  .eco__skip:hover {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+  }
+
+  .eco__pitch {
+    scroll-margin-top: calc(var(--nav-h) + 24px);
+  }
+
+  :global(html.has-scenes) .eco__track:global(.is-scene) .eco__play {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: none;
+    color: var(--text);
+    font: 600 0.875rem/1 var(--font);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease-out);
+  }
+
+  .eco__play svg {
+    width: 12px;
+    height: 12px;
+    color: var(--accent);
+  }
+
+  .eco__play-off,
+  .eco__play[data-playing] .eco__play-on {
+    display: none;
+  }
+
+  .eco__play[data-playing] .eco__play-off {
+    display: block;
+  }
+
+  .eco__play:hover {
+    border-color: var(--accent);
+  }
+
+  .eco__play:active {
+    transform: scale(0.97);
+  }
+
+  :global(html.has-scenes) .eco__track:global(.is-scene) .eco__media :global(.media__toggle) {
+    display: none;
+  }
+
+  .eco__caption {
+    margin-top: 14px;
+    max-width: 68ch;
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+
+  .eco__pitch {
+    margin-top: clamp(44px, 8vh, 88px);
+  }
+
+  .eco__guard {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+    margin-top: clamp(40px, 6vh, 64px);
+  }
+
+  @media (min-width: 1000px) {
+    .eco__guard {
+      /* largo o bastante para a linha mais longa do Gate.java sem rolar */
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+
+  .eco__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 22px;
+    font-size: 1.0625rem;
+    color: var(--subtext);
+  }
+
+  .point__lead {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .eco__grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .eco__grid {
+      grid-template-columns: minmax(0, 2.6fr) minmax(280px, 1fr);
+    }
+  }
+
+  /* uma linha do tempo: a sequência é real (o pedido acontece nessa ordem) */
+  .eco__flow {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 28px;
+  }
+
+  .eco__flow::before {
+    content: "";
+    position: absolute;
+    inset: 16px auto 16px 15px;
+    width: 2px;
+    background: var(--line);
+  }
+
+  .eco__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+  }
+
+  .eco__step h3 {
+    margin: 2px 0 4px;
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .eco__step p {
+    margin: 0;
+    color: var(--subtext);
+  }
+
+  .eco__n {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    background: var(--base);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+</style>

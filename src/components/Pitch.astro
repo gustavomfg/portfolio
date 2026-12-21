@@ -1,0 +1,99 @@
+---
+/* O texto de um projeto: título, explicação, com o que foi feito e em que pé está. */
+import type { Project } from "../content/site";
+
+interface Props {
+  project: Project;
+  /** split: título à esquerda e texto à direita; stack: tudo numa coluna */
+  layout?: "split" | "stack";
+  center?: boolean;
+  /** "Feito com…": some quando o código mostrado no capítulo já diz com o que foi feito */
+  meta?: boolean;
+  /** em que pé está: some quando o capítulo já mostra isso na abertura */
+  status?: boolean;
+}
+
+const { project, layout = "split", center = false, meta = true, status = true } = Astro.props;
+const list = (items: readonly string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(", ")} e ${items.at(-1)}` : (items[0] ?? "");
+---
+
+<div class:list={["pitch", `pitch--${layout}`, center && "pitch--center"]}>
+  <div class="pitch__head">
+    <h3 class="pitch__title">{project.title}</h3>
+    {/* em que pé está fica à vista, separado da lista de tecnologias */}
+    {status && <p class="pitch__status">{project.status}</p>}
+  </div>
+  <div class="pitch__copy">
+    <p class="pitch__lede">{project.lede}</p>
+    {meta && <p class="pitch__meta">Feito com {list(project.stack)}.</p>}
+  </div>
+</div>
+
+<style>
+  .pitch {
+    display: grid;
+    gap: 24px;
+  }
+
+  @media (min-width: 900px) {
+    .pitch--split {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 72px;
+    }
+  }
+
+  .pitch--center {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pitch__title {
+    font-size: clamp(1.75rem, 5.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .pitch__head {
+    display: grid;
+    gap: 14px;
+  }
+
+  .pitch--center .pitch__head {
+    justify-items: center;
+  }
+
+  .pitch__status {
+    max-width: 60ch;
+    text-wrap: balance;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .pitch__copy {
+    display: grid;
+    gap: 18px;
+  }
+
+  .pitch--split .pitch__copy {
+    padding-top: 0.4em;
+  }
+
+  .pitch--center .pitch__copy {
+    justify-items: center;
+  }
+
+  .pitch__lede {
+    font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+    line-height: 1.45;
+    max-width: 40ch;
+  }
+
+  .pitch__meta {
+    color: var(--subtext);
+    max-width: 52ch;
+  }
+</style>

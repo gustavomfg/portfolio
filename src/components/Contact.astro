@@ -1,0 +1,121 @@
+---
+import { contact, site } from "../content/site";
+---
+
+<section id="contato" class="contact" data-accent="mauve" data-chapter="mauve" aria-labelledby="contato-titulo">
+  <div class="wrap contact__inner">
+    <h2 id="contato-titulo" class="contact__title" data-reveal="name">{contact.title}</h2>
+    <p class="contact__lede">{contact.lede}</p>
+
+    <div class="contact__mail">
+      <a class="contact__address" href={`mailto:${site.email}`}>{site.email.split("@")[0]}<wbr />@{site.email.split("@")[1]}</a>
+      <button class="btn contact__copy" type="button" data-copy={site.email} hidden>Copiar e-mail</button>
+    </div>
+    <p class="contact__status small" role="status" aria-live="polite" data-copy-status></p>
+
+    <ul class="contact__links">
+      <li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (abre em nova aba)</span></a></li>
+      <li><a href={site.github} target="_blank" rel="noopener">GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
+      <li><a href={site.cv} download>Currículo em PDF</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-block: clamp(96px, 15vh, 168px) clamp(68px, 10vh, 112px);
+    text-align: center;
+  }
+
+  .contact__inner {
+    display: grid;
+    justify-items: center;
+  }
+
+  .contact__title {
+    font-size: clamp(2.25rem, 11vw, 9rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  .contact__lede {
+    margin-top: 24px;
+    font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+    color: var(--subtext);
+  }
+
+  .contact__mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 24px;
+    margin-top: clamp(28px, 5vh, 52px);
+  }
+
+  /* o e-mail é a ação principal: grande, na cor de destaque, sublinhado que cresce no hover */
+  .contact__address {
+    font-size: clamp(1.25rem, 6vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  /* sublinhado que cresce no hover, só com transform */
+  .contact__address::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    border-radius: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .contact__address:hover::after {
+    transform: scaleX(1);
+  }
+
+  .contact__copy[hidden] {
+    display: none;
+  }
+
+  .contact__status {
+    min-height: 1.5em;
+    margin-top: 12px;
+  }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 36px;
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+
+  .contact__links a {
+    /* alvo de toque de 44px no celular */
+    display: inline-block;
+    padding-block: 10px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+
+  .contact__links a:hover {
+    text-decoration-color: var(--accent);
+  }
+</style>

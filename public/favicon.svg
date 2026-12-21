@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>Morceguinho</title>
+  <rect width="64" height="64" rx="14" fill="#181216"/>
+  <g transform="translate(0 2)">
+    <g fill="#f3d489">
+      <path d="M40 32 Q47 21 58 22 Q58.5 31 54 38.5 Q50.5 35.5 47.5 37.5 Q45 35.5 41.5 39 Z"/>
+      <path d="M24 32 Q17 21 6 22 Q5.5 31 10 38.5 Q13.5 35.5 16.5 37.5 Q19 35.5 22.5 39 Z"/>
+      <path d="M23.5 29 L23 17.5 L29.5 24 Z"/>
+      <path d="M40.5 29 L41 17.5 L34.5 24 Z"/>
+      <circle cx="32" cy="33" r="10.5"/>
+    </g>
+    <g fill="#181216">
+      <circle cx="28" cy="31.5" r="2"/>
+      <circle cx="36" cy="31.5" r="2"/>
+      <path d="M29.6 37.2 L30.8 40 L32 37.2 L33.2 40 L34.4 37.2 Z"/>
+    </g>
+  </g>
+</svg>

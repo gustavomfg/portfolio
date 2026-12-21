@@ -1,0 +1,134 @@
+---
+import { Picture, getImage } from "astro:assets";
+import { resolve, type Media } from "../content/media";
+
+interface Props {
+  media: Media;
+  /** proporção do espaço marcado quando a mídia falta */
+  ratio?: string;
+  sizes?: string;
+  widths?: number[];
+  loading?: "lazy" | "eager";
+  class?: string;
+  framed?: boolean;
+}
+
+const {
+  media: raw,
+  ratio = "16 / 10",
+  sizes = "(min-width: 1200px) 1100px, 92vw",
+  widths = [640, 960, 1280, 1600],
+  loading = "lazy",
+  class: className,
+  framed = true,
+} = Astro.props;
+
+const media = resolve(raw, ratio);
+const preview = media.kind !== "pending" && !media.approved;
+// o espaço marcado é recado de bastidor: só aparece no dev
+const hidden = media.kind === "pending" && import.meta.env.PROD;
+const poster = media.kind === "video" ? await getImage({ src: media.poster, format: "webp", width: 1200 }) : null;
+---
+
+{
+  hidden ? null : media.kind === "pending" ? (
+    <div class:list={["pending", className]} style={`aspect-ratio: ${media.ratio}`} role="img" aria-label={media.note}>
+      <div>
+        <strong>Espaço reservado</strong>
+        <p>{media.note}</p>
+      </div>
+    </div>
+  ) : (
+    <figure class:list={[framed && "window", "media", className]}>
+      {preview && <span class="badge-preview">prévia · não aprovada</span>}
+      {media.kind === "image" ? (
+        <Picture
+          src={media.src}
+          alt={media.alt}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={widths.filter((w) => w <= media.src.width)}
+          sizes={sizes}
+          loading={loading}
+          decoding="async"
+        />
+      ) : (
+        <video
+          muted
+          controls
+          playsinline
+          loop
+          preload="none"
+          poster={poster?.src}
+          aria-label={media.alt}
+          data-autoplay
+          width={media.poster.width}
+          height={media.poster.height}
+        >
+          <source src={media.webm} type="video/webm" />
+          <source src={media.mp4} type="video/mp4" />
+        </video>
+      )}
+      <slot />
+      {media.kind === "video" && (
+        <button class="media__toggle" type="button" aria-label="Pausar o vídeo" data-video-toggle hidden>
+          <svg class="media__icon media__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" /></svg>
+          <svg class="media__icon media__icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.2v9.6L13 8Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
+        </button>
+      )}
+    </figure>
+  )
+}
+
+<style>
+  .media {
+    position: relative;
+    margin: 0;
+  }
+
+  /* pausar/tocar: o vídeo toca sozinho em loop, então a pessoa precisa poder parar */
+  .media__toggle {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--crust) 78%, transparent);
+    color: var(--text);
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.15s var(--ease-out), transform 0.15s var(--ease-out);
+  }
+
+  .media__toggle[hidden] {
+    display: none;
+  }
+
+  .media__toggle:hover {
+    opacity: 1;
+  }
+
+  .media__toggle:active {
+    transform: scale(0.94);
+  }
+
+  .media__icon {
+    grid-area: 1 / 1;
+    width: 16px;
+    height: 16px;
+  }
+
+  .media__toggle .media__icon--play,
+  .media__toggle[aria-pressed="true"] .media__icon--pause {
+    display: none;
+  }
+
+  .media__toggle[aria-pressed="true"] .media__icon--play {
+    display: block;
+  }
+</style>

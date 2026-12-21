@@ -8,79 +8,59 @@ web
 
 ## Users
 
-O público principal é formado por recrutadores, líderes técnicos e empresas que buscam um desenvolvedor Full Stack em início de carreira, especialmente para oportunidades de estágio e desenvolvedor júnior.
+Two readers, usually one after the other:
 
-Esses visitantes normalmente avaliam o portfólio em pouco tempo e precisam compreender rapidamente quem é Gustavo Maquias, o que ele sabe fazer e quais projetos comprovam essas habilidades.
+- **Recrutador ou RH:** faz a triagem em segundos. Precisa entender quem é o Gustavo, o que ele procura e como falar com ele, sem jargão.
+- **Dev ou líder técnico:** chega depois e abre o código. Precisa ver projetos reais, decisões técnicas e o estado honesto de cada um.
 
 ## Product Purpose
 
-O portfólio apresenta Gustavo Maquias como desenvolvedor de software e transforma sua formação, seus interesses técnicos e seus projetos pessoais em uma narrativa profissional clara e verificável.
+Portfólio pessoal de Gustavo Maquias, 22 anos, estudante de Análise e Desenvolvimento de Sistemas na UniFil (2025–2028). Ele procura o primeiro emprego em TI: estágio, vaga júnior ou suporte técnico, em qualquer área de TI, e aceita presencial, híbrido ou remoto. Ainda não tem experiência formal; o site mostra projetos que ele fez por conta própria e usa no dia a dia.
 
-Seu principal resultado esperado é gerar interesse profissional, conversas, entrevistas e oportunidades. O sucesso depende de o visitante entender rapidamente o perfil de Gustavo e encontrar evidências concretas de sua capacidade de construir software real.
+Sucesso é o visitante agir: mandar e-mail, chamar no LinkedIn, baixar o currículo em PDF ou abrir o GitHub. Todas as quatro contam.
 
 ## Positioning
 
-O portfólio se diferencia por colocar projetos reais no centro da apresentação. Em vez de simular experiência profissional ou depender de afirmações promocionais, demonstra competência, curiosidade técnica, disciplina de engenharia e potencial de crescimento por meio do software que Gustavo efetivamente constrói.
-
-Nocturne é apenas o nome de projetos pessoais. O portfólio representa Gustavo antes de representar qualquer projeto e nunca deve apresentar Nocturne como empresa, startup, negócio, marca comercial ou plataforma.
+Sem experiência formal, a prova são projetos que ele usa de verdade no próprio computador (a tela de login do Linux, o app de revisão de código, o agente), mostrados com código, terminal e capturas reais, e com o estado honesto de cada um (protótipo, pré-lançamento, versão 1.0).
 
 ## Operating Context
 
-O visitante deve conseguir percorrer com rapidez a identidade profissional, as competências, a trajetória e os projetos em destaque, além de chegar diretamente ao GitHub, LinkedIn, currículo e repositórios dos projetos.
-
-A experiência deve funcionar muito bem em desktop e mobile. Clareza, legibilidade, hierarquia e acesso às evidências têm prioridade sobre efeitos visuais.
-
-A transição profissional de Gustavo da indústria para o desenvolvimento pode contextualizar disciplina, responsabilidade e evolução quando houver informações verificáveis suficientes, mas não deve dominar a narrativa.
+O recrutador abre o link vindo do currículo, do LinkedIn ou de uma candidatura, muitas vezes no celular. O dev abre no desktop e segue para os repositórios no GitHub.
 
 ## Capabilities and Constraints
 
-- Gustavo é estudante de Análise e Desenvolvimento de Sistemas e procura a primeira oportunidade em TI (desenvolvimento, suporte técnico ou infraestrutura). No LinkedIn se apresenta como desenvolvedor Rust e Java de ferramentas de sistema e apps desktop, com Linux no dia a dia.
-- Hoje aprofunda Java para back-end e Rust para software de sistema; TypeScript e React aparecem no ATLS, no FRX e neste portfólio.
-- As tecnologias confirmadas incluem Rust, Tauri, Leptos, Java, Spring Boot, PostgreSQL, SQLite, React, Next.js, QML e GLSL, além das ferramentas de desenvolvimento registradas em `IDENTITY.md`.
-- NOCT e PULS são projetos prioritários e devem receber destaque proporcional à profundidade técnica de cada um. FRX, ATLS, Saturn e UMBRA completam a seleção. BATTY e Gesture Control saíram da lista de projetos (o BATTY continua como mascote no topo da página). ATLS e Saturn têm repositório privado e aparecem sem link.
-- O NOCT foi reescrito em Rust (Tauri 2, Leptos, SQLite) depois da v1.0.5 em Electron; a versão Rust ainda não tem release e deve ser apresentada como em desenvolvimento.
-- Java tem evidência no Saturn (Java puro) e na API do ATLS (Spring Boot e PostgreSQL). O ATLS está em desenvolvimento e só deve ser apresentado como concluído ou público quando houver evidência verificável de que está pronto.
-- Não inventar ou exagerar experiência, métricas, números, tecnologias, resultados, conquistas, responsabilidades ou maturidade profissional.
-- Não apresentar Gustavo como desenvolvedor sênior. A comunicação deve transmitir competência, curiosidade técnica, capacidade de construir software real e potencial de crescimento.
-- Em caso de conflito ou incerteza, `IDENTITY.md`, o currículo confirmado e os repositórios públicos são as fontes de verdade; deve-se perguntar antes de assumir.
-- O currículo, um repositório ou documentação local do PULS e detalhes verificáveis da transição profissional não estão presentes neste repositório no momento. Trabalhos futuros devem solicitar essas fontes antes de publicar detalhes.
+- Site estático em Astro 7 com TypeScript estrito, pronto para a Vercel. GSAP com ScrollTrigger sobre o scroll nativo.
+- Todo texto em pt-BR, em `src/content/site.ts`; mídia em `src/content/media.ts` e `assets/capturas/`.
+- Sem JS o conteúdo continua completo. Animar só `transform` e `opacity`, respeitar `prefers-reduced-motion`, sem scroll-jacking.
+- Quando o site e o código dos projetos discordam, vale o código.
+- Projetos e nomes de exibição: Lume (repo NOCT), Limiar (repo UMBRA), Eco (repo prototype-u01, em destaque) e Aceno (repositório privado).
+- **Aceno é privado:** nunca publicar código, nome do repositório nem links dele.
+- Nada de chaves, `.env`, caminhos pessoais ou dados privados no site ou nas gravações. Vídeos curtos (até 8 s, sem áudio), com poster, e só entram no site depois da aprovação dele.
+- Merge e deploy em produção só com aprovação explícita dele.
 
 ## Brand Commitments
 
-- A identidade principal é Gustavo Maquias como desenvolvedor; o portfólio não deve parecer um template genérico nem uma landing page produzida por IA.
-- A comunicação é profissional, autêntica, concisa e objetiva, com clareza acima de marketing e sem buzzwords desnecessárias.
-- A identidade visual deve permanecer dark, técnica, moderna e autoral.
-- Clareza, legibilidade e hierarquia têm prioridade sobre ornamentação.
-- Evitar excesso de gradientes, glassmorphism, cards sem função, textos gigantes, badges em excesso e padrões comuns de portfólios genéricos.
-- Animações devem ter propósito, respeitar preferências de movimento reduzido e nunca competir com o conteúdo.
+- Nome no site: "Gustavo Maquias"; marca do site: gustavo.mfg.
+- Voz: primeira pessoa, direta, a voz dele. Sem tom de venda e sem exagerar experiência.
+- Direção visual fixada por ele: paleta Catppuccin Mocha.
+- Não pode parecer feito por IA: cada projeto com layout próprio e conteúdo real.
 
 ## Evidence on Hand
 
-- `IDENTITY.md`: fonte canônica da identidade profissional, competências, filosofia de engenharia, objetivos, contatos e projetos públicos.
-- `data/portfolio.ts`: conteúdo estruturado atualmente exibido no portfólio.
-- `public/curriculo-gustavo-maquias.pdf`: currículo atual publicado sem telefone nem localização pessoal.
-- `README.md`: arquitetura, stack, comandos e práticas de qualidade deste projeto.
-- Repositório público do portfólio: https://github.com/gustavomfg/GMF
-- NOCT: https://github.com/gustavomfg/NOCT
-- FRX: https://github.com/gustavomfg/FRX
-- Saturn: repositório privado (sem link público)
-- UMBRA: https://github.com/gustavomfg/UMBRA
-- ATLS: repositório privado, em desenvolvimento (sem link público)
-- PULS: https://github.com/gustavomfg/PULS
-- BATTY: https://github.com/gustavomfg/BATTY
-- Perfil no GitHub: https://github.com/gustavomfg
-- Perfil no LinkedIn: https://www.linkedin.com/in/gustavomfg
-- Testes automatizados locais cobrem componentes, navegação, responsividade e acessibilidade com axe.
-- Não há métricas profissionais, depoimentos ou alegações de adoção de produto verificadas neste repositório. Não inventá-las.
+- Capturas e vídeos em `assets/capturas/` (Lume, Limiar e Eco). O fundo do Limiar é um shader próprio (`tools/limiar-wallpaper.html`).
+- Trechos reais de código em `src/content/code.ts`.
+- Release Lume `rust-v0.1.0`: pré-lançamento de 26/11/2026, com instaladores para Linux, Windows e macOS.
+- Currículo em `public/curriculo-gustavo-maquias.pdf`.
+- Certificação: Fundamentos do GitHub, DataCamp, 2026.
+- Não há vídeo do Aceno (adiado: mostraria o rosto e o ambiente dele). Não há depoimentos, empregos anteriores nem métricas de uso: não inventar.
 
 ## Product Principles
 
-1. Representar Gustavo antes de representar seus projetos.
-2. Demonstrar capacidade por meio de projetos reais e evidências verificáveis.
-3. Comunicar com honestidade o nível atual, sem esconder o início de carreira nem reduzir o potencial técnico.
-4. Tornar identidade, competências, projetos e caminhos de contato rapidamente compreensíveis.
-5. Priorizar qualidade de engenharia, manutenção, documentação, segurança e aprendizado contínuo.
+1. Honestidade antes de impressionar: o estado real de cada projeto, sem inflar.
+2. Prova real em vez de adjetivos: código, terminal e capturas dos próprios projetos.
+3. Contato a um passo para quem faz triagem; profundidade técnica para quem quer abrir o código.
+4. A privacidade dele e do Aceno vale mais que qualquer conteúdo.
 
 ## Accessibility & Inclusion
 
-O portfólio deve manter navegação por teclado, estrutura semântica, contraste legível, adaptação responsiva e suporte a `prefers-reduced-motion`. A experiência principal e o acesso às evidências profissionais não podem depender de animações, hover ou de um dispositivo específico.
+Movimento reduzido respeitado, conteúdo completo sem JS e leitura boa no celular (verificado a 390 px, 320 px e com fonte em 200%).
