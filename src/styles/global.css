@@ -359,7 +359,7 @@ html.has-scenes .eco__track.is-scene > .eco__sticky {
 }
 
 /* Eco: um quadro da gravação por passo, por cima do vídeo (só na cena).
-   Os quadros ficam no mesmo recorte do vídeo (o cartão de permissão); a marca mostra a parte de que o passo fala. */
+   Os quadros cobrem o HUD inteiro; a marca mostra a parte do cartão de que o passo fala. */
 .eco__stills {
   display: none;
 }
@@ -376,7 +376,7 @@ html.has-scenes .is-scene .eco__stills.is-off {
   opacity: 0;
 }
 
-/* do tamanho do vídeo (1200×760), no canto de cima, como o próprio vídeo: o mesmo transform recorta os dois */
+/* do tamanho do vídeo (1200×760), por cima dele */
 .eco__shots {
   position: absolute;
   top: 0;
@@ -402,7 +402,7 @@ html.has-scenes .is-scene .eco__stills.is-off {
 .eco__spot {
   position: absolute;
   border: 2px solid var(--accent);
-  border-radius: 10px;
+  border-radius: 6px;
   box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--crust) 50%, transparent);
   opacity: 0;
   transition: opacity 0.3s var(--ease-out);

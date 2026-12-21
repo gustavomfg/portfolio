@@ -28,12 +28,12 @@ const { project } = Astro.props;
 // o quadro em vez de o vídeo rodar sozinho; imagens, e não seek no vídeo, porque o seek falha em alguns navegadores
 const stills = await Promise.all([passo1, passo2, passo3, passo4].map((src) => getImage({ src, format: "webp", width: 1200 })));
 
-// a parte do cartão de que cada passo fala, em % do recorte (x 230–735, y 215–530 do quadro de 1200×760)
+// a parte do cartão de que cada passo fala, em % do quadro inteiro de 1200×760 (o cartão fica em x 230–735, y 215–530)
 const spots = [
-  { left: 2, top: 3, width: 96, height: 19 }, // o pedido: o que e por quê
-  { left: 2.6, top: 67.5, width: 73, height: 29 }, // os botões apagados e a barra "armando…"
-  { left: 3, top: 32.5, width: 93.5, height: 35 }, // o comando exato e a jaula
-  { left: 2.6, top: 67.5, width: 75.5, height: 29 }, // Permitir ou Negar, e o prazo
+  { left: 20.0, top: 29.5, width: 40.4, height: 7.9 }, // o pedido: o que e por quê
+  { left: 20.3, top: 56.3, width: 30.7, height: 12.0 }, // os botões apagados e a barra "armando…"
+  { left: 20.4, top: 41.8, width: 39.3, height: 14.5 }, // o comando exato e a jaula
+  { left: 20.3, top: 56.3, width: 31.8, height: 12.0 }, // Permitir ou Negar, e o prazo
 ];
 
 // a primeira frase de cada ponto vira o destaque; o resto fica em tom mais baixo
@@ -65,7 +65,7 @@ const lead = (point: string): [string, string] => {
               )
             }
           </div>
-          <MediaFrame media={media.ecoPermission} ratio="505 / 315" sizes="(min-width: 900px) 740px, 92vw">
+          <MediaFrame media={media.ecoPermission} ratio="1200 / 760" sizes="(min-width: 900px) 920px, 92vw">
             <div class="eco__stills" data-eco-stills aria-hidden="true">
               <div class="eco__shots">
                 {stills.map((still) => <img src={still.src} alt="" width="1200" height="760" loading="lazy" decoding="async" data-eco-still />)}
@@ -84,7 +84,7 @@ const lead = (point: string): [string, string] => {
             </div>
           </MediaFrame>
           <p class="eco__caption">
-            O cartão de permissão do HUD real do Eco, feito em Quickshell e gravado pelo script de demonstração do repositório, sem o
+            O HUD real do Eco, feito em Quickshell e gravado pelo script de demonstração do repositório, sem o
             modelo e sem dados reais. Na tela aparece Ultron, o nome antigo.
           </p>
         </div>
@@ -211,17 +211,19 @@ const lead = (point: string): [string, string] => {
     text-decoration-color: var(--accent);
   }
 
-  /* o HUD inteiro fica ilegível em qualquer largura: mostra só o cartão de permissão, ampliado
-     (x 230–735, y 215–530 de 1200×760). overflow: clip, e não hidden, para o scrollIntoView não rolar o recorte */
-  .eco__media :global(.window) {
-    overflow: clip;
-    aspect-ratio: 505 / 315;
-  }
+  /* no celular o HUD inteiro fica ilegível: mostra só o cartão de permissão, ampliado
+     (x 230–735, y 215–530 de 1200×760). Na tela larga o HUD aparece inteiro, e a marca de cada passo
+     aponta a parte do cartão. overflow: clip, e não hidden, para o scrollIntoView não rolar o recorte */
+  @media (max-width: 899px) {
+    .eco__media :global(.window) {
+      overflow: clip;
+      aspect-ratio: 505 / 315;
+    }
 
-  .eco__media :global(.window video),
-  .eco__media :global(.eco__shots) {
-    transform: scale(2.376);
-    transform-origin: 33.1% 48.85%;
+    .eco__media :global(.window video) {
+      transform: scale(2.376);
+      transform-origin: 33.1% 48.85%;
+    }
   }
 
   .eco__caption {
@@ -273,7 +275,7 @@ const lead = (point: string): [string, string] => {
 
   @media (min-width: 900px) {
     .eco__grid {
-      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 2.6fr) minmax(280px, 1fr);
     }
   }
 
