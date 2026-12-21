@@ -82,7 +82,7 @@ function limiarScene(): void {
       // começa quando a tela gruda, não quando o trilho chega ao topo: o trilho curto rende mais
       start: () => `top ${sticky ? parseFloat(getComputedStyle(sticky).top) || 0 : 0}px`,
       end: "bottom bottom",
-      scrub: 0.6,
+      scrub: 1,
       invalidateOnRefresh: true,
     },
   });
