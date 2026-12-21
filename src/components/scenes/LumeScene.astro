@@ -75,10 +75,11 @@ const { project } = Astro.props;
     align-items: start;
   }
 
-  @media (min-width: 1000px) {
-    .lume__proof {
-      grid-template-columns: 1.5fr 1fr;
-      gap: 56px;
+  /* o código ocupa a largura toda (as linhas do Rust não cabem em meia coluna); os pontos vêm embaixo, em duas colunas */
+  @media (min-width: 760px) {
+    .lume__points {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 56px;
     }
   }
 

@@ -77,8 +77,9 @@ const stepTimes = [1.6, 3.2, 0.15, 5.3] as const;
 
   @media (min-width: 1000px) {
     .eco__guard {
-      grid-template-columns: 1.5fr 1fr;
-      gap: 56px;
+      /* largo o bastante para a linha mais longa do Gate.java sem rolar */
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: 48px;
     }
   }
 
