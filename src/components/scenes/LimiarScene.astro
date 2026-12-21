@@ -1,7 +1,9 @@
 ---
 /*
  * Limiar: centralizado. O texto, depois o "relógio janela" recriado no navegador (o relógio cresce e o véu
- * some com o scroll, como na transição real), a gravação real, as capturas e os detalhes.
+ * some com o scroll, como na transição real) que termina na gravação real, na mesma tela; depois as
+ * capturas e os detalhes. Sem a cena (celular, sem JS, movimento reduzido) a recriação não aparece:
+ * fica só a gravação real, que é a prova.
  * Os recortes da senha só aparecem no celular, onde o texto da gravação fica pequeno demais para ler.
  * O fundo é o shader de tools/limiar-wallpaper.html, feito para o portfólio (sem imagem de terceiros).
  */
@@ -16,6 +18,13 @@ interface Props {
 }
 
 const { project } = Astro.props;
+
+/** A primeira frase de cada ponto vira o título dele; o resto fica como detalhe. */
+function splitPoint(point: string): { lead: string; rest: string } {
+  const cut = point.indexOf(". ");
+  if (cut === -1) return { lead: point, rest: "" };
+  return { lead: point.slice(0, cut + 1), rest: point.slice(cut + 2) };
+}
 
 const wall = resolve(media.limiarWallpaper);
 const wallUrl = wall.kind === "image" ? (await getImage({ src: wall.src, format: "webp", width: 1600 })).src : null;
@@ -58,13 +67,15 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
           <p class="limiar__pill"><span class="limiar__avatar">A</span>Ana Lima<span class="limiar__sep"></span><span class="limiar__ph">Senha</span><span class="limiar__go">→</span></p>
         </div>
       </div>
-      <p class="limiar__note wrap">Recriação no navegador. O fundo é um shader que escrevi para o portfólio.</p>
+      <!-- a gravação real: com a cena, aparece por cima da recriação, na mesma tela; sem ela, é a prova -->
+      <div class="limiar__real wrap" data-limiar-real>
+        <MediaFrame media={media.limiarTransition} ratio="16 / 9" sizes="(min-width: 1200px) 1100px, 92vw" />
+      </div>
+      <div class="limiar__notes wrap">
+        <p class="limiar__note limiar__note--rec" data-limiar-note-rec>Recriação no navegador. O fundo é um shader que escrevi para o portfólio.</p>
+        <p class="limiar__note" data-limiar-note-real>Gravação real do modo de prévia do Limiar: senha errada, senha certa e a entrada na sessão.</p>
+      </div>
     </div>
-  </div>
-
-  <div class="limiar__video wrap">
-    <MediaFrame media={media.limiarTransition} ratio="16 / 9" sizes="(min-width: 1200px) 1100px, 92vw" />
-    <p class="limiar__note">Gravação real do modo de prévia do Limiar: senha errada, senha certa e a entrada na sessão.</p>
   </div>
 
   <!-- recortes em tamanho real: só o que muda entre os estados, legível também no celular -->
@@ -84,7 +95,17 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
   </div>
 
   <ul class="limiar__points wrap">
-    {project.points.map((point) => <li>{point}</li>)}
+    {
+      project.points.map((point) => {
+        const { lead, rest } = splitPoint(point);
+        return (
+          <li>
+            <strong class="point__lead">{lead}</strong>
+            {rest && ` ${rest}`}
+          </li>
+        );
+      })
+    }
   </ul>
 </div>
 
@@ -93,7 +114,9 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
     margin-top: clamp(40px, 7vh, 80px);
   }
 
+  /* a recriação só existe quando pode animar: sem a cena, a gravação real fica no lugar dela */
   .limiar__screen {
+    display: none;
     position: relative;
     aspect-ratio: 16 / 9;
     border-radius: var(--r-xl);
@@ -194,8 +217,58 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
     color: #cfc3e3;
   }
 
-  .limiar__note {
+  :global(html.has-scenes) .limiar__screen {
+    display: block;
+  }
+
+  /* com a cena, a gravação ocupa a mesma tela da recriação e aparece por cima dela (só opacidade) */
+  :global(html.has-scenes) .limiar__sticky {
+    display: grid;
+  }
+
+  :global(html.has-scenes) .limiar__screen,
+  :global(html.has-scenes) .limiar__real {
+    grid-area: 1 / 1;
+  }
+
+  :global(html.has-scenes) .limiar__real {
+    width: min(100% - 2 * var(--gutter), var(--max), 76vh * 16 / 9);
+    opacity: 0;
+  }
+
+  :global(html.has-scenes) .limiar__real :global(.window) {
+    height: 100%;
+    border-radius: var(--r-xl);
+  }
+
+  :global(html.has-scenes) .limiar__real :global(video) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .limiar__notes {
+    display: grid;
     margin-top: 14px;
+  }
+
+  .limiar__note--rec {
+    display: none;
+  }
+
+  :global(html.has-scenes) .limiar__note {
+    grid-area: 1 / 1;
+  }
+
+  :global(html.has-scenes) .limiar__note--rec {
+    display: block;
+  }
+
+  :global(html.has-scenes) [data-limiar-note-real] {
+    opacity: 0;
+  }
+
+  .limiar__note {
+    margin-top: 0;
     text-align: center;
     font-size: 0.9375rem;
     color: var(--subtext);
@@ -217,14 +290,15 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
     color: var(--subtext);
   }
 
+  .limiar__points :global(.point__lead) {
+    color: var(--text);
+    font-weight: 600;
+  }
+
   @media (min-width: 760px) {
     .limiar__points {
       grid-template-columns: 1fr 1fr;
     }
-  }
-
-  .limiar__video {
-    margin-top: clamp(32px, 6vh, 60px);
   }
 
   .limiar__states {
