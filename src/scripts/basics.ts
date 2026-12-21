@@ -79,6 +79,38 @@ function setupCopy(): void {
   });
 }
 
+/** Marca no menu a seção que está na tela (aria-current), sem mexer no scroll. */
+function setupNavCurrent(): void {
+  if (!("IntersectionObserver" in window)) return;
+  const links = new Map<Element, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>(".nav__links a[href^='#']").forEach((link) => {
+    const target = document.querySelector(link.hash);
+    if (target) links.set(target, link);
+  });
+  const visible = new Set<Element>();
+  const update = (): void => {
+    // a última seção visível na ordem do documento é a atual
+    let current: Element | undefined;
+    for (const section of links.keys()) if (visible.has(section)) current = section;
+    links.forEach((link, section) => {
+      if (section === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      update();
+    },
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+  links.forEach((_, section) => io.observe(section));
+}
+
 setupReveals();
+setupNavCurrent();
 setupVideos();
 setupCopy();

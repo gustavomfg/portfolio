@@ -27,7 +27,7 @@ import { nav, site } from "../content/site";
         ))}
       </ul>
     </nav>
-    <button class="nav__launch" type="button" data-launcher-open aria-haspopup="dialog" hidden>
+    <button class="nav__launch" type="button" data-launcher-open aria-haspopup="dialog" title="Atalho rápido" hidden>
       <span class="sr-only">Abrir o atalho rápido</span>
       <kbd data-mod>Ctrl</kbd><kbd>K</kbd>
     </button>
@@ -157,6 +157,10 @@ import { nav, site } from "../content/site";
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .nav__links a::after {
+      transition: none;
+    }
+
     .brand__word,
     .brand__bat {
       transition: opacity 0.2s linear;
@@ -186,14 +190,34 @@ import { nav, site } from "../content/site";
   }
 
   .nav__links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 0.875rem;
     color: var(--subtext);
     text-decoration: none;
-    padding: 8px 0;
   }
 
-  .nav__links a:hover {
+  .nav__links a:hover,
+  .nav__links a[aria-current="true"] {
     color: var(--text);
+  }
+
+  /* seção atual: um traço na cor do capítulo, que cresce a partir do centro */
+  .nav__links a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 8px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .nav__links a[aria-current="true"]::after {
+    transform: scaleX(1);
   }
 
   .nav__launch {
@@ -219,9 +243,12 @@ import { nav, site } from "../content/site";
     .nav__links {
       gap: 14px;
     }
+  }
 
-    .nav__links a {
-      font-size: 0.875rem;
+  /* atalho de teclado não faz sentido em tela de toque nem em tela estreita */
+  @media (max-width: 600px), (hover: none), (pointer: coarse) {
+    .nav__launch {
+      display: none;
     }
   }
 
@@ -232,11 +259,6 @@ import { nav, site } from "../content/site";
 
     .nav__links {
       gap: 12px;
-    }
-
-    /* atalho de teclado não faz sentido no celular */
-    .nav__launch {
-      display: none;
     }
   }
 </style>

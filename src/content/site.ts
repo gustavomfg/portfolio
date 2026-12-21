@@ -53,6 +53,7 @@ export const hero = {
     "Estudo Análise e Desenvolvimento de Sistemas na UniFil e topo estágio, vaga júnior ou suporte técnico, em qualquer área de TI. Ainda não tenho experiência formal. O que mostro aqui são projetos que fiz por conta própria e uso no meu computador.",
   primary: { label: "Ver os projetos", href: "#projetos" },
   secondary: { label: "Currículo em PDF", href: site.cv },
+  contactLead: "Ou fale comigo direto:",
 } as const;
 
 export const projects: readonly Project[] = [
