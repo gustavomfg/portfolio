@@ -11,9 +11,9 @@ import lumePoster from "../../assets/capturas/lume/lume-chat-poster.webp";
 import lumeVideoWebm from "../../assets/capturas/lume/lume-chat.webm?url";
 import lumeVideoMp4 from "../../assets/capturas/lume/lume-chat.mp4?url";
 import limiarIdle from "../../assets/capturas/limiar/limiar-idle.webp";
-import limiarAuth from "../../assets/capturas/limiar/limiar-auth.webp";
-import limiarFailure from "../../assets/capturas/limiar/limiar-failure.webp";
-import limiarSession from "../../assets/capturas/limiar/limiar-session.webp";
+import limiarAuth from "../../assets/capturas/limiar/limiar-auth-recorte.webp";
+import limiarFailure from "../../assets/capturas/limiar/limiar-failure-recorte.webp";
+import limiarSession from "../../assets/capturas/limiar/limiar-session-recorte.webp";
 import limiarBlack from "../../assets/capturas/limiar/limiar-black.webp";
 import limiarPoster from "../../assets/capturas/limiar/limiar-transicao-poster.webp";
 import limiarVideoWebm from "../../assets/capturas/limiar/limiar-transicao.webm?url";
@@ -81,19 +81,19 @@ export const media = {
   limiarAuth: {
     kind: "image",
     src: limiarAuth,
-    alt: "Limiar pedindo a senha, com a pílula de login aberta sob o relógio.",
+    alt: "Recorte da pílula de login do Limiar pedindo a senha de Ana Lima, sob a data.",
     approved: true,
   },
   limiarFailure: {
     kind: "image",
     src: limiarFailure,
-    alt: "Limiar depois de uma senha errada: a pílula com contorno de erro e a mensagem.",
+    alt: "Recorte da pílula depois de uma senha errada, com a mensagem: Senha incorreta. Confira o Caps Lock e tente de novo.",
     approved: true,
   },
   limiarSession: {
     kind: "image",
     src: limiarSession,
-    alt: "Limiar com o menu de sessões aberto no canto superior direito.",
+    alt: "Recorte do canto superior direito com o menu de sessões aberto: Hyprland, Hyprland (uwsm) e Plasma (Wayland).",
     approved: true,
   },
   limiarTransition: {

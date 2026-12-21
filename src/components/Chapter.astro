@@ -1,6 +1,6 @@
 ---
 /*
- * Moldura comum de um projeto: só a abertura (nome, frase, nome antigo) e o link do código.
+ * Moldura comum de um projeto: só a abertura (nome e frase) e o link do código, com o nome antigo do repositório.
  * O corpo vem no slot e é diferente em cada projeto.
  */
 import type { Project } from "../content/site";
@@ -25,19 +25,20 @@ const titleId = `${project.id}-nome`;
   <header class="chapter__intro wrap">
     <h2 id={titleId} class="chapter__name" data-reveal="name">{project.name}</h2>
     <p class="chapter__kicker">{project.kicker}</p>
-    <p class="chapter__former">{project.formerNote}</p>
   </header>
 
   <slot />
 
   {
     project.repo && (
-      <p class="chapter__repo wrap">
+      <div class="chapter__repo wrap">
         <a class="btn" href={project.repo.href} rel="noopener" target="_blank">
           {project.repo.label}
           <span class="sr-only">(abre em nova aba)</span>
         </a>
-      </p>
+        {/* o nome antigo importa para quem vai ao GitHub: fica junto do link */}
+        <p class="chapter__former">{project.formerNote}</p>
+      </div>
     )
   }
 </section>
@@ -87,7 +88,7 @@ const titleId = `${project.id}-nome`;
   }
 
   .chapter__former {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 0.9375rem;
     color: var(--subtext);
   }

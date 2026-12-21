@@ -145,9 +145,7 @@ export const ecoFlow = [
 export const about = {
   title: "Sobre mim",
   paragraphs: [
-    "Estou na UniFil desde 2025, no curso de Análise e Desenvolvimento de Sistemas, que vai até 2028.",
     "Aprendo construindo coisas que eu mesmo uso: a tela de login do meu Linux, o agente que conversa comigo, o app onde reviso código. Gosto de entender como o sistema funciona por baixo e de deixar tudo testado.",
-    "Quero começar na área de tecnologia. Pode ser desenvolvimento, suporte técnico ou outra área de TI.",
   ],
   facts: [
     { label: "Formação", value: "ADS na UniFil, de 2025 a 2028" },

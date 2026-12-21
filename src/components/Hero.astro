@@ -1,7 +1,5 @@
 ---
-import MediaFrame from "./MediaFrame.astro";
 import { hero, site } from "../content/site";
-import { media } from "../content/media";
 ---
 
 <section id="topo" class="hero" data-accent="mauve" data-chapter="mauve" aria-labelledby="hero-title">
@@ -32,19 +30,11 @@ import { media } from "../content/media";
     </p>
   </div>
 
-  <div class="hero__stage" data-hero-stage>
-    <div class="hero__window" data-hero-window>
-      <div class="hero__window-in">
-        <MediaFrame media={media.lumeReview} loading="eager" sizes="(min-width: 1200px) 1100px, 94vw" />
-        <p class="hero__caption small">Lume, o primeiro projeto, na tela Revisar.</p>
-      </div>
-    </div>
-  </div>
 </section>
 
 <style>
   .hero {
-    padding-top: calc(var(--nav-h) + clamp(48px, 11vh, 128px));
+    padding-block: calc(var(--nav-h) + clamp(48px, 11vh, 128px)) clamp(24px, 6vh, 64px);
     text-align: center;
   }
 
@@ -128,12 +118,6 @@ import { media } from "../content/media";
     text-decoration-color: var(--accent);
   }
 
-  /* a entrada fica no filho: o pai é movido pelo GSAP no scroll */
-  .hero__window-in {
-    animation: hero-window 0.9s var(--ease-out) both;
-    animation-delay: 300ms;
-  }
-
   @keyframes hero-rise {
     from {
       transform: translate3d(0, 105%, 0);
@@ -153,13 +137,6 @@ import { media } from "../content/media";
     }
   }
 
-  @keyframes hero-window {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 32px, 0) scale(0.97);
-    }
-  }
-
   .hero__lede {
     max-width: 46ch;
     font-size: clamp(1.125rem, 1.7vw, 1.375rem);
@@ -174,29 +151,13 @@ import { media } from "../content/media";
     gap: 12px;
   }
 
-  .hero__stage {
-    margin-top: clamp(56px, 10vh, 112px);
-    padding-inline: var(--gutter);
-  }
-
-  .hero__window {
-    max-width: 1100px;
-    margin-inline: auto;
-    transform-origin: 50% 0;
-  }
-
-  .hero__caption {
-    margin-top: 16px;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     /* movimento reduzido: tudo aparece junto, só com opacidade */
     .hero__badge,
     .hero__line,
     .hero__lede,
     .hero__cta,
-    .hero__contact,
-    .hero__window-in {
+    .hero__contact {
       animation: hero-appear 0.4s linear both;
     }
   }

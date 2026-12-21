@@ -357,11 +357,6 @@ html.has-scenes .is-scene [data-eco-step] {
   transition: opacity 0.3s var(--ease-out), border-color 0.3s;
 }
 
-html.has-scenes [data-hero-window] {
-  transition: none;
-  will-change: transform;
-}
-
 /* Eco: o passo atual fica aceso; os anteriores, marcados; os próximos, apagados */
 html.has-scenes .is-scene [data-eco-step] {
   opacity: 0.45;

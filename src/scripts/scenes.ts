@@ -11,24 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const root = document.documentElement;
 
-/** Hero: a janela do Lume cresce até a largura toda enquanto entra na tela. */
-function heroScene(): void {
-  const stage = document.querySelector<HTMLElement>("[data-hero-stage]");
-  const win = document.querySelector<HTMLElement>("[data-hero-window]");
-  if (!stage || !win) return;
-
-  gsap.fromTo(
-    win,
-    { yPercent: 6, scale: 0.9 },
-    {
-      yPercent: 0,
-      scale: 1,
-      ease: "none",
-      scrollTrigger: { trigger: stage, start: "top bottom", end: "top 12%", scrub: 0.6 },
-    },
-  );
-}
-
 /** Limiar: o relógio cresce 2,4x, o véu e a interface somem, e fica a imagem nítida. */
 function limiarScene(): void {
   const track = document.querySelector<HTMLElement>("[data-limiar-track]");
@@ -106,7 +88,6 @@ export function startScenes(onAccent: (accent: string) => void): void {
   const mm = gsap.matchMedia();
   mm.add("(min-width: 900px) and (min-height: 600px)", () => {
     root.classList.add("has-scenes");
-    heroScene();
     limiarScene();
     ecoScene();
     acenoScene();
