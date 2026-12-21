@@ -38,3 +38,4 @@ skills-lock.json
 /.claude/skills/impeccable
 /.claude/agents/impeccable-*
 /.claude/settings.local.json
+/.claude/impeccable-home
