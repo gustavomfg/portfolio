@@ -1,72 +1,97 @@
 ---
-import { hero, site } from "../content/site";
+import { hero, projects, site } from "../content/site";
 ---
 
 <section id="topo" class="hero" data-accent="mauve" data-chapter="mauve" aria-labelledby="hero-title">
-  <div class="hero__text wrap" data-hero-text>
-    <p class="hero__badge">{hero.badge}</p>
-    <h1 id="hero-title" class="hero__title">
-      {
-        hero.title.map((line, i) => (
-          <span class="hero__mask">
-            <span class="hero__line" style={`--d:${i * 80}ms`}>{line}</span>
-          </span>
-        ))
-      }
-    </h1>
-    <p class="hero__lede">{hero.lede}</p>
-    <div class="hero__cta">
-      <a class="btn btn--primary" href={hero.primary.href}>{hero.primary.label}</a>
-      <a class="btn" href={hero.secondary.href} download>
-        {hero.secondary.label}
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </a>
+  <div class="hero__inner wrap">
+    <div class="hero__text" data-hero-text>
+      <p class="hero__badge">{hero.badge}</p>
+      <h1 id="hero-title" class="hero__title">
+        {
+          hero.title.map((line, i) => (
+            <span class="hero__mask">
+              <span class="hero__line" style={`--d:${i * 80}ms`}>{line}</span>
+            </span>
+          ))
+        }
+      </h1>
+      <p class="hero__lede">{hero.lede}</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href={hero.primary.href}>{hero.primary.label}</a>
+        <a class="btn" href={hero.secondary.href} download>
+          {hero.secondary.label}
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </div>
+      <p class="hero__contact">
+        {hero.contactLead}
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span>ou</span>
+        <a href={site.linkedin} rel="me">LinkedIn</a>
+      </p>
     </div>
-    <p class="hero__contact">
-      {hero.contactLead}
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <span>ou</span>
-      <a href={site.linkedin} rel="me">LinkedIn</a>
-    </p>
-  </div>
 
+    <!-- o que tem na página, já com a cor de cada projeto: o recrutador vê o conteúdo antes de rolar -->
+    <nav class="hero__index" aria-label="Projetos nesta página">
+      <ol>
+        {
+          projects.map((p) => (
+            <li data-accent={p.accent}>
+              <a href={`#${p.id}`}>
+                <span class="hero__pname">{p.name}</span>
+                <span class="hero__pkicker">{p.kicker}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
 </section>
 
 <style>
   .hero {
-    padding-block: calc(var(--nav-h) + clamp(48px, 11vh, 128px)) clamp(24px, 6vh, 64px);
-    text-align: center;
+    padding-block: calc(var(--nav-h) + clamp(40px, 9vh, 112px)) clamp(24px, 6vh, 64px);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(48px, 8vh, 72px);
+  }
+
+  /* assimétrico: o nome e a conversa à esquerda, o índice dos projetos à direita, alinhado à base */
+  @media (min-width: 1000px) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: end;
+      column-gap: clamp(48px, 6vw, 96px);
+    }
   }
 
   .hero__text {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: clamp(24px, 3.5vh, 36px);
+    justify-items: start;
+    gap: clamp(20px, 3vh, 32px);
   }
 
   .hero__badge {
-    max-width: 100%;
-    padding: 6px 14px;
-    border-radius: 1.25em;
-    text-wrap: balance;
-    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
-    background: color-mix(in srgb, var(--accent) 10%, var(--base));
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 600;
-    line-height: 1.35;
-    color: var(--text);
+    color: var(--accent);
+    text-wrap: balance;
     animation: hero-appear 0.5s var(--ease-out) both;
   }
 
   .hero__title {
     display: grid;
     /* mínimo em vw: com o texto do navegador a 200%, o nome não pode alargar a página */
-    font-size: clamp(2.75rem, 14vw, 12rem);
+    font-size: clamp(2.75rem, 17vw, 9.5rem);
     font-weight: 800;
     font-variation-settings: "opsz" 96;
     line-height: 0.86;
     letter-spacing: -0.045em;
+    margin-left: -0.04em;
   }
 
   /* cada linha sobe por trás da própria máscara: um único momento de entrada */
@@ -85,7 +110,8 @@ import { hero, site } from "../content/site";
 
   .hero__lede,
   .hero__cta,
-  .hero__contact {
+  .hero__contact,
+  .hero__index {
     animation: hero-fade 0.6s var(--ease-out) both;
     animation-delay: 180ms;
   }
@@ -95,27 +121,8 @@ import { hero, site } from "../content/site";
     animation-delay: 240ms;
   }
 
-  .hero__contact {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    column-gap: 0.5em;
-    max-width: 100%;
-    font-size: 1rem;
-    color: var(--subtext);
-  }
-
-  .hero__contact a {
-    color: var(--text);
-    overflow-wrap: anywhere;
-    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
-    text-underline-offset: 0.25em;
-    padding-block: 10px;
-  }
-
-  .hero__contact a:hover {
-    text-decoration-color: var(--accent);
+  .hero__index {
+    animation-delay: 320ms;
   }
 
   @keyframes hero-rise {
@@ -138,8 +145,8 @@ import { hero, site } from "../content/site";
   }
 
   .hero__lede {
-    max-width: 46ch;
-    font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+    max-width: 42ch;
+    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
     line-height: 1.5;
     color: var(--subtext);
   }
@@ -147,8 +154,70 @@ import { hero, site } from "../content/site";
   .hero__cta {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 12px;
+  }
+
+  .hero__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5em;
+    max-width: 100%;
+    font-size: 1rem;
+    color: var(--subtext);
+  }
+
+  .hero__contact a {
+    color: var(--text);
+    overflow-wrap: anywhere;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.25em;
+    padding-block: 10px;
+  }
+
+  .hero__contact a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .hero__index ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero__index li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .hero__index a {
+    display: grid;
+    gap: 2px;
+    padding-block: 14px;
+    text-decoration: none;
+  }
+
+  .hero__pname {
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    font-weight: 800;
+    font-variation-settings: "opsz" 48;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--accent);
+  }
+
+  .hero__pkicker {
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+
+  .hero__index a:hover .hero__pkicker {
+    color: var(--text);
+  }
+
+  .hero__index a:hover .hero__pname {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -157,7 +226,8 @@ import { hero, site } from "../content/site";
     .hero__line,
     .hero__lede,
     .hero__cta,
-    .hero__contact {
+    .hero__contact,
+    .hero__index {
       animation: hero-appear 0.4s linear both;
     }
   }

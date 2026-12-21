@@ -3,15 +3,27 @@
  * Moldura comum de um projeto: só a abertura (nome e frase) e o link do código, com o nome antigo do repositório.
  * O corpo vem no slot e é diferente em cada projeto.
  */
+import { getImage } from "astro:assets";
 import type { Project } from "../content/site";
+import { media } from "../content/media";
 
 interface Props {
   project: Project;
-  align?: "start" | "center";
+  align?: "start" | "center" | "end";
   featured?: boolean;
+  /**
+   * Como o nome abre o capítulo (cada projeto do seu jeito):
+   * name: o nome gigante; window: o nome é uma janela para o fundo do Limiar (como o relógio dele);
+   * none: o próprio projeto põe o título (h2 com id `${id}-nome`) dentro do layout.
+   */
+  opener?: "name" | "window" | "none";
 }
 
-const { project, align = "start", featured = false } = Astro.props;
+const { project, align = "start", featured = false, opener = "name" } = Astro.props;
+const clip =
+  opener === "window" && media.limiarWallpaper.kind === "image"
+    ? (await getImage({ src: media.limiarWallpaper.src, format: "webp", width: 1600 })).src
+    : null;
 const titleId = `${project.id}-nome`;
 ---
 
@@ -22,10 +34,21 @@ const titleId = `${project.id}-nome`;
   data-chapter={project.accent}
   aria-labelledby={titleId}
 >
-  <header class="chapter__intro wrap">
-    <h2 id={titleId} class="chapter__name" data-reveal="name">{project.name}</h2>
-    <p class="chapter__kicker">{project.kicker}</p>
-  </header>
+  {
+    opener !== "none" && (
+      <header class="chapter__intro wrap">
+        <h2
+          id={titleId}
+          class:list={["chapter__name", clip && "chapter__name--window"]}
+          style={clip ? `--clip: url(${clip})` : undefined}
+          data-reveal="name"
+        >
+          {project.name}
+        </h2>
+        <p class="chapter__kicker">{project.kicker}</p>
+      </header>
+    )
+  }
 
   <slot />
 
@@ -73,6 +96,26 @@ const titleId = `${project.id}-nome`;
     margin-left: 0;
   }
 
+  .chapter--end .chapter__intro {
+    text-align: right;
+    justify-items: end;
+  }
+
+  .chapter--end .chapter__name {
+    margin-left: 0;
+    margin-right: -0.04em;
+  }
+
+  /* Limiar: as letras mostram o fundo nítido, como os números do relógio dele */
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .chapter__name--window {
+      background: var(--clip) 70% 46% / 150% auto no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
   .chapter--featured .chapter__name {
     font-size: clamp(3.5rem, 24vw, 19rem);
   }
@@ -99,5 +142,9 @@ const titleId = `${project.id}-nome`;
 
   .chapter--center .chapter__repo {
     text-align: center;
+  }
+
+  .chapter--end .chapter__repo {
+    text-align: right;
   }
 </style>

@@ -64,7 +64,7 @@ export const projects: readonly Project[] = [
     formerNote: "Antes se chamava NOCT, nome que o repositório ainda usa.",
     accent: "mauve",
     kicker: "Um app desktop para programar com IA sem perder o controle.",
-    title: "A IA propõe. Eu aprovo.",
+    title: "Uma mudança por vez, e dá para desfazer.",
     lede:
       "Uso o modelo de IA que eu escolher para entender e mudar meus projetos. Nenhum arquivo muda sem a minha aprovação, uma mudança por vez, e dá para desfazer.",
     status:
@@ -105,7 +105,7 @@ export const projects: readonly Project[] = [
     formerNote: "Antes se chamava Ultron. O repositório é o prototype-u01.",
     accent: "teal",
     kicker: "Um agente de IA que mora no meu computador.",
-    title: "Ele pede. Eu decido.",
+    title: "Cada comando roda isolado.",
     lede:
       "O Eco conversa comigo, lembra do que falamos e pode mexer no meu Linux: abrir apps, ler arquivos, rodar comandos. Mas só age depois que eu permito, e cada ação roda isolada.",
     status: "É um protótipo, em desenvolvimento.",
@@ -156,6 +156,6 @@ export const about = {
 } as const;
 
 export const contact = {
-  title: "Vamos conversar.",
+  title: "Fala comigo.",
   lede: "Respondo por e-mail ou pelo LinkedIn. O currículo está em PDF.",
 } as const;

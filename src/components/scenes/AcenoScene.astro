@@ -56,6 +56,10 @@ const gestures = [
   <div data-aceno-track>
     <div>
       <div class="aceno__grid">
+        <header class="aceno__intro">
+          <h2 id={`${project.id}-nome`} class="aceno__name" data-reveal="name">{project.name}</h2>
+          <p class="aceno__kicker">{project.kicker}</p>
+        </header>
         <div class="aceno__stage">
           {media.acenoVideo.kind === "pending" ? <div class="aceno__canvas" aria-hidden="true" /> : <MediaFrame media={media.acenoVideo} ratio="4 / 3" />}
           <svg class="aceno__hand" viewBox="0 0 400 400" role="img" aria-label="Os 21 pontos da mão ligados por linhas, como o MediaPipe os desenha.">
@@ -99,8 +103,25 @@ const gestures = [
 </div>
 
 <style>
-  .aceno {
-    margin-top: clamp(56px, 10vh, 112px);
+  .aceno__intro {
+    display: grid;
+    gap: 12px;
+  }
+
+  .aceno__name {
+    font-size: clamp(3rem, 12vw, 7.5rem);
+    font-weight: 800;
+    font-variation-settings: "opsz" 96;
+    line-height: 0.82;
+    letter-spacing: -0.038em;
+    margin-left: -0.05em;
+    color: var(--accent);
+  }
+
+  .aceno__kicker {
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   .aceno__grid {
@@ -109,10 +130,25 @@ const gestures = [
     align-items: center;
   }
 
+  /* no celular: nome, mão, texto; no desktop: a mão à esquerda ocupando as duas linhas */
   @media (min-width: 960px) {
     .aceno__grid {
       grid-template-columns: 1.1fr 1fr;
+      grid-template-areas: "stage intro" "stage legend";
+      grid-template-rows: auto 1fr;
       align-items: start;
+    }
+
+    .aceno__intro {
+      grid-area: intro;
+    }
+
+    .aceno__stage {
+      grid-area: stage;
+    }
+
+    .aceno__legend {
+      grid-area: legend;
     }
   }
 
@@ -120,21 +156,26 @@ const gestures = [
     position: relative;
   }
 
+  /* a mão fica na tela enquanto a legenda, mais longa, passa ao lado */
+  @media (min-width: 960px) {
+    .aceno__stage {
+      position: sticky;
+      top: calc(var(--nav-h) + 6vh);
+    }
+  }
+
   .aceno__canvas {
     aspect-ratio: 4 / 3;
     border-radius: var(--r-lg);
     border: 1px solid var(--line);
     background:
-      radial-gradient(60% 55% at 50% 55%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%),
-      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 40px 40px,
-      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 40px,
-      #0d0d14;
-    background-blend-mode: normal, soft-light, soft-light, normal;
+      radial-gradient(60% 55% at 50% 48%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%),
+      var(--crust);
   }
 
   .aceno__hand {
     position: absolute;
-    inset: 9% 0 7%;
+    inset: 3% 0 13%;
     width: 100%;
     height: 84%;
     pointer-events: none;
@@ -166,10 +207,6 @@ const gestures = [
   .aceno__legend {
     display: grid;
     gap: 32px;
-  }
-
-  .aceno__legend :global(.pitch__title) {
-    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
   }
 
   .aceno__table {
