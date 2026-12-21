@@ -1,5 +1,5 @@
 ---
-import { hero, projects, site } from "../content/site";
+import { hero, heroFeatured, heroProof, projects, site } from "../content/site";
 ---
 
 <section id="topo" class="hero" data-accent="mauve" data-chapter="mauve" aria-labelledby="hero-title">
@@ -36,10 +36,14 @@ import { hero, projects, site } from "../content/site";
       <ol>
         {
           projects.map((p) => (
-            <li data-accent={p.accent}>
+            <li data-accent={p.accent} class:list={[p.id === heroFeatured.id && "is-featured"]}>
               <a href={`#${p.id}`}>
-                <span class="hero__pname">{p.name}</span>
+                <span class="hero__phead">
+                  <span class="hero__pname">{p.name}</span>
+                  {p.id === heroFeatured.id && <span class="hero__pfeat">{heroFeatured.label}</span>}
+                </span>
                 <span class="hero__pkicker">{p.kicker}</span>
+                {heroProof[p.id] && <span class="hero__pproof">{heroProof[p.id]}</span>}
               </a>
             </li>
           ))
@@ -57,7 +61,8 @@ import { hero, projects, site } from "../content/site";
   .hero__inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(48px, 8vh, 72px);
+    /* no celular o índice vem logo depois dos contatos (que já têm 10px de respiro no link) */
+    gap: 28px;
   }
 
   /* assimétrico: o nome e a conversa à esquerda, o índice dos projetos à direita, alinhado à base */
@@ -66,6 +71,7 @@ import { hero, projects, site } from "../content/site";
       grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
       align-items: end;
       column-gap: clamp(48px, 6vw, 96px);
+      row-gap: clamp(48px, 8vh, 72px);
     }
   }
 
@@ -205,9 +211,39 @@ import { hero, projects, site } from "../content/site";
     color: var(--accent);
   }
 
+  .hero__phead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+  }
+
   .hero__pkicker {
     font-size: 0.9375rem;
     color: var(--subtext);
+  }
+
+  /* a prova de cada projeto, num tom abaixo da frase: versão, uso, situação do código */
+  .hero__pproof {
+    margin-top: 2px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* o Eco é o capítulo em destaque: no índice, o nome cresce e ganha a palavra, sem selo */
+  .hero__pfeat {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .is-featured .hero__pname {
+    font-size: clamp(2.125rem, 3.6vw, 2.875rem);
+  }
+
+  .is-featured a {
+    padding-block: 18px;
   }
 
   .hero__index a:hover .hero__pkicker {

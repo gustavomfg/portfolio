@@ -1,10 +1,17 @@
 /**
- * Launcher (Ctrl+K / ⌘K): ir para os projetos, abrir GitHub e LinkedIn, copiar o e-mail, baixar o currículo.
+ * Launcher (tecla /, Ctrl+K ou ⌘K): ir para os projetos, abrir GitHub e LinkedIn, copiar o e-mail, baixar o currículo.
  * <dialog> nativo: foco preso, Esc fecha e devolve o foco a quem abriu.
  */
 import { announce, copyText } from "./basics";
 
 type Go = (hash: string) => void;
+
+/** Foco num campo de texto: ali o "/" é para digitar, não para abrir o launcher. */
+function isTyping(target: EventTarget | null): boolean {
+  const el = target instanceof Element ? target : document.activeElement;
+  if (!(el instanceof HTMLElement)) return false;
+  return el.isContentEditable || el.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])") !== null;
+}
 
 export function setupLauncher(go: Go): void {
   const dialog = document.querySelector<HTMLDialogElement>("[data-launcher]");
@@ -19,7 +26,7 @@ export function setupLauncher(go: Go): void {
   let visible = items;
   let index = 0;
 
-  document.querySelectorAll<HTMLElement>("[data-mod]").forEach((el) => (el.textContent = isMac ? "⌘" : "Ctrl"));
+  document.querySelectorAll<HTMLElement>("[data-launcher-title]").forEach((el) => (el.title = `Abrir atalhos (tecla / ou ${isMac ? "⌘K" : "Ctrl+K"})`));
   document.querySelectorAll<HTMLButtonElement>("[data-launcher-open]").forEach((button) => {
     button.hidden = false;
     button.addEventListener("click", open);
@@ -110,6 +117,12 @@ export function setupLauncher(go: Go): void {
     if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "k") {
       event.preventDefault();
       dialog.open ? close() : open();
+      return;
+    }
+    // "/" sozinho também abre, como em muitos sites; nunca enquanto a pessoa digita em algum campo
+    if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !dialog.open && !isTyping(event.target)) {
+      event.preventDefault();
+      open();
     }
   });
 

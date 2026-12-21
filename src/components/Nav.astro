@@ -29,9 +29,10 @@ import { nav, site } from "../content/site";
         ))}
       </ul>
     </nav>
-    <button class="nav__launch" type="button" data-launcher-open aria-haspopup="dialog" title="Atalho rápido" hidden>
+    {/* "/" é uma tecla só e não briga com o navegador; Ctrl+K (⌘K no Mac) também abre, e fica no title */}
+    <button class="nav__launch" type="button" data-launcher-open aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K" title="Abrir atalhos (tecla / ou Ctrl+K)" data-launcher-title hidden>
       <span class="nav__launch-label">Atalhos</span>
-      <kbd data-mod>Ctrl</kbd><kbd>K</kbd>
+      <kbd>/</kbd>
     </button>
   </div>
 </header>
@@ -42,7 +43,7 @@ import { nav, site } from "../content/site";
     inset: 0 0 auto;
     z-index: 50;
     height: var(--nav-h);
-    background: color-mix(in srgb, var(--base) 72%, transparent);
+    background: color-mix(in srgb, var(--base) 90%, transparent);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);

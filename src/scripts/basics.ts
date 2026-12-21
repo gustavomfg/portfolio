@@ -128,27 +128,59 @@ function setupNavCurrent(): void {
   links.forEach((_, section) => io.observe(section));
 }
 
-/** Na nav, o nome do projeto visível e a posição dele ("Limiar, 2 de 4"). */
+/**
+ * Na nav, o nome do projeto atual e a posição dele ("Limiar, 2 de 4").
+ * Troca quando o título do capítulo passa de 30% da altura da tela, e fica até o próximo passar.
+ * Antes do primeiro capítulo e depois do último (Sobre, Contato), some.
+ */
 function setupNavWhere(): void {
   const where = document.querySelector<HTMLElement>("[data-nav-where]");
   const chapters = [...document.querySelectorAll<HTMLElement>("section.chapter")];
-  if (!where || !chapters.length || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const i = chapters.indexOf(entry.target as HTMLElement);
-        const name = entry.target.querySelector("h2")?.textContent?.trim() ?? "";
-        where.textContent = `${name}, ${i + 1} de ${chapters.length}`;
-      }
-      where.hidden = !chapters.some((c) => {
-        const r = c.getBoundingClientRect();
-        return r.top < innerHeight / 2 && r.bottom > innerHeight / 2;
-      });
-    },
-    { rootMargin: "-50% 0px -50% 0px" },
-  );
-  chapters.forEach((c) => io.observe(c));
+  const last = chapters.at(-1);
+  if (!where || !last) return;
+  const marks = chapters.map((c) => c.querySelector<HTMLElement>("h2") ?? c);
+  // posição no documento por offsetTop: o título ainda deslocado pela entrada (transform) não atrasa a troca
+  const docTop = (el: HTMLElement): number => {
+    let y = 0;
+    for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+    return y;
+  };
+  let tops: number[] = [];
+  let end = 0;
+  const measure = (): void => {
+    tops = marks.map(docTop);
+    end = docTop(last) + last.offsetHeight;
+  };
+  let shown = -1;
+  let queued = false;
+  const update = (): void => {
+    queued = false;
+    const line = scrollY + innerHeight * 0.3;
+    let current = -1;
+    tops.forEach((top, i) => {
+      if (top <= line) current = i;
+    });
+    if (end <= line) current = -1;
+    if (current === shown) return;
+    shown = current;
+    where.hidden = current < 0;
+    if (current < 0) return;
+    const name = marks[current]?.textContent?.trim() ?? "";
+    where.textContent = `${name}, ${current + 1} de ${chapters.length}`;
+  };
+  const queue = (): void => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  // a altura das cenas muda com a largura e quando as imagens carregam
+  new ResizeObserver(() => {
+    measure();
+    queue();
+  }).observe(document.body);
+  measure();
+  update();
 }
 
 setupReveals();

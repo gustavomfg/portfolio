@@ -1,0 +1,36 @@
+---
+/*
+ * Uma linha só, entre o último projeto e o Sobre: quem já viu o bastante não precisa rolar até o fim.
+ * Texto corrido com dois links; sem botão flutuante e sem cartão.
+ */
+import { midContact, site } from "../content/site";
+---
+
+<aside class="midcontact wrap" aria-label="Contato rápido">
+  <p>
+    {midContact.lead}{" "}<a href={`mailto:${site.email}`}>{midContact.mail}</a>{" "}{midContact.or}{" "}<a href={site.cv} download>{midContact.cv}</a>.
+  </p>
+</aside>
+
+<style>
+  .midcontact {
+    padding-block: clamp(56px, 10vh, 112px) 0;
+  }
+
+  .midcontact p {
+    max-width: 52ch;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--subtext);
+  }
+
+  .midcontact a {
+    color: var(--text);
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.25em;
+  }
+
+  .midcontact a:hover {
+    text-decoration-color: var(--accent);
+  }
+</style>

@@ -128,12 +128,34 @@ export const projects: readonly Project[] = [
     kicker: "Mouse e teclado pela webcam.",
     title: "Um gesto vale um clique.",
     lede:
-      "Movo o cursor, clico, troco de área de trabalho e digito com as mãos, no Hyprland. O MediaPipe acha 21 pontos em cada mão, e o programa transforma os gestos em eventos de um mouse e de um teclado virtuais.",
+      "Movo o cursor, clico, troco de área de trabalho e digito só com as mãos na frente da webcam. O programa acha 21 pontos em cada mão e transforma os gestos em eventos de um mouse e de um teclado virtuais.",
     status: "Protótipo que roda só no meu computador. O código é privado.",
     stack: ["Python", "MediaPipe", "uinput", "Hyprland"],
     points: [],
   },
 ];
+
+/**
+ * Uma linha de prova por projeto no índice do topo, tirada do status e dos pontos de cada um (sem número novo).
+ * O recrutador lê o resumo das provas antes de rolar.
+ */
+export const heroProof: Readonly<Record<string, string>> = {
+  lume: "Versão 0.1.0 em pré-lançamento, com instaladores para Linux, Windows e macOS.",
+  limiar: "Versão 1.0. Uso todo dia.",
+  eco: "Protótipo em desenvolvimento. Cada comando roda isolado.",
+  aceno: "Protótipo que roda só no meu computador. O código é privado.",
+};
+
+/** O projeto que o índice do topo marca como destaque (o mesmo capítulo `featured` da página). */
+export const heroFeatured = { id: "eco", label: "em destaque" } as const;
+
+/** Linha discreta entre o último projeto e o Sobre, para quem já viu o bastante. */
+export const midContact = {
+  lead: "Quer conversar?",
+  mail: "Me manda um e-mail",
+  or: "ou",
+  cv: "baixa o currículo",
+} as const;
 
 /** Passos do pedido de permissão do Eco (tools/Gate.java e interface/Hud.qml). */
 export const ecoFlow = [
