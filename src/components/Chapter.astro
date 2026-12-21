@@ -1,6 +1,7 @@
 ---
 /*
- * Moldura comum de um projeto: só a abertura (nome e frase) e o link do código, com o nome antigo do repositório.
+ * Moldura comum de um projeto: só a abertura (nome, frase e o link do código com o nome antigo do repositório).
+ * O link fica na abertura, e não no fim: quem quer o código não precisa rolar o capítulo inteiro.
  * O corpo vem no slot e é diferente em cada projeto.
  */
 import { getImage } from "astro:assets";
@@ -25,6 +26,8 @@ const clip =
     ? (await getImage({ src: media.limiarWallpaper.src, format: "webp", width: 1600 })).src
     : null;
 const titleId = `${project.id}-nome`;
+// "github.com/gustavomfg/NOCT": o nome real do repositório já responde de onde vem o código
+const repoPath = (href: string) => href.replace(/^https?:\/\//, "");
 ---
 
 <section
@@ -46,30 +49,27 @@ const titleId = `${project.id}-nome`;
           {project.name}
         </h2>
         <p class="chapter__kicker">{project.kicker}</p>
+        {project.repo && (
+          <p class="chapter__code">
+            <a href={project.repo.href} rel="noopener" target="_blank">
+              {repoPath(project.repo.href)}
+              <span class="sr-only">: código do {project.name} no GitHub (abre em nova aba)</span>
+            </a>
+            <span class="chapter__former">{project.formerNote}</span>
+          </p>
+        )}
       </header>
     )
   }
 
   <slot />
 
-  {
-    project.repo && (
-      <div class="chapter__repo wrap">
-        <a class="btn" href={project.repo.href} rel="noopener" target="_blank">
-          {project.repo.label}
-          <span class="sr-only">(abre em nova aba)</span>
-        </a>
-        {/* o nome antigo importa para quem vai ao GitHub: fica junto do link */}
-        <p class="chapter__former">{project.formerNote}</p>
-      </div>
-    )
-  }
 </section>
 
 <style>
   .chapter {
     position: relative;
-    padding-block: clamp(120px, 20vh, 220px) 0;
+    padding-block: clamp(84px, 14vh, 152px) 0;
   }
 
   .chapter__intro {
@@ -113,6 +113,8 @@ const titleId = `${project.id}-nome`;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      /* o fundo é escuro atrás das letras: clareia como o relógio da cena (.limiar__lit) */
+      filter: brightness(1.35) saturate(1.2);
     }
   }
 
@@ -130,21 +132,36 @@ const titleId = `${project.id}-nome`;
     line-height: 1.15;
   }
 
-  .chapter__former {
-    margin-top: 12px;
+  /* o link do código, logo abaixo da frase: o caminho do repositório e, embaixo, o nome antigo */
+  .chapter__code {
+    display: grid;
+    gap: 4px;
+    margin-top: clamp(16px, 2.5vh, 24px);
     font-size: 0.9375rem;
+  }
+
+  .chapter__code a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.25em;
+    width: fit-content;
+    min-height: 24px;
+  }
+
+  .chapter__code a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .chapter--center .chapter__code {
+    justify-items: center;
+  }
+
+  .chapter--end .chapter__code {
+    justify-items: end;
+  }
+
+  .chapter__former {
     color: var(--subtext);
-  }
-
-  .chapter__repo {
-    margin-top: clamp(48px, 8vh, 80px);
-  }
-
-  .chapter--center .chapter__repo {
-    text-align: center;
-  }
-
-  .chapter--end .chapter__repo {
-    text-align: right;
   }
 </style>

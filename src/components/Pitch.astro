@@ -15,10 +15,14 @@ const list = (items: readonly string[]) =>
 ---
 
 <div class:list={["pitch", `pitch--${layout}`, center && "pitch--center"]}>
-  <h3 class="pitch__title">{project.title}</h3>
+  <div class="pitch__head">
+    <h3 class="pitch__title">{project.title}</h3>
+    {/* em que pé está fica à vista, separado da lista de tecnologias */}
+    <p class="pitch__status">{project.status}</p>
+  </div>
   <div class="pitch__copy">
     <p class="pitch__lede">{project.lede}</p>
-    <p class="pitch__meta">Feito com {list(project.stack)}. {project.status}</p>
+    <p class="pitch__meta">Feito com {list(project.stack)}.</p>
   </div>
 </div>
 
@@ -48,6 +52,21 @@ const list = (items: readonly string[]) =>
     line-height: 1.02;
     letter-spacing: -0.035em;
     text-wrap: balance;
+  }
+
+  .pitch__head {
+    display: grid;
+    gap: 14px;
+  }
+
+  .pitch--center .pitch__head {
+    justify-items: center;
+  }
+
+  .pitch__status {
+    max-width: 36ch;
+    font-weight: 600;
+    color: var(--accent);
   }
 
   .pitch__copy {

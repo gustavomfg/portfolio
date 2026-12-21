@@ -1,7 +1,8 @@
 ---
 /*
- * Limiar: centralizado. O "relógio janela" recriado no navegador (o relógio cresce e o véu some com o
- * scroll, como na transição real), depois o texto, a gravação real, as capturas e os detalhes.
+ * Limiar: centralizado. O texto, depois o "relógio janela" recriado no navegador (o relógio cresce e o véu
+ * some com o scroll, como na transição real), a gravação real, as capturas e os detalhes.
+ * Os recortes da senha só aparecem no celular, onde o texto da gravação fica pequeno demais para ler.
  * O fundo é o shader de tools/limiar-wallpaper.html, feito para o portfólio (sem imagem de terceiros).
  */
 import { getImage } from "astro:assets";
@@ -24,6 +25,11 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
 ---
 
 <div class="limiar" data-scene="limiar">
+  <!-- o texto vem antes da cena: quem vê o relógio crescer já sabe que ele é a janela -->
+  <div class="wrap limiar__pitch">
+    <Pitch project={project} layout="stack" center />
+  </div>
+
   <div class="limiar__track" data-limiar-track>
     <div class="limiar__sticky">
       <div class="limiar__screen wrap" role="img" aria-label="Recriação da tela do Limiar: fundo desfocado e o relógio 04:20 mostrando a imagem nítida.">
@@ -56,10 +62,6 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
     </div>
   </div>
 
-  <div class="wrap limiar__pitch">
-    <Pitch project={project} layout="stack" center />
-  </div>
-
   <div class="limiar__video wrap">
     <MediaFrame media={media.limiarTransition} ratio="16 / 9" sizes="(min-width: 1200px) 1100px, 92vw" />
     <p class="limiar__note">Gravação real do modo de prévia do Limiar: senha errada, senha certa e a entrada na sessão.</p>
@@ -67,11 +69,11 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
 
   <!-- recortes em tamanho real: só o que muda entre os estados, legível também no celular -->
   <div class="limiar__states wrap">
-    <figure class="limiar__state">
+    <figure class="limiar__state limiar__state--pill">
       <MediaFrame media={media.limiarAuth} sizes="(min-width: 560px) 500px, 92vw" widths={[500]} />
       <figcaption class="limiar__note">Pedindo a senha.</figcaption>
     </figure>
-    <figure class="limiar__state">
+    <figure class="limiar__state limiar__state--pill">
       <MediaFrame media={media.limiarFailure} sizes="(min-width: 560px) 500px, 92vw" widths={[500]} />
       <figcaption class="limiar__note">Depois de uma senha errada.</figcaption>
     </figure>
@@ -88,7 +90,7 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
 
 <style>
   .limiar {
-    margin-top: clamp(56px, 10vh, 112px);
+    margin-top: clamp(40px, 7vh, 80px);
   }
 
   .limiar__screen {
@@ -199,13 +201,13 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
     color: var(--subtext);
   }
 
-  .limiar__pitch {
-    margin-top: clamp(64px, 11vh, 128px);
+  .limiar__track {
+    margin-top: clamp(44px, 8vh, 88px);
   }
 
   .limiar__points {
     list-style: none;
-    margin-top: clamp(56px, 9vh, 96px);
+    margin-top: clamp(40px, 6vh, 68px);
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
@@ -222,7 +224,7 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
   }
 
   .limiar__video {
-    margin-top: clamp(48px, 8vh, 88px);
+    margin-top: clamp(32px, 6vh, 60px);
   }
 
   .limiar__states {
@@ -231,7 +233,7 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
     justify-content: center;
     align-items: flex-start;
     gap: 24px 32px;
-    margin-top: clamp(48px, 8vh, 88px);
+    margin-top: clamp(32px, 6vh, 60px);
   }
 
   .limiar__state {
@@ -241,6 +243,13 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
 
   .limiar__state--menu {
     flex-basis: 280px;
+  }
+
+  /* na tela larga a gravação já mostra a senha legível: os recortes ficariam repetidos */
+  @media (min-width: 760px) {
+    .limiar__state--pill {
+      display: none;
+    }
   }
 
   .limiar__state :global(.window) {

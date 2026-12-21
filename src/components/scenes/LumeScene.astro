@@ -24,7 +24,7 @@ const { project } = Astro.props;
   </div>
 
   <div class="wrap lume__body">
-    <Pitch project={project} />
+    <Pitch project={project} layout="stack" />
 
     <div class="lume__proof">
       <Code
@@ -48,7 +48,7 @@ const { project } = Astro.props;
 
 <style>
   .lume__film {
-    margin-top: clamp(56px, 10vh, 112px);
+    margin-top: clamp(40px, 7vh, 80px);
     padding-inline: clamp(8px, 2vw, 32px);
   }
 
@@ -65,8 +65,8 @@ const { project } = Astro.props;
 
   .lume__body {
     display: grid;
-    gap: clamp(48px, 8vh, 88px);
-    margin-top: clamp(64px, 11vh, 128px);
+    gap: clamp(32px, 6vh, 60px);
+    margin-top: clamp(44px, 8vh, 88px);
   }
 
   .lume__proof {
