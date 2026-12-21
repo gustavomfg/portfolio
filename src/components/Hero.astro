@@ -1,5 +1,7 @@
 ---
 import { hero, heroFeatured, heroProof, projects, site } from "../content/site";
+import { Picture } from "astro:assets";
+import face from "../assets/gustavo-rosto.jpeg";
 import HeroBackdrop from "./HeroBackdrop.astro";
 ---
 
@@ -7,7 +9,20 @@ import HeroBackdrop from "./HeroBackdrop.astro";
   <HeroBackdrop />
   <div class="hero__inner wrap">
     <div class="hero__text">
-      <p class="hero__badge">{hero.badge}</p>
+      <!-- o rosto logo no começo: quem faz a triagem vê a pessoa junto com o que ela procura -->
+      <div class="hero__who">
+        <Picture
+          class="hero__face"
+          src={face}
+          alt="Foto de Gustavo."
+          formats={["avif", "webp"]}
+          widths={[64, 128, 192]}
+          sizes="64px"
+          loading="eager"
+          decoding="async"
+        />
+        <p class="hero__badge">{hero.badge}</p>
+      </div>
       <h1 id="hero-title" class="hero__title">
         {
           hero.title.map((line, i) => (
@@ -102,12 +117,28 @@ import HeroBackdrop from "./HeroBackdrop.astro";
     gap: clamp(20px, 3vh, 32px);
   }
 
+  .hero__who {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: hero-appear 0.5s var(--ease-out) both;
+  }
+
+  .hero__who :global(.hero__face) {
+    flex-shrink: 0;
+    width: clamp(52px, 4.4vw, 64px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    object-fit: cover;
+  }
+
   .hero__badge {
     font-size: 1rem;
     font-weight: 600;
     color: var(--accent);
     text-wrap: balance;
-    animation: hero-appear 0.5s var(--ease-out) both;
   }
 
   .hero__title {
