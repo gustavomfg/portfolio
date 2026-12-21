@@ -124,7 +124,14 @@ import HeroBackdrop from "./HeroBackdrop.astro";
     animation: hero-appear 0.5s var(--ease-out) both;
   }
 
+  /* o <picture> é o item do flex: sem isto ele encolhe para dar lugar ao texto */
+  .hero__who > :global(picture) {
+    flex-shrink: 0;
+    display: block;
+  }
+
   .hero__who :global(.hero__face) {
+    display: block;
     flex-shrink: 0;
     width: clamp(80px, 7vw, 108px);
     height: auto;
