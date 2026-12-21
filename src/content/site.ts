@@ -137,8 +137,8 @@ export const projects: readonly Project[] = [
 /** Passos do pedido de permissão do Eco (tools/Gate.java e interface/Hud.qml). */
 export const ecoFlow = [
   { step: "Pedido", text: "O agente diz o que quer fazer e por quê." },
-  { step: "Comando exato", text: "O cartão mostra o comando completo e as regras da jaula." },
-  { step: "Armando", text: "Os botões ficam apagados por 0,8 s. Nada digitado decide." },
+  { step: "Comando exato", text: "O cartão mostra o comando completo e o que ele pode acessar." },
+  { step: "Botões travados", text: "Os botões ficam apagados por 0,8 s, para nada digitado sem querer decidir por mim." },
   { step: "Decisão", text: "Permitir ou Negar, só com o mouse. Sem resposta em 60 s, é negado." },
 ] as const;
 
