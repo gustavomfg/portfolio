@@ -16,6 +16,9 @@ interface Props {
 }
 
 const { project } = Astro.props;
+
+// segundo do vídeo que mostra cada passo (na tela larga, o scroll escolhe o quadro em vez de o vídeo rodar sozinho)
+const stepTimes = [1.6, 3.2, 0.15, 5.3] as const;
 ---
 
 <div class="wrap eco__pitch">
@@ -34,7 +37,7 @@ const { project } = Astro.props;
         <ol class="eco__flow" aria-label="Como o Eco pede permissão">
           {
             ecoFlow.map((item, i) => (
-              <li class="eco__step" data-eco-step>
+              <li class="eco__step" data-eco-step data-time={stepTimes[i]}>
                 <span class="eco__n" aria-hidden="true">{i + 1}</span>
                 <div>
                   <h4>{item.step}</h4>

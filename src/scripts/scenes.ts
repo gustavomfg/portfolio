@@ -34,18 +34,33 @@ function ecoScene(): void {
   const track = document.querySelector<HTMLElement>("[data-eco-track]");
   if (!track) return;
   const steps = [...track.querySelectorAll<HTMLElement>("[data-eco-step]")];
+  const video = track.querySelector<HTMLVideoElement>("video");
+  const toggle = track.querySelector<HTMLButtonElement>("[data-video-toggle]");
   track.classList.add("is-scene");
+  // o vídeo para e mostra o quadro de cada passo: o que está aceso é o que aparece no HUD
+  if (video) {
+    video.dataset["scene"] = "eco";
+    video.preload = "auto";
+    video.pause();
+    if (toggle) toggle.hidden = true;
+  }
+  let current = -1;
+  const show = (active: number): void => {
+    if (active === current) return;
+    current = active;
+    steps.forEach((step, i) => {
+      step.classList.toggle("is-active", i === active);
+      step.classList.toggle("is-done", i < active);
+    });
+    const time = Number(steps[active]?.dataset["time"]);
+    if (video && Number.isFinite(time)) video.currentTime = time;
+  };
+  show(0);
   ScrollTrigger.create({
     trigger: track,
     start: "top top",
     end: "bottom bottom",
-    onUpdate: (self) => {
-      const active = Math.min(steps.length - 1, Math.floor(self.progress * steps.length * 0.999));
-      steps.forEach((step, i) => {
-        step.classList.toggle("is-active", i === active);
-        step.classList.toggle("is-done", i < active);
-      });
-    },
+    onUpdate: (self) => show(Math.min(steps.length - 1, Math.floor(self.progress * steps.length * 0.999))),
   });
 }
 
@@ -94,6 +109,12 @@ export function startScenes(onAccent: (accent: string) => void): void {
     return () => {
       root.classList.remove("has-scenes");
       document.querySelectorAll(".is-scene").forEach((el) => el.classList.remove("is-scene"));
+      // a cena devolve o vídeo do Eco ao modo normal (toca quando visível, com o botão de pausa)
+      document.querySelectorAll<HTMLVideoElement>("video[data-scene]").forEach((video) => {
+        delete video.dataset["scene"];
+        const toggle = video.parentElement?.querySelector<HTMLButtonElement>("[data-video-toggle]");
+        if (toggle) toggle.hidden = false;
+      });
     };
   });
   // imagens lazy mudam a altura da página: recalcula quando terminam

@@ -41,7 +41,7 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
           </defs>
           {
             wallUrl ? (
-              <image href={wallUrl} x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice" mask="url(#limiar-mask)" />
+              <image class="limiar__lit" href={wallUrl} x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice" mask="url(#limiar-mask)" />
             ) : (
               <rect width="1600" height="900" fill="url(#limiar-pastel)" mask="url(#limiar-mask)" />
             )
@@ -111,14 +111,19 @@ const sharp = wallUrl ? `url(${wallUrl})` : bg;
   }
 
   .limiar__blur {
-    filter: blur(22px) saturate(1.1);
+    filter: blur(28px) saturate(1.05);
     transform: scale(1.12);
   }
 
+  /* véu mais escuro e números mais claros: a ideia (os números mostram a imagem nítida) lê na hora */
   .limiar__veil {
     position: absolute;
     inset: 0;
-    background: rgba(29, 23, 51, 0.5);
+    background: rgba(24, 19, 42, 0.66);
+  }
+
+  .limiar__lit {
+    filter: brightness(1.35) saturate(1.2);
   }
 
   .limiar__sharp {

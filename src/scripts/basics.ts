@@ -33,7 +33,8 @@ function setupVideos(): void {
     (entries) => {
       for (const entry of entries) {
         const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting && !pausedByUser.has(video)) {
+        // um vídeo controlado por uma cena de scroll (data-scene) não toca sozinho
+        if (entry.isIntersecting && !pausedByUser.has(video) && !video.dataset["scene"]) {
           video.preload = "auto";
           void video.play().catch(() => undefined);
         } else {
