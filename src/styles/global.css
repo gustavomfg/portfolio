@@ -338,7 +338,7 @@ html.has-scenes .is-scene > :is(.limiar__sticky, .eco__sticky) {
   top: calc(var(--nav-h) + 4vh);
 }
 
-html.has-scenes .limiar__track.is-scene { height: 180vh; }
+html.has-scenes .limiar__track.is-scene { height: 140vh; }
 html.has-scenes .eco__track.is-scene { height: 220vh; }
 
 html.has-scenes .limiar__track.is-scene .limiar__screen {
