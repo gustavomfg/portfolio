@@ -14,7 +14,7 @@ export interface Project {
   /** âncora da seção */
   id: string;
   name: string;
-  /** nome antigo e onde ele ainda aparece (ajuda quem for ao GitHub) */
+  /** nome antigo: aparece uma vez só, onde ele é visível (legenda do vídeo) ou junto do link do repositório */
   formerNote: string;
   accent: Accent;
   kicker: string;
@@ -74,8 +74,8 @@ export const projects: readonly Project[] = [
     points: [
       "Comecei em Electron e cheguei à versão 1.0.5. Depois reescrevi tudo em Rust, com Tauri 2 e a interface em Leptos compilada para WebAssembly.",
       "A chave da API fica num cofre cifrado. A interface nunca lê a chave de volta.",
-      "Os dados ficam no meu computador, num SQLite com 32 migrações e backup.",
-      "O CI roda em Linux, Windows e macOS, com mais de 900 testes em Rust.",
+      "Os dados ficam no meu computador. Uso SQLite, com 32 migrações e backup.",
+      "Testo nos três sistemas. O CI roda em Linux, Windows e macOS, com mais de 900 testes em Rust.",
     ],
     repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/NOCT" },
   },
@@ -83,7 +83,7 @@ export const projects: readonly Project[] = [
     // fonte: ~/Documentos/UMBRA (README.md, DESIGN.md, CHANGELOG.md)
     id: "limiar",
     name: "Limiar",
-    formerNote: "Antes se chamava UMBRA, nome que o repositório ainda usa.",
+    formerNote: "Antes se chamava UMBRA.",
     accent: "pink",
     kicker: "A tela de login do meu Linux.",
     title: "O relógio é a janela.",
@@ -112,9 +112,9 @@ export const projects: readonly Project[] = [
     status: "É um protótipo, em desenvolvimento.",
     stack: ["Java 27", "Maven", "SQLite", "Quickshell", "bubblewrap"],
     points: [
-      "A cada 8 mensagens, a conversa vira memórias curtas, guardadas em SQLite.",
+      "Ele lembra do que falamos. A cada 8 mensagens, a conversa vira memórias curtas, guardadas em SQLite.",
       "De tempos em tempos ele reescreve o que pensa. Cada versão fica salva e pode ser revertida.",
-      "Os comandos rodam com bubblewrap e Landlock, sem acesso às minhas credenciais e com rede só nas portas 80, 443 e 53.",
+      "Os comandos não veem minhas credenciais. Rodam com bubblewrap e Landlock, e as conexões TCP só saem pelas portas 80, 443 e 53.",
       "Escrevi um script que tenta fugir da jaula e ler o token da interface. O teste falha se ele conseguir.",
     ],
     repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/prototype-u01" },

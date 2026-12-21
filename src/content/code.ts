@@ -24,6 +24,28 @@ export const lumeApprove = `<span class="c">/// Approves a pending change and wr
     <span class="c">…</span>
 }`;
 
+/** NOCT: crates/noct-app/src/file_changes.rs, função undo(). */
+export const lumeUndo = `<span class="c">/// Undoes an applied change. The file must still hold the content the change wrote; if it changed since, nothing is written.</span>
+<span class="c">/// An undone change that created its file removes it; otherwise the base is written back.</span>
+<span class="k">pub fn</span> <span class="f">undo</span>(
+    persistence: &amp;<span class="t">Persistence</span>,
+    blocked: &amp;[<span class="t">PathBuf</span>],
+    id: &amp;<span class="t">str</span>,
+) -&gt; <span class="t">Result</span>&lt;<span class="t">FileChange</span>, <span class="t">CommandError</span>&gt; {
+    <span class="c">…</span>
+    <span class="k">match</span> <span class="f">read_base</span>(&amp;target) {
+        <span class="t">Ok</span>(<span class="t">Some</span>(current)) <span class="k">if</span> current == change.content =&gt; {}
+        <span class="t">Err</span>(<span class="t">CommandError</span>::Persistence) =&gt; <span class="k">return</span> <span class="t">Err</span>(<span class="t">CommandError</span>::Persistence),
+        _ =&gt; <span class="k">return</span> <span class="t">Err</span>(<span class="t">CommandError</span>::ChangeConflict),
+    }
+    <span class="c">…</span>
+    <span class="k">let</span> written = <span class="k">match</span> &amp;change.base {
+        <span class="t">Some</span>(base) =&gt; <span class="f">write_content</span>(&amp;target, base, mode),
+        <span class="t">None</span> =&gt; fs::<span class="f">remove_file</span>(&amp;target).<span class="f">map_err</span>(|_| <span class="t">CommandError</span>::ChangeWrite),
+    };
+    <span class="c">…</span>
+}`;
+
 /** Saída real de: gh release view rust-v0.1.0 -R gustavomfg/NOCT (só os nomes dos arquivos). */
 export const lumeRelease = `<span class="p">$</span> gh release view rust-v0.1.0 -R gustavomfg/NOCT --json assets --jq '.assets[].name'
 <span class="o">NOCT_0.1.0_aarch64.dmg

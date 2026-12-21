@@ -22,9 +22,9 @@ const [lume, limiar, eco, aceno] = projects as [typeof projects[number], typeof 
     <Hero />
     <div id="projetos">
       <h2 class="sr-only">Projetos</h2>
-      <Chapter project={lume}><LumeScene project={lume} /></Chapter>
+      <Chapter project={lume} opener="none"><LumeScene project={lume} /></Chapter>
       <Chapter project={limiar} align="center" opener="window"><LimiarScene project={limiar} /></Chapter>
-      <Chapter project={eco} align="end" featured><EcoScene project={eco} /></Chapter>
+      <Chapter project={eco} opener="none" featured><EcoScene project={eco} /></Chapter>
       <Chapter project={aceno} opener="none"><AcenoScene project={aceno} /></Chapter>
     </div>
     <MidContact />

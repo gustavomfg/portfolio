@@ -345,13 +345,17 @@ html.has-scenes .limiar__track.is-scene .limiar__screen {
   width: min(100% - 2 * var(--gutter), var(--max), 76vh * 16 / 9);
 }
 
+/* o palco do Eco fica no meio da tela enquanto os passos avançam, sem sobrar um vão embaixo */
 html.has-scenes .eco__track.is-scene > .eco__sticky {
-  top: calc(var(--nav-h) + 8vh);
+  top: var(--nav-h);
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--nav-h));
+  padding-block: 2vh;
 }
 
-/* Eco: o passo atual fica aceso; os anteriores, marcados; os próximos, em espera.
-   O texto continua legível em todos: o estado está no número e no peso do título. */
-/* Eco: um quadro da gravação por passo, por cima do vídeo (só na cena) */
+/* Eco: um quadro da gravação por passo, por cima do vídeo (só na cena).
+   Os quadros ficam no mesmo recorte do vídeo (o cartão de permissão); a marca mostra a parte de que o passo fala. */
 .eco__stills {
   display: none;
 }
@@ -368,23 +372,60 @@ html.has-scenes .is-scene .eco__stills.is-off {
   opacity: 0;
 }
 
-.eco__stills img {
+/* do tamanho do vídeo (1200×760), no canto de cima, como o próprio vídeo: o mesmo transform recorta os dois */
+.eco__shots {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1200 / 760;
+}
+
+.eco__shots img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
   opacity: 0;
   transition: opacity 0.25s var(--ease-out);
 }
 
-.eco__stills img.is-on {
+.eco__shots img.is-on {
   opacity: 1;
+}
+
+/* a marca: um contorno na cor do Eco, o resto do cartão escurece um pouco */
+.eco__spot {
+  position: absolute;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--crust) 50%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.eco__spot.is-on {
+  opacity: 1;
+}
+
+.eco__spot-n {
+  position: absolute;
+  top: -11px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--crust);
+  font: 700 0.75rem/1 var(--font);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .eco__stills,
-  .eco__stills img {
+  .eco__shots img,
+  .eco__spot {
     transition: none;
   }
 }
