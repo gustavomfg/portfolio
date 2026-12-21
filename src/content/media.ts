@@ -75,7 +75,7 @@ export const media = {
   limiarIdle: {
     kind: "image",
     src: limiarIdle,
-    alt: "Limiar em repouso: fundo desfocado, o relógio 13:23 em números gigantes mostrando a imagem nítida, a data e a pílula de login.",
+    alt: "Limiar em repouso: fundo desfocado, o relógio em números gigantes mostrando a imagem nítida, a data e a pílula de login.",
     approved: true,
   },
   limiarAuth: {
