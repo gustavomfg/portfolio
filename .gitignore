@@ -33,3 +33,8 @@ dist/
 /.claude/skills/write-swift
 # skills:end
 skills-lock.json
+
+# Impeccable (instalado com npx impeccable install)
+/.claude/skills/impeccable
+/.claude/agents/impeccable-*
+/.claude/settings.local.json
