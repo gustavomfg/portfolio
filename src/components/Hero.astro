@@ -16,8 +16,8 @@ import HeroBackdrop from "./HeroBackdrop.astro";
           src={face}
           alt="Foto de Gustavo."
           formats={["avif", "webp"]}
-          widths={[64, 128, 192]}
-          sizes="64px"
+          widths={[96, 192, 288]}
+          sizes="(min-width: 1000px) 108px, 80px"
           loading="eager"
           decoding="async"
         />
@@ -120,13 +120,13 @@ import HeroBackdrop from "./HeroBackdrop.astro";
   .hero__who {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: clamp(16px, 1.6vw, 22px);
     animation: hero-appear 0.5s var(--ease-out) both;
   }
 
   .hero__who :global(.hero__face) {
     flex-shrink: 0;
-    width: clamp(52px, 4.4vw, 64px);
+    width: clamp(80px, 7vw, 108px);
     height: auto;
     aspect-ratio: 1;
     border-radius: 50%;
