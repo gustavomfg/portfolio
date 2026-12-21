@@ -38,8 +38,8 @@ const release = "https://github.com/gustavomfg/NOCT/releases/tag/rust-v0.1.0";
       <p class="lume__kicker">{project.kicker}</p>
       {
         project.repo && (
-          <a class="lume__repo" href={project.repo.href} rel="noopener" target="_blank">
-            {project.repo.href.replace(/^https?:\/\//, "")}
+          <a class="lume__repo repo-link" href={project.repo.href} rel="noopener" target="_blank">
+            {project.repo.href.replace(/^https?:\/\//, "")}<span class="repo-link__arrow" aria-hidden="true">↗</span>
             <span class="sr-only">: código do {project.name} no GitHub (abre em nova aba)</span>
           </a>
         )
@@ -109,7 +109,7 @@ const release = "https://github.com/gustavomfg/NOCT/releases/tag/rust-v0.1.0";
   @media (min-width: 1100px) {
     .lume__open {
       grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
-      align-items: end;
+      align-items: start;
       gap: clamp(32px, 3.5vw, 56px);
     }
   }
@@ -165,7 +165,6 @@ const release = "https://github.com/gustavomfg/NOCT/releases/tag/rust-v0.1.0";
   .lume__repo {
     width: fit-content;
     min-height: 24px;
-    font-size: 0.9375rem;
     color: var(--text);
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
@@ -289,6 +288,12 @@ const release = "https://github.com/gustavomfg/NOCT/releases/tag/rust-v0.1.0";
     .lume__film :global(.window) {
       overflow: clip;
       aspect-ratio: 680 / 740;
+    }
+
+    /* no recorte, o botão de pausa iria para cima do botão de enviar do próprio app: vai para o canto de cima */
+    .lume__film :global(.media__toggle) {
+      top: 12px;
+      bottom: auto;
     }
 
     .lume__film :global(.window video) {

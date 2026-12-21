@@ -58,8 +58,8 @@ const lead = (point: string): [string, string] => {
             <p class="eco__state"><span class="eco__led" aria-hidden="true"></span>{project.status}</p>
             {
               project.repo && (
-                <a class="eco__repo" href={project.repo.href} rel="noopener" target="_blank">
-                  {project.repo.href.replace(/^https?:\/\//, "")}
+                <a class="eco__repo repo-link" href={project.repo.href} rel="noopener" target="_blank">
+                  {project.repo.href.replace(/^https?:\/\//, "")}<span class="repo-link__arrow" aria-hidden="true">↗</span>
                   <span class="sr-only">: código do {project.name} no GitHub (abre em nova aba)</span>
                 </a>
               )
@@ -87,6 +87,15 @@ const lead = (point: string): [string, string] => {
             O HUD real do Eco, feito em Quickshell e gravado pelo script de demonstração do repositório, sem o
             modelo e sem dados reais. Na tela aparece Ultron, o nome antigo.
           </p>
+          <div class="eco__actions">
+          <button class="eco__play" type="button" data-eco-play>
+            <svg class="eco__play-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"></path></svg>
+            <svg class="eco__play-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" fill="currentColor"></path></svg>
+            <span data-eco-play-label>Ver a gravação inteira</span>
+          </button>
+          <!-- a cena segura a tela por alguns scrolls: quem já entendeu pula direto para os detalhes -->
+          <a class="eco__skip" href="#eco-detalhes">Pular para os detalhes</a>
+          </div>
         </div>
 
         <ol class="eco__flow" aria-label="Como o Eco pede permissão">
@@ -95,7 +104,7 @@ const lead = (point: string): [string, string] => {
               <li class="eco__step" data-eco-step>
                 <span class="eco__n" aria-hidden="true">{i + 1}</span>
                 <div>
-                  <h4>{item.step}</h4>
+                  <h3>{item.step}</h3>
                   <p>{item.text}</p>
                 </div>
               </li>
@@ -107,7 +116,7 @@ const lead = (point: string): [string, string] => {
   </div>
 </div>
 
-<div class="wrap eco__pitch">
+<div class="wrap eco__pitch" id="eco-detalhes">
   <Pitch project={project} meta={false} status={false} />
 </div>
 
@@ -138,7 +147,6 @@ const lead = (point: string): [string, string] => {
     .eco__open {
       display: flex;
       align-items: flex-end;
-      justify-content: flex-end;
       gap: clamp(24px, 3vw, 44px);
     }
   }
@@ -162,15 +170,13 @@ const lead = (point: string): [string, string] => {
 
   @media (min-width: 760px) {
     .eco__kicker {
-      order: -1;
-      text-align: right;
       /* a última linha da frase senta na linha de base do nome */
       padding-bottom: 0.35em;
     }
   }
 
   .eco {
-    margin-top: clamp(32px, 5vh, 56px);
+    margin-top: clamp(16px, 2vh, 28px);
   }
 
   /* a barra de cima do palco, como a do HUD: o estado com um quadradinho aceso e, do outro lado, o código */
@@ -224,6 +230,80 @@ const lead = (point: string): [string, string] => {
       transform: scale(2.376);
       transform-origin: 33.1% 48.85%;
     }
+  }
+
+  /* só existem na cena (tela larga): ali o ▶ de cima do vídeo some */
+  .eco__play,
+  .eco__skip {
+    display: none;
+  }
+
+  :global(html.has-scenes) .eco__track:global(.is-scene) .eco__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin-top: 12px;
+  }
+
+  :global(html.has-scenes) .eco__track:global(.is-scene) .eco__skip {
+    display: inline-block;
+    padding-block: 8px;
+    font-size: 0.875rem;
+    color: var(--subtext);
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 0.25em;
+  }
+
+  .eco__skip:hover {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+  }
+
+  .eco__pitch {
+    scroll-margin-top: calc(var(--nav-h) + 24px);
+  }
+
+  :global(html.has-scenes) .eco__track:global(.is-scene) .eco__play {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: none;
+    color: var(--text);
+    font: 600 0.875rem/1 var(--font);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease-out);
+  }
+
+  .eco__play svg {
+    width: 12px;
+    height: 12px;
+    color: var(--accent);
+  }
+
+  .eco__play-off,
+  .eco__play[data-playing] .eco__play-on {
+    display: none;
+  }
+
+  .eco__play[data-playing] .eco__play-off {
+    display: block;
+  }
+
+  .eco__play:hover {
+    border-color: var(--accent);
+  }
+
+  .eco__play:active {
+    transform: scale(0.97);
+  }
+
+  :global(html.has-scenes) .eco__track:global(.is-scene) .eco__media :global(.media__toggle) {
+    display: none;
   }
 
   .eco__caption {
@@ -304,7 +384,7 @@ const lead = (point: string): [string, string] => {
     gap: 18px;
   }
 
-  .eco__step h4 {
+  .eco__step h3 {
     margin: 2px 0 4px;
     font-size: 1.0625rem;
     font-weight: 650;

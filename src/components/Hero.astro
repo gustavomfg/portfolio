@@ -80,6 +80,22 @@ import HeroBackdrop from "./HeroBackdrop.astro";
     }
   }
 
+  /* o fundo de commits nunca passa atrás do índice: um chão da cor da página, que entra suave por cima */
+  @media (min-width: 1000px) {
+    .hero__index {
+      position: relative;
+    }
+
+    .hero__index::before {
+      content: "";
+      position: absolute;
+      inset: -56px -32px 0;
+      z-index: -1;
+      background: linear-gradient(to bottom, transparent, var(--base) 56px);
+      pointer-events: none;
+    }
+  }
+
   .hero__text {
     display: grid;
     justify-items: start;

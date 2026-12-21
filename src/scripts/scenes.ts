@@ -135,6 +135,24 @@ function ecoScene(): void {
       video.addEventListener("play", sync);
       video.addEventListener("pause", sync);
     }
+    // na cena o ▶ sai de cima do HUD (quem manda nos quadros é o scroll); a gravação inteira fica num botão abaixo
+    const play = track.querySelector<HTMLButtonElement>("[data-eco-play]");
+    if (play) {
+      const label = play.querySelector<HTMLElement>("[data-eco-play-label]");
+      const syncPlay = (): void => {
+        play.toggleAttribute("data-playing", !video.paused);
+        if (label) label.textContent = video.paused ? "Ver a gravação inteira" : "Pausar a gravação";
+      };
+      play.addEventListener("click", () => {
+        if (video.paused) {
+          video.preload = "auto";
+          stillBox?.classList.add("is-off");
+          void video.play().catch(() => undefined);
+        } else video.pause();
+      });
+      video.addEventListener("play", syncPlay);
+      video.addEventListener("pause", syncPlay);
+    }
   }
   let current = -1;
   const show = (active: number): void => {

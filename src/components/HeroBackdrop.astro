@@ -27,10 +27,17 @@ import { commits } from "../content/commits";
     overflow: hidden;
     pointer-events: none;
     user-select: none;
-    /* no celular, só uma faixa atrás do selo e do nome; some antes do parágrafo */
+    /* no celular, só uma faixa no respiro entre o menu e o selo: some antes do nome.
+       Nas duas larguras as linhas esmaecem na borda direita, em vez de serem cortadas no meio da palavra */
     mask-image:
-      linear-gradient(to bottom, transparent 0, #000 var(--nav-h), #000 150px, transparent 330px),
-      linear-gradient(to right, transparent 0, #000 40%);
+      linear-gradient(
+        to bottom,
+        transparent 0,
+        #000 var(--nav-h),
+        #000 calc(var(--nav-h) + 3vh),
+        transparent calc(var(--nav-h) + clamp(40px, 9vh, 112px) - 6px)
+      ),
+      linear-gradient(to right, transparent 0, #000 30%, #000 80%, transparent 100%);
     mask-composite: intersect;
   }
 
@@ -39,6 +46,7 @@ import { commits } from "../content/commits";
     margin: 0;
     padding: calc(var(--nav-h) + 20px) 0 0 18%;
     font: 400 0.6875rem/1.95 var(--mono);
+    font-variation-settings: "MONO" 1;
     white-space: pre;
     color: color-mix(in oklab, var(--text) 15%, var(--base));
   }
@@ -53,7 +61,7 @@ import { commits } from "../content/commits";
     .backdrop {
       mask-image:
         linear-gradient(to bottom, transparent 0, #000 var(--nav-h), #000 28%, transparent 50%),
-        linear-gradient(to right, transparent 46%, #000 62%);
+        linear-gradient(to right, transparent 46%, #000 62%, #000 86%, transparent 99%);
     }
 
     .backdrop__log {

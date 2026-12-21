@@ -52,8 +52,8 @@ const repoPath = (href: string) => href.replace(/^https?:\/\//, "");
         <p class="chapter__kicker">{project.kicker}</p>
         {project.repo && (
           <p class="chapter__code">
-            <a href={project.repo.href} rel="noopener" target="_blank">
-              {repoPath(project.repo.href)}
+            <a class="repo-link" href={project.repo.href} rel="noopener" target="_blank">
+              {repoPath(project.repo.href)}<span class="repo-link__arrow" aria-hidden="true">↗</span>
               <span class="sr-only">: código do {project.name} no GitHub (abre em nova aba)</span>
             </a>
             <span class="chapter__former">{project.formerNote}</span>
@@ -137,7 +137,7 @@ const repoPath = (href: string) => href.replace(/^https?:\/\//, "");
     display: grid;
     gap: 4px;
     margin-top: clamp(16px, 2.5vh, 24px);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
   .chapter__code a {

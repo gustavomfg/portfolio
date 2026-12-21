@@ -93,7 +93,8 @@ export const projects: readonly Project[] = [
     stack: ["QML", "Quickshell", "C++", "greetd", "PAM"],
     points: [
       "Usa o login de verdade do sistema. Autentica pelo greetd e pelo PAM, com aviso de senha errada e de conta bloqueada.",
-      "A tela não pisca preta. Um módulo em C++ espera o compositor mostrar o último frame antes de abrir a sessão.",
+      // \u2060 (word joiner) segura o "C++" numa linha só no celular
+      "A tela não pisca preta. Um módulo em C\u2060+\u2060+ espera o compositor mostrar o último frame antes de abrir a sessão.",
       "Funciona só com o teclado. Tem aviso de Caps Lock e opção de movimento reduzido.",
       "Uma atualização não me deixa sem login. Se o Qt quebrar o módulo, ele é recompilado; se falhar de novo, sobra o login em modo texto.",
     ],

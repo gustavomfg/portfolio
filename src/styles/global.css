@@ -1,4 +1,5 @@
-@import "@fontsource-variable/recursive/wght.css";
+/* o arquivo com o eixo MONO: a mesma família serve o texto e, com "MONO" 1, o código */
+@import "@fontsource-variable/recursive/mono.css";
 
 /* ------------------------------------------------------------------ tokens */
 
@@ -34,7 +35,7 @@
   --accent: var(--mauve);
 
   --font: "Recursive Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --mono: "Recursive Variable", ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
 
   --r-xl: 36px;
   --r-lg: 28px;
@@ -169,8 +170,24 @@ a {
   color: var(--subtext);
 }
 
+/* o link do código de cada projeto: a mesma forma em todo capítulo, o caminho em mono e a seta de "abre fora" */
+.repo-link {
+  font-family: var(--mono);
+  font-variation-settings: "MONO" 1;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+
+.repo-link__arrow {
+  margin-left: 0.35em;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-block;
+}
+
 .mono {
   font-family: var(--mono);
+  font-variation-settings: "MONO" 1;
   font-size: 0.875em;
 }
 
@@ -415,7 +432,7 @@ html.has-scenes .is-scene .eco__stills.is-off {
 .eco__spot-n {
   position: absolute;
   top: -11px;
-  right: 10px;
+  left: -11px;
   display: grid;
   place-items: center;
   width: 22px;
@@ -443,7 +460,7 @@ html.has-scenes .is-scene [data-eco-step]:not(.is-active, .is-done) .eco__n {
   color: var(--subtext);
 }
 
-html.has-scenes .is-scene [data-eco-step]:not(.is-active) h4 {
+html.has-scenes .is-scene [data-eco-step]:not(.is-active) h3 {
   color: var(--subtext);
 }
 
