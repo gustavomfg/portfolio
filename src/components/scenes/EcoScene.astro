@@ -10,6 +10,11 @@ import Code from "../Code.astro";
 import { media } from "../../content/media";
 import { ecoFlow, type Project } from "../../content/site";
 import { ecoGate } from "../../content/code";
+import { getImage } from "astro:assets";
+import passo1 from "../../../assets/capturas/eco/eco-passo-1.webp";
+import passo2 from "../../../assets/capturas/eco/eco-passo-2.webp";
+import passo3 from "../../../assets/capturas/eco/eco-passo-3.webp";
+import passo4 from "../../../assets/capturas/eco/eco-passo-4.webp";
 
 interface Props {
   project: Project;
@@ -17,8 +22,9 @@ interface Props {
 
 const { project } = Astro.props;
 
-// segundo do vídeo que mostra cada passo (na tela larga, o scroll escolhe o quadro em vez de o vídeo rodar sozinho)
-const stepTimes = [1.6, 3.2, 0.15, 5.3] as const;
+// um quadro da própria gravação para cada passo (0,1 s, 0,5 s, 2 s e 5,3 s). Na tela larga, o scroll troca
+// o quadro em vez de o vídeo rodar sozinho; imagens, e não seek no vídeo, porque o seek falha em alguns navegadores
+const stills = await Promise.all([passo1, passo2, passo3, passo4].map((src) => getImage({ src, format: "webp", width: 1200 })));
 ---
 
 <div class="wrap eco__pitch">
@@ -30,14 +36,18 @@ const stepTimes = [1.6, 3.2, 0.15, 5.3] as const;
     <div class="eco__sticky">
       <div class="eco__grid">
         <div class="eco__media">
-          <MediaFrame media={media.ecoPermission} ratio="1200 / 760" sizes="(min-width: 1000px) 700px, 92vw" />
+          <MediaFrame media={media.ecoPermission} ratio="1200 / 760" sizes="(min-width: 1000px) 700px, 92vw">
+            <div class="eco__stills" data-eco-stills aria-hidden="true">
+              {stills.map((still) => <img src={still.src} alt="" width="1200" height="760" loading="lazy" decoding="async" data-eco-still />)}
+            </div>
+          </MediaFrame>
           <p class="eco__caption">O HUD real do Eco, gravado pelo script de demonstração do repositório, sem o modelo e sem dados reais. Na tela aparece Ultron, o nome antigo.</p>
         </div>
 
         <ol class="eco__flow" aria-label="Como o Eco pede permissão">
           {
             ecoFlow.map((item, i) => (
-              <li class="eco__step" data-eco-step data-time={stepTimes[i]}>
+              <li class="eco__step" data-eco-step>
                 <span class="eco__n" aria-hidden="true">{i + 1}</span>
                 <div>
                   <h4>{item.step}</h4>

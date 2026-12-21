@@ -69,6 +69,7 @@ const poster = media.kind === "video" ? await getImage({ src: media.poster, form
           <source src={media.mp4} type="video/mp4" />
         </video>
       )}
+      <slot />
       {media.kind === "video" && (
         <button class="media__toggle" type="button" aria-label="Pausar o vídeo" data-video-toggle hidden>
           <svg class="media__icon media__icon--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" /></svg>

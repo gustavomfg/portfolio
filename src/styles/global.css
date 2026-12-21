@@ -349,6 +349,44 @@ html.has-scenes .eco__track.is-scene > .eco__sticky {
 
 /* Eco: o passo atual fica aceso; os anteriores, marcados; os próximos, em espera.
    O texto continua legível em todos: o estado está no número e no peso do título. */
+/* Eco: um quadro da gravação por passo, por cima do vídeo (só na cena) */
+.eco__stills {
+  display: none;
+}
+
+html.has-scenes .is-scene .eco__stills {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+html.has-scenes .is-scene .eco__stills.is-off {
+  opacity: 0;
+}
+
+.eco__stills img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.eco__stills img.is-on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco__stills,
+  .eco__stills img {
+    transition: none;
+  }
+}
+
 html.has-scenes .is-scene [data-eco-step] .eco__n {
   transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), border-color 0.3s;
 }

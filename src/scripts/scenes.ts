@@ -37,23 +37,46 @@ function ecoScene(): void {
   const video = track.querySelector<HTMLVideoElement>("video");
   const toggle = track.querySelector<HTMLButtonElement>("[data-video-toggle]");
   track.classList.add("is-scene");
-  // o vídeo para e mostra o quadro de cada passo: o que está aceso é o que aparece no HUD
+  // cada passo mostra um quadro da gravação; o botão de play toca a gravação inteira por cima,
+  // e o próximo passo volta a parar no quadro dele
+  const stills = [...track.querySelectorAll<HTMLElement>("[data-eco-still]")];
+  const stillBox = track.querySelector<HTMLElement>("[data-eco-stills]");
+  stills.forEach((img) => img.removeAttribute("loading"));
   if (video) {
     video.dataset["scene"] = "eco";
-    video.preload = "auto";
     video.pause();
-    if (toggle) toggle.hidden = true;
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.setAttribute("aria-pressed", "true");
+      const onToggle = (event: Event): void => {
+        if (!video.dataset["scene"]) return; // fora da cena, o botão volta ao comportamento normal
+        event.stopImmediatePropagation();
+        if (video.paused) {
+          video.preload = "auto";
+          stillBox?.classList.add("is-off");
+          void video.play().catch(() => undefined);
+        } else video.pause();
+      };
+      const sync = (): void => {
+        if (video.dataset["scene"]) toggle.setAttribute("aria-pressed", String(video.paused));
+      };
+      toggle.addEventListener("click", onToggle, { capture: true });
+      video.addEventListener("play", sync);
+      video.addEventListener("pause", sync);
+    }
   }
   let current = -1;
   const show = (active: number): void => {
     if (active === current) return;
+    const first = current === -1;
     current = active;
     steps.forEach((step, i) => {
       step.classList.toggle("is-active", i === active);
       step.classList.toggle("is-done", i < active);
     });
-    const time = Number(steps[active]?.dataset["time"]);
-    if (video && Number.isFinite(time)) video.currentTime = time;
+    stills.forEach((img, i) => img.classList.toggle("is-on", i === active));
+    if (!first && video && !video.paused) video.pause();
+    stillBox?.classList.remove("is-off");
   };
   show(0);
   ScrollTrigger.create({
@@ -70,13 +93,15 @@ function acenoScene(): void {
   if (!track) return;
   const bones = track.querySelectorAll("[data-bone]");
   const joints = track.querySelectorAll("[data-joint]");
+  // toca uma vez ao entrar na tela, em tempo, não preso ao scroll: quem chega pela âncora vê a mão inteira
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: track, start: "top 80%", end: "center 45%", scrub: 0.6 },
+    paused: true,
+    scrollTrigger: { trigger: track, start: "top 75%", once: true, onEnter: () => void tl.play() },
   });
-  tl.from(joints, { scale: 0, opacity: 0, transformOrigin: "50% 50%", stagger: 0.04, duration: 0.2, ease: "power2.out" }, 0).from(
+  tl.from(joints, { scale: 0, opacity: 0, transformOrigin: "50% 50%", stagger: 0.03, duration: 0.3, ease: "power2.out" }, 0).from(
     bones,
-    { scaleX: 0, transformOrigin: "0% 50%", stagger: 0.04, duration: 0.25, ease: "power2.out" },
-    0.06,
+    { scaleX: 0, transformOrigin: "0% 50%", stagger: 0.03, duration: 0.3, ease: "power2.out" },
+    0.08,
   );
 }
 
@@ -113,7 +138,8 @@ export function startScenes(onAccent: (accent: string) => void): void {
       document.querySelectorAll<HTMLVideoElement>("video[data-scene]").forEach((video) => {
         delete video.dataset["scene"];
         const toggle = video.parentElement?.querySelector<HTMLButtonElement>("[data-video-toggle]");
-        if (toggle) toggle.hidden = false;
+        if (toggle) toggle.setAttribute("aria-pressed", "false");
+        video.parentElement?.querySelector("[data-eco-stills]")?.classList.remove("is-off");
       });
     };
   });
