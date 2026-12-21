@@ -41,6 +41,8 @@ function ecoScene(): void {
   // e o próximo passo volta a parar no quadro dele
   const stills = [...track.querySelectorAll<HTMLElement>("[data-eco-still]")];
   const stillBox = track.querySelector<HTMLElement>("[data-eco-stills]");
+  // a marca no cartão: a parte de que o passo atual fala
+  const spots = [...track.querySelectorAll<HTMLElement>("[data-eco-spot]")];
   stills.forEach((img) => img.removeAttribute("loading"));
   if (video) {
     video.dataset["scene"] = "eco";
@@ -75,6 +77,7 @@ function ecoScene(): void {
       step.classList.toggle("is-done", i < active);
     });
     stills.forEach((img, i) => img.classList.toggle("is-on", i === active));
+    spots.forEach((spot, i) => spot.classList.toggle("is-on", i === active));
     if (!first && video && !video.paused) video.pause();
     stillBox?.classList.remove("is-off");
   };

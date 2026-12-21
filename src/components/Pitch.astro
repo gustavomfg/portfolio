@@ -7,9 +7,13 @@ interface Props {
   /** split: título à esquerda e texto à direita; stack: tudo numa coluna */
   layout?: "split" | "stack";
   center?: boolean;
+  /** "Feito com…": some quando o código mostrado no capítulo já diz com o que foi feito */
+  meta?: boolean;
+  /** em que pé está: some quando o capítulo já mostra isso na abertura */
+  status?: boolean;
 }
 
-const { project, layout = "split", center = false } = Astro.props;
+const { project, layout = "split", center = false, meta = true, status = true } = Astro.props;
 const list = (items: readonly string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(", ")} e ${items.at(-1)}` : (items[0] ?? "");
 ---
@@ -18,11 +22,11 @@ const list = (items: readonly string[]) =>
   <div class="pitch__head">
     <h3 class="pitch__title">{project.title}</h3>
     {/* em que pé está fica à vista, separado da lista de tecnologias */}
-    <p class="pitch__status">{project.status}</p>
+    {status && <p class="pitch__status">{project.status}</p>}
   </div>
   <div class="pitch__copy">
     <p class="pitch__lede">{project.lede}</p>
-    <p class="pitch__meta">Feito com {list(project.stack)}.</p>
+    {meta && <p class="pitch__meta">Feito com {list(project.stack)}.</p>}
   </div>
 </div>
 

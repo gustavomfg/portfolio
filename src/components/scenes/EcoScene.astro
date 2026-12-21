@@ -1,8 +1,10 @@
 ---
 /*
- * Eco: o texto primeiro, depois o pedido de permissão passo a passo ao lado do HUD real
- * (tools/Gate.java e interface/Hud.qml do prototype-u01) e, no fim, o código da trava com as proteções.
- * Na camada de efeitos, cada passo acende conforme o scroll.
+ * Eco: o nome e a frase abrem o capítulo, e logo abaixo vem o palco: o cartão de permissão do HUD real
+ * (tools/Gate.java e interface/Hud.qml do prototype-u01), ampliado para ser lido, com o estado do projeto e o
+ * link do código na barra de cima, como o HUD mostra o estado dele. Ao lado, o pedido passo a passo.
+ * Depois o texto e o código da trava, com as proteções.
+ * Na camada de efeitos, cada passo acende conforme o scroll e marca no cartão a parte de que fala.
  */
 import MediaFrame from "../MediaFrame.astro";
 import Pitch from "../Pitch.astro";
@@ -22,26 +24,69 @@ interface Props {
 
 const { project } = Astro.props;
 
-// um quadro da própria gravação para cada passo (0,1 s, 0,5 s, 2 s e 5,3 s). Na tela larga, o scroll troca
+// um quadro da própria gravação para cada passo (0,1 s, 0,5 s, 2 s e 4,4 s). Na tela larga, o scroll troca
 // o quadro em vez de o vídeo rodar sozinho; imagens, e não seek no vídeo, porque o seek falha em alguns navegadores
 const stills = await Promise.all([passo1, passo2, passo3, passo4].map((src) => getImage({ src, format: "webp", width: 1200 })));
+
+// a parte do cartão de que cada passo fala, em % do recorte (x 230–735, y 215–530 do quadro de 1200×760)
+const spots = [
+  { left: 2, top: 3, width: 96, height: 19 }, // o pedido: o que e por quê
+  { left: 2.6, top: 67.5, width: 73, height: 29 }, // os botões apagados e a barra "armando…"
+  { left: 3, top: 32.5, width: 93.5, height: 35 }, // o comando exato e a jaula
+  { left: 2.6, top: 67.5, width: 75.5, height: 29 }, // Permitir ou Negar, e o prazo
+];
+
+// a primeira frase de cada ponto vira o destaque; o resto fica em tom mais baixo
+const lead = (point: string): [string, string] => {
+  const at = point.indexOf(". ");
+  return at === -1 ? [point, ""] : [point.slice(0, at + 1), point.slice(at + 2)];
+};
 ---
 
-<div class="wrap eco__pitch">
-  <Pitch project={project} />
-</div>
+<header class="wrap eco__open">
+  <h2 id={`${project.id}-nome`} class="eco__name" data-reveal="name">{project.name}</h2>
+  <p class="eco__kicker">{project.kicker}</p>
+</header>
 
 <div class="eco wrap" data-scene="eco">
   <div class="eco__track" data-eco-track>
     <div class="eco__sticky">
       <div class="eco__grid">
         <div class="eco__media">
-          <MediaFrame media={media.ecoPermission} ratio="1200 / 760" sizes="(min-width: 1000px) 700px, 92vw">
+          <!-- a barra do palco: em que pé está e onde está o código -->
+          <div class="eco__bar">
+            <p class="eco__state"><span class="eco__led" aria-hidden="true"></span>{project.status}</p>
+            {
+              project.repo && (
+                <a class="eco__repo" href={project.repo.href} rel="noopener" target="_blank">
+                  {project.repo.href.replace(/^https?:\/\//, "")}
+                  <span class="sr-only">: código do {project.name} no GitHub (abre em nova aba)</span>
+                </a>
+              )
+            }
+          </div>
+          <MediaFrame media={media.ecoPermission} ratio="505 / 315" sizes="(min-width: 900px) 740px, 92vw">
             <div class="eco__stills" data-eco-stills aria-hidden="true">
-              {stills.map((still) => <img src={still.src} alt="" width="1200" height="760" loading="lazy" decoding="async" data-eco-still />)}
+              <div class="eco__shots">
+                {stills.map((still) => <img src={still.src} alt="" width="1200" height="760" loading="lazy" decoding="async" data-eco-still />)}
+              </div>
+              {
+                spots.map((spot, i) => (
+                  <span
+                    class="eco__spot"
+                    data-eco-spot
+                    style={`left:${spot.left}%;top:${spot.top}%;width:${spot.width}%;height:${spot.height}%`}
+                  >
+                    <span class="eco__spot-n">{i + 1}</span>
+                  </span>
+                ))
+              }
             </div>
           </MediaFrame>
-          <p class="eco__caption">O HUD real do Eco, gravado pelo script de demonstração do repositório, sem o modelo e sem dados reais. Na tela aparece Ultron, o nome antigo.</p>
+          <p class="eco__caption">
+            O cartão de permissão do HUD real do Eco, feito em Quickshell e gravado pelo script de demonstração do repositório, sem o
+            modelo e sem dados reais. Na tela aparece Ultron, o nome antigo.
+          </p>
         </div>
 
         <ol class="eco__flow" aria-label="Como o Eco pede permissão">
@@ -62,27 +107,140 @@ const stills = await Promise.all([passo1, passo2, passo3, passo4].map((src) => g
   </div>
 </div>
 
+<div class="wrap eco__pitch">
+  <Pitch project={project} meta={false} status={false} />
+</div>
+
 <div class="wrap eco__guard">
   <Code title="src/main/java/ultron/tools/Gate.java" html={ecoGate} caption="Toda ação do Eco passa por esta trava. Se eu não aprovar, nada roda." />
   <ul class="eco__points">
-    {project.points.map((point) => <li>{point}</li>)}
+    {
+      project.points.map((point) => {
+        const [first, rest] = lead(point);
+        return (
+          <li>
+            <strong class="point__lead">{first}</strong> {rest}
+          </li>
+        );
+      })
+    }
   </ul>
 </div>
 
 <style>
-  .eco__pitch {
-    margin-top: clamp(44px, 8vh, 88px);
+  /* abertura: o nome e a frase numa linha, encostados à direita (o Lume abre à esquerda) */
+  .eco__open {
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (min-width: 760px) {
+    .eco__open {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: clamp(24px, 3vw, 44px);
+    }
+  }
+
+  .eco__name {
+    font-size: clamp(4.5rem, 22vw, 12rem);
+    font-weight: 800;
+    font-variation-settings: "opsz" 96;
+    line-height: 0.82;
+    letter-spacing: -0.038em;
+    color: var(--accent);
+    margin-left: -0.05em;
+  }
+
+  .eco__kicker {
+    max-width: 22ch;
+    font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 760px) {
+    .eco__kicker {
+      order: -1;
+      text-align: right;
+      /* a última linha da frase senta na linha de base do nome */
+      padding-bottom: 0.35em;
+    }
   }
 
   .eco {
-    margin-top: clamp(40px, 7vh, 80px);
+    margin-top: clamp(32px, 5vh, 56px);
+  }
+
+  /* a barra de cima do palco, como a do HUD: o estado com um quadradinho aceso e, do outro lado, o código */
+  .eco__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-bottom: 12px;
+    font-size: 0.9375rem;
+  }
+
+  .eco__state {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .eco__led {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+  }
+
+  .eco__repo {
+    min-height: 24px;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: 0.25em;
+  }
+
+  .eco__repo:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /* o HUD inteiro fica ilegível em qualquer largura: mostra só o cartão de permissão, ampliado
+     (x 230–735, y 215–530 de 1200×760). overflow: clip, e não hidden, para o scrollIntoView não rolar o recorte */
+  .eco__media :global(.window) {
+    overflow: clip;
+    aspect-ratio: 505 / 315;
+  }
+
+  .eco__media :global(.window video),
+  .eco__media :global(.eco__shots) {
+    transform: scale(2.376);
+    transform-origin: 33.1% 48.85%;
+  }
+
+  .eco__caption {
+    margin-top: 14px;
+    max-width: 68ch;
+    font-size: 0.9375rem;
+    color: var(--subtext);
+  }
+
+  .eco__pitch {
+    margin-top: clamp(44px, 8vh, 88px);
   }
 
   .eco__guard {
     display: grid;
     gap: 40px;
     align-items: start;
-    margin-top: clamp(44px, 8vh, 88px);
+    margin-top: clamp(40px, 6vh, 64px);
   }
 
   @media (min-width: 1000px) {
@@ -103,22 +261,21 @@ const stills = await Promise.all([passo1, passo2, passo3, passo4].map((src) => g
     color: var(--subtext);
   }
 
+  .point__lead {
+    color: var(--text);
+    font-weight: 600;
+  }
+
   .eco__grid {
     display: grid;
     gap: clamp(28px, 4vw, 56px);
     align-items: center;
   }
 
-  @media (min-width: 1000px) {
+  @media (min-width: 900px) {
     .eco__grid {
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
     }
-  }
-
-  .eco__caption {
-    margin-top: 14px;
-    font-size: 0.9375rem;
-    color: var(--subtext);
   }
 
   /* uma linha do tempo: a sequência é real (o pedido acontece nessa ordem) */
@@ -169,20 +326,5 @@ const stills = await Promise.all([passo1, passo2, passo3, passo4].map((src) => g
     color: var(--accent);
     font-weight: 700;
     font-size: 0.9375rem;
-  }
-
-  /* no celular o HUD inteiro fica ilegível: mostra só o cartão de permissão, ampliado (x 230–735, y 215–530 de 1200×760) */
-  @media (max-width: 699px) {
-    .eco__media :global(.window) {
-      overflow: clip;
-      aspect-ratio: 505 / 315;
-    }
-
-    .eco__media :global(.window video) {
-      width: 100%;
-      height: auto;
-      transform: scale(2.376);
-      transform-origin: 33.1% 48.85%;
-    }
   }
 </style>

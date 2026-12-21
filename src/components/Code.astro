@@ -31,7 +31,13 @@ const marked = marks
     <span class="code__file">{title}</span>
   </div>
   <pre tabindex="0"><code set:html={marked} /></pre>
-  {caption && <figcaption class="code__caption">{caption}</figcaption>}
+  {/* a legenda pode trazer um link (slot "caption"), além do texto simples */}
+  {(caption || Astro.slots.has("caption")) && (
+    <figcaption class="code__caption">
+      {caption}
+      <slot name="caption" />
+    </figcaption>
+  )}
 </figure>
 
 <style>
