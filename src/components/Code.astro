@@ -9,16 +9,28 @@ interface Props {
   title: string;
   caption?: string;
   terminal?: boolean;
+  /** linhas comentadas: [índice da linha (0 = primeira), número da nota] */
+  marks?: readonly (readonly [number, number])[];
 }
 
-const { html, title, caption, terminal = false } = Astro.props;
+const { html, title, caption, terminal = false, marks } = Astro.props;
+// com marcas, cada linha vira um <span>; os spans de cor nunca atravessam linhas
+const marked = marks
+  ? html
+      .split("\n")
+      .map((line, i) => {
+        const mark = marks.find(([at]) => at === i)?.[1];
+        return mark ? `<span class="code__line" data-mark="${mark}">${line}</span>` : `<span class="code__line">${line}</span>`;
+      })
+      .join("\n")
+  : html;
 ---
 
-<figure class:list={["code", terminal && "code--terminal"]}>
+<figure class:list={["code", terminal && "code--terminal", marks && "code--marked"]}>
   <div class="code__bar">
     <span class="code__file">{title}</span>
   </div>
-  <pre tabindex="0"><code set:html={html} /></pre>
+  <pre tabindex="0"><code set:html={marked} /></pre>
   {caption && <figcaption class="code__caption">{caption}</figcaption>}
 </figure>
 
@@ -64,6 +76,46 @@ const { html, title, caption, terminal = false } = Astro.props;
     pre {
       font-size: 0.875rem;
     }
+  }
+
+  /* no celular as linhas quebram, em vez de esconder o fim (onde costuma estar o que importa) */
+  @media (max-width: 600px) {
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* linhas com nota: número na margem e a linha levemente acesa */
+  .code--marked pre {
+    padding-left: 48px;
+  }
+
+  .code :global(.code__line) {
+    position: relative;
+    display: inline-block;
+    min-width: 100%;
+  }
+
+  .code :global(.code__line[data-mark]) {
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    box-shadow: -48px 0 0 color-mix(in srgb, var(--accent) 9%, transparent);
+  }
+
+  .code :global(.code__line[data-mark])::before {
+    content: attr(data-mark);
+    position: absolute;
+    left: -38px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--crust);
+    font: 700 0.6875rem/1 var(--font);
   }
 
   .code__caption {

@@ -3,7 +3,7 @@
  * Nenhum número foi inventado: cada um vem do repositório indicado no comentário de cada projeto.
  */
 
-export type Accent = "mauve" | "pink" | "teal" | "blue";
+export type Accent = "mauve" | "pink" | "teal" | "blue" | "peach";
 
 export interface Link {
   label: string;
@@ -62,11 +62,12 @@ export const projects: readonly Project[] = [
     id: "lume",
     name: "Lume",
     formerNote: "Antes se chamava NOCT, nome que o repositório ainda usa.",
-    accent: "mauve",
+    // lume é fogo, luz: a cor própria do projeto, separada do roxo do site
+    accent: "peach",
     kicker: "Um app desktop para programar com IA sem perder o controle.",
     title: "Uma mudança por vez, e dá para desfazer.",
     lede:
-      "Uso o modelo de IA que eu escolher para entender e mudar meus projetos. Nenhum arquivo muda sem a minha aprovação, uma mudança por vez, e dá para desfazer.",
+      "Uso o modelo de IA que eu escolher para entender e mudar meus projetos. Nenhum arquivo muda sem a minha aprovação.",
     status:
       "A versão 0.1.0 em Rust saiu como pré-lançamento em 26 de novembro de 2026, com instaladores para Linux, Windows e macOS.",
     stack: ["Rust", "Tauri 2", "Leptos", "WebAssembly", "SQLite"],
@@ -152,7 +153,8 @@ export const about = {
     { label: "Certificação", value: "Fundamentos do GitHub, DataCamp, 2026" },
     { label: "Procuro", value: "Estágio, vaga júnior ou suporte técnico" },
   ],
-  stack: ["Rust", "Java", "Python", "TypeScript", "QML", "SQLite", "Linux", "Git"],
+  languages: ["Rust", "Java", "Python", "TypeScript", "QML"],
+  tools: ["SQLite", "Linux", "Git"],
 } as const;
 
 export const contact = {

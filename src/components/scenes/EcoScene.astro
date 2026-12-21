@@ -170,4 +170,19 @@ const stills = await Promise.all([passo1, passo2, passo3, passo4].map((src) => g
     font-weight: 700;
     font-size: 0.9375rem;
   }
+
+  /* no celular o HUD inteiro fica ilegível: mostra só o cartão de permissão, ampliado (x 230–735, y 215–530 de 1200×760) */
+  @media (max-width: 699px) {
+    .eco__media :global(.window) {
+      overflow: clip;
+      aspect-ratio: 505 / 315;
+    }
+
+    .eco__media :global(.window video) {
+      width: 100%;
+      height: auto;
+      transform: scale(2.376);
+      transform-origin: 33.1% 48.85%;
+    }
+  }
 </style>

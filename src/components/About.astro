@@ -2,6 +2,7 @@
 import { Picture } from "astro:assets";
 import photo from "../assets/gustavo.jpeg";
 import { about } from "../content/site";
+const list = (items: readonly string[]) => `${items.slice(0, -1).join(", ")} e ${items.at(-1)}`;
 ---
 
 <section id="sobre" class="about" data-accent="mauve" data-chapter="mauve" aria-labelledby="sobre-titulo">
@@ -30,7 +31,7 @@ import { about } from "../content/site";
           ))
         }
       </dl>
-      <p class="about__stack">Já programei em {about.stack.slice(0, -1).join(", ")} e {about.stack.at(-1)}.</p>
+      <p class="about__stack">Programo em {list(about.languages)}. No dia a dia uso {list(about.tools)}.</p>
     </div>
   </div>
 </section>

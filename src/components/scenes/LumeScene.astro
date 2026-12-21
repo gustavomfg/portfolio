@@ -15,6 +15,8 @@ interface Props {
 }
 
 const { project } = Astro.props;
+// sem as duas linhas de comentário do topo: as notas ao lado já dizem o mesmo, e assim o código cabe sem rolar
+const approveBody = lumeApprove.split("\n").slice(2).join("\n");
 ---
 
 <div class="lume">
@@ -26,16 +28,25 @@ const { project } = Astro.props;
   <div class="wrap lume__body">
     <Pitch project={project} layout="stack" />
 
+    <!-- o código que garante "nada muda sem aprovação", lido como numa revisão: cada nota aponta uma linha -->
     <div class="lume__proof">
       <Code
         title="crates/noct-app/src/file_changes.rs"
-        html={lumeApprove}
-        caption="Antes de gravar, o Lume confere se o arquivo ainda é o mesmo de quando a mudança foi proposta. Se mudou, nada é escrito."
+        html={approveBody}
+        marks={[[6, 1], [8, 2], [9, 3], [10, 4], [13, 5]]}
       />
-      <ul class="lume__points">
-        {project.points.map((point) => <li>{point}</li>)}
-      </ul>
+      <ol class="lume__review" aria-label="O que a função approve confere antes de gravar">
+        <li>Acha a mudança no histórico. Se ela não existe, para.</li>
+        <li>Confere se o projeto está salvo, autorizado e disponível, como em toda escrita.</li>
+        <li>Confere o caminho de novo: o que vem do histórico não vale mais que um pedido.</li>
+        <li>Lê o arquivo e compara com a versão de quando a mudança foi proposta.</li>
+        <li>Se o arquivo mudou, nada é escrito e a mudança continua pendente.</li>
+      </ol>
     </div>
+
+    <ul class="lume__points">
+      {project.points.map((point) => <li>{point}</li>)}
+    </ul>
 
     <Code
       title="terminal"
@@ -71,8 +82,46 @@ const { project } = Astro.props;
 
   .lume__proof {
     display: grid;
-    gap: 40px;
+    gap: 32px;
     align-items: start;
+  }
+
+  @media (min-width: 1100px) {
+    .lume__proof {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+
+  .lume__review {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: nota;
+    display: grid;
+    gap: 16px;
+  }
+
+  .lume__review li {
+    counter-increment: nota;
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    max-width: 44ch;
+  }
+
+  .lume__review li::before {
+    content: counter(nota);
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 0.2em;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--crust);
+    font-size: 0.6875rem;
+    font-weight: 700;
   }
 
   /* o código ocupa a largura toda (as linhas do Rust não cabem em meia coluna); os pontos vêm embaixo, em duas colunas */
@@ -95,5 +144,20 @@ const { project } = Astro.props;
 
   .lume__points li {
     max-width: 44ch;
+  }
+
+  /* no celular a janela inteira fica ilegível: mostra só a conversa, ampliada (x 410–1090, y 60–800 de 1280×800) */
+  @media (max-width: 699px) {
+    .lume__film :global(.window) {
+      overflow: clip;
+      aspect-ratio: 680 / 740;
+    }
+
+    .lume__film :global(.window video) {
+      width: 100%;
+      height: auto;
+      transform: scale(1.882);
+      transform-origin: 68.35% 16%;
+    }
   }
 </style>

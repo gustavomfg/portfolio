@@ -128,7 +128,31 @@ function setupNavCurrent(): void {
   links.forEach((_, section) => io.observe(section));
 }
 
+/** Na nav, o nome do projeto visível e a posição dele ("Limiar, 2 de 4"). */
+function setupNavWhere(): void {
+  const where = document.querySelector<HTMLElement>("[data-nav-where]");
+  const chapters = [...document.querySelectorAll<HTMLElement>("section.chapter")];
+  if (!where || !chapters.length || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const i = chapters.indexOf(entry.target as HTMLElement);
+        const name = entry.target.querySelector("h2")?.textContent?.trim() ?? "";
+        where.textContent = `${name}, ${i + 1} de ${chapters.length}`;
+      }
+      where.hidden = !chapters.some((c) => {
+        const r = c.getBoundingClientRect();
+        return r.top < innerHeight / 2 && r.bottom > innerHeight / 2;
+      });
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  chapters.forEach((c) => io.observe(c));
+}
+
 setupReveals();
 setupNavCurrent();
+setupNavWhere();
 setupVideos();
 setupCopy();

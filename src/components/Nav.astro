@@ -18,6 +18,8 @@ import { nav, site } from "../content/site";
         <circle class="bat__eye" cx="34.4" cy="15.2" r="1.1" />
       </svg>
     </a>
+    {/* em qual projeto você está: "Projetos" fica marcado nos quatro, então o nome aparece aqui (só na tela larga) */}
+    <p class="nav__where" data-nav-where aria-hidden="true" hidden></p>
     <nav aria-label="Seções">
       <ul class="nav__links">
         {nav.map((item) => (
@@ -28,7 +30,7 @@ import { nav, site } from "../content/site";
       </ul>
     </nav>
     <button class="nav__launch" type="button" data-launcher-open aria-haspopup="dialog" title="Atalho rápido" hidden>
-      <span class="sr-only">Abrir o atalho rápido</span>
+      <span class="nav__launch-label">Atalhos</span>
       <kbd data-mod>Ctrl</kbd><kbd>K</kbd>
     </button>
   </div>
@@ -230,8 +232,36 @@ import { nav, site } from "../content/site";
     cursor: pointer;
   }
 
+  .nav__launch-label {
+    align-self: center;
+    margin-right: 6px;
+    font-size: 0.875rem;
+    color: var(--subtext);
+  }
+
+  .nav__launch:hover .nav__launch-label {
+    color: var(--text);
+  }
+
+  .nav__where {
+    padding-right: 20px;
+    border-right: 1px solid var(--line);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .nav__where[hidden],
   .nav__launch[hidden] {
     display: none;
+  }
+
+  @media (max-width: 899px) {
+    .nav__where {
+      display: none;
+    }
   }
 
   .nav__launch:hover kbd {

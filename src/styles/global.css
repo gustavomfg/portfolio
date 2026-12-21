@@ -26,6 +26,7 @@
   --red: #f38ba8;
   --green: #a6e3a1;
   --yellow: #f9e2af;
+  --peach: #fab387;
   --accent: var(--mauve);
 
   --font: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -52,6 +53,7 @@
 [data-accent="pink"] { --accent: var(--pink); }
 [data-accent="teal"] { --accent: var(--teal); }
 [data-accent="blue"] { --accent: var(--blue); }
+[data-accent="peach"] { --accent: var(--peach); }
 
 /* ------------------------------------------------------------------ base */
 
