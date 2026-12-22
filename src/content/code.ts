@@ -3,7 +3,7 @@
  * O HTML já vem com as cores (classes de src/components/Code.astro).
  */
 
-/** NOCT: crates/noct-app/src/file_changes.rs, função approve(). */
+/** Lume: crates/noct-app/src/file_changes.rs, função approve(). */
 export const lumeApprove = `<span class="c">/// Approves a pending change and writes its content. The file must still hold the base the change</span>
 <span class="c">/// was proposed against; if it does not, nothing is written and the change stays pending.</span>
 <span class="k">pub fn</span> <span class="f">approve</span>(
@@ -24,7 +24,7 @@ export const lumeApprove = `<span class="c">/// Approves a pending change and wr
     <span class="c">…</span>
 }`;
 
-/** NOCT: crates/noct-app/src/file_changes.rs, função undo(). */
+/** Lume: crates/noct-app/src/file_changes.rs, função undo(). */
 export const lumeUndo = `<span class="c">/// Undoes an applied change. The file must still hold the content the change wrote; if it changed since, nothing is written.</span>
 <span class="c">/// An undone change that created its file removes it; otherwise the base is written back.</span>
 <span class="k">pub fn</span> <span class="f">undo</span>(
@@ -46,8 +46,8 @@ export const lumeUndo = `<span class="c">/// Undoes an applied change. The file 
     <span class="c">…</span>
 }`;
 
-/** Saída real de: gh release view rust-v0.1.0 -R gustavomfg/NOCT (só os nomes dos arquivos). */
-export const lumeRelease = `<span class="p">$</span> gh release view rust-v0.1.0 -R gustavomfg/NOCT --json assets --jq '.assets[].name'
+/** Saída real de: gh release view rust-v0.1.0 -R gustavomfg/Lume (só os nomes dos arquivos). */
+export const lumeRelease = `<span class="p">$</span> gh release view rust-v0.1.0 -R gustavomfg/Lume --json assets --jq '.assets[].name'
 <span class="o">NOCT_0.1.0_aarch64.dmg
 NOCT_0.1.0_amd64.AppImage
 NOCT_0.1.0_amd64.deb
@@ -56,7 +56,7 @@ NOCT_0.1.0_x64-setup.exe
 NOCT_0.1.0_x64.dmg
 SHA256SUMS</span>`;
 
-/** prototype-u01: src/main/java/ultron/tools/Gate.java. */
+/** Eco: src/main/java/ultron/tools/Gate.java. */
 export const ecoGate = `<span class="k">public</span> <span class="t">String</span> <span class="f">handle</span>(<span class="t">String</span> name, <span class="t">JsonNode</span> args) {
     <span class="k">try</span> {
         <span class="k">return switch</span> (name) {

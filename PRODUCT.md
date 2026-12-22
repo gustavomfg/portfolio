@@ -33,7 +33,7 @@ O recrutador abre o link vindo do currículo, do LinkedIn ou de uma candidatura,
 - Todo texto em pt-BR, em `src/content/site.ts`; mídia em `src/content/media.ts` e `assets/capturas/`.
 - Sem JS o conteúdo continua completo. Animar só `transform` e `opacity`, respeitar `prefers-reduced-motion`, sem scroll-jacking.
 - Quando o site e o código dos projetos discordam, vale o código.
-- Projetos e nomes de exibição: Lume (repo NOCT), Limiar (repo UMBRA), Eco (repo prototype-u01, em destaque) e Aceno (repositório privado).
+- Projetos e nomes de exibição: Lume, Limiar, Eco (em destaque), com repositórios de mesmo nome, e Aceno (repositório privado).
 - **Aceno é privado:** nunca publicar código, nome do repositório nem links dele.
 - Nada de chaves, `.env`, caminhos pessoais ou dados privados no site ou nas gravações. Vídeos curtos (até 8 s, sem áudio), com poster, e só entram no site depois da aprovação dele.
 - Merge e deploy em produção só com aprovação explícita dele.
