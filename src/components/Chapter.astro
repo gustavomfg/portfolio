@@ -7,6 +7,7 @@
  */
 import { getImage } from "astro:assets";
 import type { Project } from "../content/site";
+import ChapterArt from "./ChapterArt.astro";
 import { media } from "../content/media";
 
 interface Props {
@@ -36,8 +37,10 @@ const repoPath = (href: string) => href.replace(/^https?:\/\//, "");
   class:list={["chapter", `chapter--${align}`, featured && "chapter--featured"]}
   data-accent={project.accent}
   data-chapter={project.accent}
+  data-ground={project.id}
   aria-labelledby={titleId}
 >
+  <ChapterArt id={project.id} />
   {
     opener !== "none" && (
       <header class="chapter__intro wrap">
@@ -70,7 +73,10 @@ const repoPath = (href: string) => href.replace(/^https?:\/\//, "");
 <style>
   .chapter {
     position: relative;
-    padding-block: clamp(84px, 14vh, 152px) 0;
+    /* cada projeto tem o próprio chão; o desenho (ChapterArt) fica preso aqui, atrás do conteúdo */
+    isolation: isolate;
+    background: var(--base);
+    padding-block: clamp(84px, 14vh, 152px);
   }
 
   .chapter__intro {

@@ -1,10 +1,10 @@
 ---
 import { hero, heroFeatured, heroProof, projects, site } from "../content/site";
-import HeroBackdrop from "./HeroBackdrop.astro";
+import NightScene from "./NightScene.astro";
 ---
 
 <section id="topo" class="hero" data-accent="mauve" data-chapter="mauve" aria-labelledby="hero-title">
-  <HeroBackdrop />
+  <NightScene when="noite" />
   <div class="hero__inner wrap">
     <div class="hero__text">
       <p class="hero__badge">{hero.badge}</p>
@@ -57,10 +57,10 @@ import HeroBackdrop from "./HeroBackdrop.astro";
 
 <style>
   .hero {
-    /* o fundo (HeroBackdrop) fica preso aqui, atrás do conteúdo */
+    /* o fundo (NightScene) fica preso aqui, atrás do conteúdo */
     position: relative;
     isolation: isolate;
-    padding-block: calc(var(--nav-h) + clamp(40px, 9vh, 112px)) clamp(24px, 6vh, 64px);
+    padding-block: calc(var(--nav-h) + clamp(40px, 9vh, 112px)) clamp(72px, 14vh, 140px);
   }
 
   .hero__inner {
@@ -77,22 +77,6 @@ import HeroBackdrop from "./HeroBackdrop.astro";
       align-items: end;
       column-gap: clamp(48px, 6vw, 96px);
       row-gap: clamp(48px, 8vh, 72px);
-    }
-  }
-
-  /* o fundo de commits nunca passa atrás do índice: um chão da cor da página, que entra suave por cima */
-  @media (min-width: 1000px) {
-    .hero__index {
-      position: relative;
-    }
-
-    .hero__index::before {
-      content: "";
-      position: absolute;
-      inset: -56px -32px 0;
-      z-index: -1;
-      background: linear-gradient(to bottom, transparent, var(--base) 56px);
-      pointer-events: none;
     }
   }
 
@@ -239,7 +223,7 @@ import HeroBackdrop from "./HeroBackdrop.astro";
 
   .hero__pkicker {
     font-size: 0.9375rem;
-    color: var(--subtext);
+    color: var(--text);
   }
 
   /* a prova de cada projeto, num tom abaixo da frase: versão, uso, situação do código */
@@ -247,7 +231,7 @@ import HeroBackdrop from "./HeroBackdrop.astro";
     margin-top: 2px;
     font-size: 0.875rem;
     line-height: 1.4;
-    color: var(--muted);
+    color: var(--subtext);
   }
 
   /* o Eco é o capítulo em destaque: no índice, o nome cresce e ganha a palavra, sem selo */
