@@ -58,10 +58,10 @@ export const hero = {
 
 export const projects: readonly Project[] = [
   {
-    // fonte: ~/Documentos/NOCT (README.pt-BR.md, crates/, release rust-v0.1.0 no GitHub)
+    // fonte: ~/Documentos/Lume (README.pt-BR.md, crates/, release rust-v0.1.0 no GitHub)
     id: "lume",
     name: "Lume",
-    formerNote: "Antes se chamava NOCT, nome que o repositório ainda usa.",
+    formerNote: "Antes se chamava NOCT.",
     // lume é fogo, luz: a cor própria do projeto, separada do roxo do site
     accent: "peach",
     kicker: "Um app desktop para programar com IA sem perder o controle.",
@@ -77,10 +77,10 @@ export const projects: readonly Project[] = [
       "Os dados ficam no meu computador. Uso SQLite, com 32 migrações e backup.",
       "Testo nos três sistemas. O CI roda em Linux, Windows e macOS, com mais de 900 testes em Rust.",
     ],
-    repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/NOCT" },
+    repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/Lume" },
   },
   {
-    // fonte: ~/Documentos/UMBRA (README.md, DESIGN.md, CHANGELOG.md)
+    // fonte: ~/Documentos/Limiar (README.md, DESIGN.md, CHANGELOG.md)
     id: "limiar",
     name: "Limiar",
     formerNote: "Antes se chamava UMBRA.",
@@ -98,13 +98,13 @@ export const projects: readonly Project[] = [
       "Funciona só com o teclado. Tem aviso de Caps Lock e opção de movimento reduzido.",
       "Uma atualização não me deixa sem login. Se o Qt quebrar o módulo, ele é recompilado; se falhar de novo, sobra o login em modo texto.",
     ],
-    repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/UMBRA" },
+    repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/Limiar" },
   },
   {
-    // fonte: ~/Documentos/prototype-u01 (README.md, pom.xml, src/, testes/)
+    // fonte: ~/Documentos/Eco (README.md, pom.xml, src/, testes/)
     id: "eco",
     name: "Eco",
-    formerNote: "Antes se chamava Ultron. O repositório é o prototype-u01.",
+    formerNote: "Antes se chamava Ultron.",
     accent: "teal",
     kicker: "Um agente de IA que mora no meu computador.",
     title: "Cada comando roda isolado.",
@@ -118,7 +118,7 @@ export const projects: readonly Project[] = [
       "Os comandos não veem minhas credenciais. Rodam com bubblewrap e Landlock, e as conexões TCP só saem pelas portas 80, 443 e 53.",
       "Escrevi um script que tenta fugir da jaula e ler o token da interface. O teste falha se ele conseguir.",
     ],
-    repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/prototype-u01" },
+    repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/Eco" },
   },
   {
     // fonte: repositório privado (só leitura). Sem link e sem nome de repositório.
