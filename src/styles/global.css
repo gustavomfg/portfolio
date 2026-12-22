@@ -10,20 +10,14 @@
 }
 
 :root {
-  /* "04:20": a hora do login do Limiar. Fundo de tinta quente (grafite com um fio de ameixa,
-     não o azul-violeta do Catppuccin), texto cor de lua e a primeira luz como cor do site.
+  /* "04:20": a hora do login do Limiar. O fundo é o azul-petróleo da madrugada (nem preto, nem o
+     azul-violeta do Catppuccin), com a lua como cor do site. Cada projeto troca o --base pelo próprio
+     tom (data-ground) e as superfícies, linhas e textos secundários são derivados dele, logo abaixo.
      Os nomes dos tokens ficaram os antigos porque o resto do código usa eles: "mauve" é a cor
      do site (amarelo-manteiga), "peach" o Lume, "pink" o Limiar (rosa do wallpaper), "teal" o
-     Eco e "blue" o Aceno. Contraste conferido: todo texto passa de 4.5:1 sobre card-2. */
-  --base: #181216;
-  --card: #20181d;
-  --card-2: #271f24;
-  --line: #342b30;
-  --line-2: #4a3f46;
-  --text: #eee5ea;
-  --subtext: #c2b7be;
-  --muted: #9d9199;
-  --crust: #110b0f;
+     Eco e "blue" o Aceno. */
+  --base: #10262d;
+  --text: #eef0e8;
   --mauve: #f3d489;
   --pink: #f2b7d0;
   --teal: #82d7c8;
@@ -52,6 +46,22 @@
     0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1
   );
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* o chão de cada projeto; o resto da superfície sai dele */
+[data-ground="limiar"] { --base: #351d2c; }
+[data-ground="eco"] { --base: #12291f; }
+[data-ground="aceno"] { --base: #182a4a; }
+
+:root,
+[data-ground] {
+  --crust: color-mix(in oklab, var(--base) 78%, #000);
+  --card: color-mix(in oklab, var(--base) 94%, var(--text));
+  --card-2: color-mix(in oklab, var(--base) 90%, var(--text));
+  --line: color-mix(in oklab, var(--base) 83%, var(--text));
+  --line-2: color-mix(in oklab, var(--base) 71%, var(--text));
+  --subtext: color-mix(in oklab, var(--text) 80%, var(--base));
+  --muted: color-mix(in oklab, var(--text) 67%, var(--base));
 }
 
 [data-accent="mauve"] { --accent: var(--mauve); }

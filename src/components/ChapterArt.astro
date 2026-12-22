@@ -1,0 +1,110 @@
+---
+/*
+ * O desenho atrás de cada projeto, tirado do que ele faz: Lume, as linhas de um diff; Limiar, os anéis da
+ * tela de login; Eco, a onda da voz; Aceno, o caminho do cursor. SVG parado e decorativo (aria-hidden).
+ */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const rnd = (n: number) => {
+  const s = Math.sin(n * 91.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+const diff = Array.from({ length: 15 }, (_, i) => ({
+  y: i * 34,
+  x: [0, 40, 80, 80, 40][i % 5]!,
+  w: 120 + rnd(i + 2) * 330,
+  kind: [3, 4, 9].includes(i) ? "del" : [5, 6, 10, 11].includes(i) ? "add" : "",
+}));
+const wave = Array.from({ length: 110 }, (_, i) => {
+  const t = i / 109;
+  return 8 + 190 * Math.sin(Math.PI * t) * (0.2 + 0.8 * rnd(i + 5)) * (0.45 + 0.55 * Math.abs(Math.sin(t * 13)));
+});
+---
+
+<div class:list={["art", `art--${id}`]} aria-hidden="true">
+  {id === "lume" && (
+    <svg viewBox="0 0 580 510">
+      {diff.map((l) => <rect class={l.kind} x={l.x + 40} y={l.y} width={l.w} height="14" rx="3" />)}
+      {diff.filter((l) => l.kind).map((l) => (
+        <path class={`sign ${l.kind}`} d={`M4 ${l.y + 7}h16${l.kind === "add" ? `M12 ${l.y - 1}v16` : ""}`} />
+      ))}
+    </svg>
+  )}
+  {id === "limiar" && (
+    <svg viewBox="-500 -500 1000 1000">
+      {[290, 375, 470].map((r, i) => (
+        <circle r={r} pathLength="360" stroke-dasharray={["300 60", "80 10", "250 110"][i]} transform={`rotate(${i * 67})`} />
+      ))}
+    </svg>
+  )}
+  {id === "eco" && (
+    <svg viewBox="0 0 1100 220" preserveAspectRatio="none">
+      {wave.map((h, i) => <rect x={i * 10} y={(110 - h / 2).toFixed(1)} width="4" height={h.toFixed(1)} />)}
+    </svg>
+  )}
+  {id === "aceno" && (
+    <svg viewBox="0 0 700 420">
+      <path d="M-20 330C70 390 130 130 250 120S360 340 460 300 520 60 640 90" />
+      {[[250, 120], [460, 300], [640, 90]].map(([x, y]) => <circle cx={x} cy={y} r="13" />)}
+    </svg>
+  )}
+</div>
+
+<style>
+  .art {
+    --ink: color-mix(in oklab, var(--accent) 17%, var(--base));
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .art svg {
+    position: absolute;
+    max-width: none;
+    fill: var(--ink);
+  }
+
+  /* na tela larga, no vão embaixo do link; no celular, ao lado do nome */
+  .art--lume svg { top: 56px; right: -40px; width: 38vw; }
+  .art--lume .add { fill: color-mix(in oklab, var(--green) 26%, var(--base)); }
+  .art--lume .del { fill: color-mix(in oklab, var(--red) 28%, var(--base)); }
+  .art--lume .sign { fill: none; stroke-width: 3; }
+  .art--lume .sign.add { stroke: color-mix(in oklab, var(--green) 45%, var(--base)); }
+  .art--lume .sign.del { stroke: color-mix(in oklab, var(--red) 45%, var(--base)); }
+
+  .art--limiar svg {
+    top: -180px;
+    left: 50%;
+    width: max(900px, 86vw);
+    translate: -50% 0;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .art--eco svg { top: 10px; left: 0; width: 100%; height: clamp(76px, 13vh, 140px); }
+
+  .art--aceno svg {
+    /* só na tela larga: o vão embaixo da mão */
+    display: none;
+    bottom: 48px;
+    left: 0;
+    width: 50%;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-dasharray: 2 12;
+    stroke-linecap: round;
+  }
+
+  .art--aceno circle { fill: var(--base); stroke-dasharray: none; }
+
+  @media (min-width: 1100px) {
+    .art--lume svg { top: calc(clamp(84px, 14vh, 152px) + 270px); right: -90px; width: 32vw; }
+    .art--aceno svg { display: block; }
+  }
+</style>

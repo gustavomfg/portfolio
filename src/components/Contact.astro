@@ -1,8 +1,10 @@
 ---
 import { contact, site } from "../content/site";
+import NightScene from "./NightScene.astro";
 ---
 
 <section id="contato" class="contact" data-accent="mauve" data-chapter="mauve" aria-labelledby="contato-titulo">
+  <NightScene when="amanhecer" />
   <div class="wrap contact__inner">
     <h2 id="contato-titulo" class="contact__title" data-reveal="name">{contact.title}</h2>
     <p class="contact__lede">{contact.lede}</p>
@@ -23,7 +25,10 @@ import { contact, site } from "../content/site";
 
 <style>
   .contact {
-    padding-block: clamp(96px, 15vh, 168px) clamp(68px, 10vh, 112px);
+    position: relative;
+    isolation: isolate;
+    /* embaixo sobra espaço para as serras aparecerem inteiras, sem texto por cima */
+    padding-block: clamp(96px, 15vh, 168px) clamp(220px, 38vh, 380px);
     text-align: center;
   }
 

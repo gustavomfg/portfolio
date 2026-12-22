@@ -42,7 +42,7 @@ O recrutador abre o link vindo do currículo, do LinkedIn ou de uma candidatura,
 
 - Nome no site: "Gustavo Maquias"; marca do site: gustavo.mfg.
 - Voz: primeira pessoa, direta, a voz dele. Sem tom de venda e sem exagerar experiência.
-- Direção visual fixada por ele: paleta Catppuccin Mocha.
+- Direção visual: a madrugada das 04:20 (azul-petróleo, lua amarela, serras do Limiar), com um chão de cor e um desenho próprios em cada projeto. Nada de fundo quase preto e liso.
 - Não pode parecer feito por IA: cada projeto com layout próprio e conteúdo real.
 
 ## Evidence on Hand
