@@ -16,7 +16,7 @@ const items: Item[] = [
     group: "Ir para",
     action: "go",
     value: `#${p.id}`,
-    keywords: `${p.name} ${p.kicker} projeto ${p.formerNote}`,
+    keywords: `${p.name} ${p.kicker} projeto ${p.formerNote ?? ""}`,
   })),
   { id: "ir-sobre", label: "Sobre mim", hint: "Formação e o que procuro", group: "Ir para", action: "go", value: "#sobre", keywords: "sobre perfil formação" },
   { id: "ir-contato", label: "Contato", hint: "E-mail, LinkedIn e GitHub", group: "Ir para", action: "go", value: "#contato", keywords: "contato falar" },

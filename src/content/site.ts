@@ -15,7 +15,7 @@ export interface Project {
   id: string;
   name: string;
   /** nome antigo: aparece uma vez só, onde ele é visível (legenda do vídeo) ou junto do link do repositório */
-  formerNote: string;
+  formerNote?: string;
   accent: Accent;
   kicker: string;
   title: string;
@@ -83,7 +83,6 @@ export const projects: readonly Project[] = [
     // fonte: ~/Documentos/Limiar (README.md, DESIGN.md, CHANGELOG.md)
     id: "limiar",
     name: "Limiar",
-    formerNote: "Antes se chamava UMBRA.",
     accent: "pink",
     kicker: "A tela de login do meu Linux.",
     title: "O relógio é a janela.",
