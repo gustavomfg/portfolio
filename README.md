@@ -2,15 +2,11 @@
 
 Portfólio de Gustavo Maquias, estudante de ADS na UniFil procurando o primeiro emprego em TI.
 
-Astro 7, TypeScript estrito e GSAP com ScrollTrigger, sobre o scroll nativo. Saída estática, pronta para a Vercel.
+- [`portfolio-v2/`](portfolio-v2/): o site (Astro, TypeScript e WebGL, sem biblioteca de animação).
+- [`portfolio-v1/`](portfolio-v1/): a versão anterior, guardada como arquivo.
 
 ```sh
+cd portfolio-v2
 npm install
-npm run dev      # http://127.0.0.1:4321
-npm run build    # gera dist/
+npm run dev
 ```
-
-- Textos: `src/content/site.ts`
-- Capturas e vídeos: `assets/capturas/` (registradas em `src/content/media.ts`)
-- Cenas de scroll e launcher (Ctrl+K): `src/scripts/`
-- Fundo do Limiar (shader GLSL próprio): `tools/limiar-wallpaper.html`

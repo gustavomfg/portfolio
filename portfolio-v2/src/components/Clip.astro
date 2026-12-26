@@ -1,0 +1,12 @@
+---
+import type { ImageMetadata } from "astro";
+interface Props { webm: string; mp4: string; poster: ImageMetadata; alt: string }
+const { webm, mp4, poster, alt } = Astro.props;
+---
+<figure class="clip">
+  <video controls muted loop playsinline preload="none" poster={poster.src} width={poster.width} height={poster.height} aria-label={alt}>
+    <source src={webm} type="video/webm" />
+    <source src={mp4} type="video/mp4" />
+  </video>
+  <button class="pill" type="button" hidden>Assistir</button>
+</figure>

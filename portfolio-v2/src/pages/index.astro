@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import Closing from "../components/Closing.astro";
+import Hero from "../components/Hero.astro";
+import Opening from "../components/Opening.astro";
+import Projects from "../components/Projects.astro";
+---
+<Base>
+  <div id="topo"></div>
+  <Opening>
+    <Hero />
+  </Opening>
+  <div class="dissolve" aria-hidden="true"></div>
+  <main id="conteudo" tabindex="-1">
+    <Projects />
+  </main>
+  <Closing />
+</Base>
+<script>import "../scripts/home";</script>
