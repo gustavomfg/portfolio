@@ -2,7 +2,7 @@
  * Desenhos em 1 bit: um shader calcula o tom, e a matriz de Bayer decide se cada ponto é preto ou papel.
  * Um desenho por projeto. O canvas é pequeno e ampliado com `image-rendering: pixelated`.
  */
-export const scenes = ["lume", "limiar", "eco", "aceno"] as const;
+const scenes = ["lume", "limiar", "eco", "aceno"] as const;
 export type Scene = (typeof scenes)[number];
 
 const VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
@@ -108,7 +108,7 @@ void main(){
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-export interface Drawing {
+interface Drawing {
   show(scene: Scene): void;
   /** 0 = desenho; 1 = tudo preto; -1 = tudo papel */
   setLevel(value: number): void;
