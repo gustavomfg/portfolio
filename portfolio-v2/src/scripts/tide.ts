@@ -8,7 +8,7 @@ const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => 
 const BLACK = 0xff000000;
 const WHITE = 0xffffffff;
 
-export interface Tides {
+interface Tides {
   setPaused(value: boolean): void;
 }
 
