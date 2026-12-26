@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Portfólio de Gustavo Maquias (gustavo.mfg), novo design.",
+  "description": "Portfólio de Gustavo Maquias (gustavo.mfg).",
   "engines": { "node": ">=22" },
   "scripts": {
     "dev": "astro dev",
