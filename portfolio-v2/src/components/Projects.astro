@@ -1,0 +1,119 @@
+---
+import { Image } from "astro:assets";
+import Clip from "./Clip.astro";
+import hand from "../assets/desenho-aceno.png";
+import lumeMp4 from "../assets/lume/lume-chat.mp4?url";
+import lumeWebm from "../assets/lume/lume-chat.webm?url";
+import lumePoster from "../assets/lume/lume-chat-poster.webp";
+import limiarMp4 from "../assets/limiar/limiar-transicao.mp4?url";
+import limiarWebm from "../assets/limiar/limiar-transicao.webm?url";
+import limiarPoster from "../assets/limiar/limiar-transicao-poster.webp";
+import passo1 from "../assets/eco/eco-passo-1.webp";
+import passo2 from "../assets/eco/eco-passo-2.webp";
+import passo3 from "../assets/eco/eco-passo-3.webp";
+import passo4 from "../assets/eco/eco-passo-4.webp";
+import { ecoFlow, projects, type Project } from "../content/site";
+
+const get = (id: string): Project => {
+  const found = projects.find((p) => p.id === id);
+  if (!found) throw new Error(`Projeto sem texto: ${id}`);
+  return found;
+};
+const lume = get("lume");
+const limiar = get("limiar");
+const eco = get("eco");
+const aceno = get("aceno");
+const shots = [passo1, passo2, passo3, passo4];
+---
+<div id="projetos">
+  <section class="lume black" id="lume" aria-labelledby="t-lume">
+    <h2 class="giant" id="t-lume"><span>{lume.name}</span></h2>
+    <div class="grid">
+      <div class="lume-side">
+        <p class="kicker">{lume.kicker}</p>
+        <p>{lume.status}</p>
+        <p>{lume.stack.join(", ")}</p>
+        {lume.repo && <a class="pill" href={lume.repo.href}>{lume.repo.label}</a>}
+      </div>
+      <div class="lume-clip">
+        <Clip webm={lumeWebm} mp4={lumeMp4} poster={lumePoster} alt="Lume na tela Revisar: a pergunta “Me dê uma visão geral do projeto” é digitada e enviada, e a resposta chega aos poucos, em Markdown, com lista, citação e um bloco de código Rust." />
+      </div>
+      <h3 class="lume-title">{lume.title}</h3>
+      <p class="lead lume-lede">{lume.lede}</p>
+      <ul class="points lume-points">{lume.points.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+  <div class="dissolve up" aria-hidden="true"></div>
+
+  <section class="limiar" id="limiar" aria-labelledby="t-limiar">
+    <h2 class="giant from-right" id="t-limiar"><span>{limiar.name}</span></h2>
+    <div class="limiar-clip">
+      <Clip webm={limiarWebm} mp4={limiarMp4} poster={limiarPoster} alt="Limiar no modo preview: a pílula de login recebe uma senha errada e treme, a senha certa é aceita, o relógio cresce, o véu se dissolve e fica o wallpaper nítido." />
+    </div>
+    <div class="grid">
+      <h3 class="stagger"><span>O relógio</span> <span>é a</span> <span>janela.</span></h3>
+      <div class="limiar-intro">
+        <p class="kicker">{limiar.kicker}</p>
+        <p class="lead">{limiar.lede}</p>
+      </div>
+      <div class="limiar-side">
+        <p>{limiar.status}</p>
+        <p>{limiar.stack.join(", ")}</p>
+        {limiar.repo && <a class="pill" href={limiar.repo.href}>{limiar.repo.label}</a>}
+      </div>
+      <ul class="points limiar-points">{limiar.points.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+  <div class="dissolve" aria-hidden="true"></div>
+
+  <section class="eco black" id="eco" aria-labelledby="t-eco">
+    <div class="grid eco-head">
+      <h2 class="giant" id="t-eco"><span>{eco.name}</span></h2>
+      <div class="eco-intro">
+        <h3>{eco.title}</h3>
+        <p class="kicker">{eco.kicker}</p>
+        <p class="lead">{eco.lede}</p>
+      </div>
+    </div>
+    <div class="grid eco-flow">
+      <div class="eco-stage" aria-hidden="true">
+        {shots.map((src, i) => <Image src={src} alt="" widths={[600, 1200]} sizes="(min-width: 900px) 64vw, 100vw" class:list={{ "is-on": i === 0 }} />)}
+      </div>
+      <ol class="eco-steps">
+        {ecoFlow.map((s, i) => (
+          <li class:list={["eco-step", { "is-on": i === 0 }]}>
+            <Image class="eco-inline" src={shots[i] ?? passo1} alt={`HUD do Eco, passo “${s.step}”.`} widths={[600, 1200]} sizes="100vw" />
+            <h4>{s.step}</h4>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="grid">
+      <div class="eco-side">
+        <p>{eco.status}</p>
+        <p>{eco.stack.join(", ")}</p>
+        {eco.repo && <a class="pill" href={eco.repo.href}>{eco.repo.label}</a>}
+      </div>
+      <ul class="points eco-points">{eco.points.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+  <div class="dissolve up" aria-hidden="true"></div>
+
+  <section class="aceno" id="aceno" aria-labelledby="t-aceno">
+    <div class="grid">
+      <button class="aceno-hand" type="button" disabled data-drawing aria-label="Desenho de uma mão com os 21 pontos que o Aceno acompanha. Segure para fechar a pinça.">
+        <img src={hand.src} width={hand.width} height={hand.height} alt="" loading="lazy" />
+        <canvas></canvas>
+      </button>
+      <div class="aceno-text">
+        <h2 id="t-aceno">{aceno.name}</h2>
+        <h3>{aceno.title}</h3>
+        <p class="kicker">{aceno.kicker}</p>
+        <p class="lead">{aceno.lede}</p>
+        <p>{aceno.status}</p>
+        <p>{aceno.stack.join(", ")}</p>
+      </div>
+    </div>
+  </section>
+</div>
