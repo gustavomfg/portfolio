@@ -1,0 +1,21 @@
+{
+  "name": "gustavo-mfg-v2",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfólio de Gustavo Maquias (gustavo.mfg), novo design.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro sync && tsc --noEmit && astro build",
+    "check": "astro sync && tsc --noEmit",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^5.2.0",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": { "typescript": "^7.1.2" },
+  "overrides": { "css-what": "^8.1.0" }
+}

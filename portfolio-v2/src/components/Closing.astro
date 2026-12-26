@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import photo from "../assets/gustavo.jpeg";
+import { about, contact, hero, site } from "../content/site";
+---
+<section class="about" id="sobre" aria-labelledby="t-sobre">
+  <div class="grid">
+    <h2 id="t-sobre">{about.title}</h2>
+    <div class="about-text">
+      {about.paragraphs.map((p) => <p class="big">{p}</p>)}
+      <dl>
+        {about.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+        <div><dt>Já programei em</dt><dd>{about.languages.join(", ")}</dd></div>
+        <div><dt>Também uso</dt><dd>{about.tools.join(", ")}</dd></div>
+      </dl>
+    </div>
+    <Image class="about-photo" src={photo} alt="Gustavo Maquias" widths={[480, 828]} sizes="(min-width: 900px) 34vw, 100vw" />
+  </div>
+</section>
+<div class="dissolve" aria-hidden="true"></div>
+<footer class="contact black" id="contato" aria-labelledby="t-contato">
+  <h2 class="stagger" id="t-contato"><span>Fala</span> <span>comigo.</span></h2>
+  <div class="grid">
+    <p class="lead contact-lede">{contact.lede}</p>
+    <div class="contact-links">
+      <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="actions">
+        <a class="pill solid" href={site.cv}>{hero.secondary.label}</a>
+        <a class="pill" href={site.linkedin}>LinkedIn</a>
+        <a class="pill" href={site.github}>GitHub</a>
+      </p>
+    </div>
+  </div>
+  <p class="sign"><span>{site.name}</span> <a href="#topo">Voltar ao topo</a></p>
+</footer>
