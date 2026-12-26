@@ -1,32 +1,24 @@
 ---
 /**
- * Tela de abertura: aparece só na primeira visita, e nunca com movimento reduzido.
- * `?abertura=1` mostra sempre, para conferir.
+ * Tela de abertura: aparece em toda visita, também ao recarregar.
+ * Só não aparece com movimento reduzido ou num link direto para uma seção (#projetos).
  */
 ---
 <script is:inline>
   (() => {
-    // volta de uma primeira visita: repõe a posição sem a rolagem da abertura
-    try {
-      const back = sessionStorage.getItem("abertura-volta");
-      if (back !== null) {
-        sessionStorage.removeItem("abertura-volta");
-        history.scrollRestoration = "auto";
-        if (!location.hash) addEventListener("DOMContentLoaded", () => scrollTo({ top: Number(back), behavior: "instant" }));
-      }
-    } catch {}
     if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const test = new URLSearchParams(location.search).get("abertura") === "1";
-    if (!test) {
-      try {
-        if (localStorage.getItem("abertura-vista")) return;
-        localStorage.setItem("abertura-vista", "1");
-      } catch {
-        return;
-      }
+    // recarregar recomeça no "Olá"; o botão voltar do navegador devolve a pessoa aonde estava
+    const [entry] = performance.getEntriesByType("navigation");
+    const reload = entry?.type === "reload";
+    history.scrollRestoration = reload ? "manual" : "auto";
+    if (reload) {
+      // alguns navegadores repõem a posição mesmo assim
+      const top = () => scrollTo({ top: 0, behavior: "instant" });
+      addEventListener("DOMContentLoaded", top, { once: true });
+      addEventListener("pageshow", top, { once: true });
     }
     const root = document.documentElement;
-    root.dataset.abertura = test ? "teste" : "primeira";
+    root.dataset.abertura = "1";
     // se o script não carregar, a home aparece mesmo assim
     setTimeout(() => {
       if (!root.dataset.aberturaPronta) delete root.dataset.abertura;

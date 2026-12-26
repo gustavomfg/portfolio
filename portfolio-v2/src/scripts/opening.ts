@@ -478,18 +478,6 @@ export async function open(): Promise<void> {
     scrollTo({ top: past, behavior: "instant" });
   });
 
-  // na próxima carga a abertura não existe mais: guarda a posição já descontando a rolagem dela
-  if (root.dataset["abertura"] === "primeira") {
-    history.scrollRestoration = "manual";
-    addEventListener("pagehide", () => {
-      try {
-        sessionStorage.setItem("abertura-volta", String(Math.max(0, Math.round(scrollY - run))));
-      } catch {
-        // sem armazenamento, a página só recomeça do topo
-      }
-    });
-  }
-
   layout();
   shown = goal();
   born = performance.now();
