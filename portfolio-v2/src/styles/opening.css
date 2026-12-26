@@ -1,0 +1,19 @@
+/* tela de abertura: fora de html[data-abertura], nada disto existe */
+.opening { display: none; }
+[data-abertura] { --opening: 230svh; }
+/* a rolagem da abertura é um bloco de verdade: sticky não anda dentro de padding */
+[data-abertura] .opening-track::after { content: ""; display: block; height: var(--opening); }
+[data-abertura] .opening-stage { position: sticky; top: 0; }
+[data-abertura] #topo { position: absolute; top: var(--opening); }
+[data-abertura] .opening { display: block; position: fixed; inset: 0; z-index: 15; overflow: hidden; background: #fff; touch-action: pan-y; }
+[data-abertura][data-abertura-pronta] .opening { background: none; }
+[data-abertura] .opening.is-done { visibility: hidden; pointer-events: none; }
+.opening canvas { position: absolute; left: 0; top: 0; max-width: none; image-rendering: pixelated; }
+.opening-hint { position: absolute; left: var(--pad); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); display: flex; align-items: center; min-height: 3rem; padding-inline: 0.6rem; margin-left: -0.6rem; background: var(--paper); font-weight: 600; transition: opacity 0.3s; }
+.opening-skip { position: absolute; right: var(--pad); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
+.opening.is-moving .opening-hint { opacity: 0; }
+/* perto do fim o botão sai de cima da home, e a home já aceita clique */
+.opening-skip { transition: opacity 0.3s, visibility 0.3s; }
+.opening.is-near .opening-skip { opacity: 0; visibility: hidden; }
+.opening.is-home { pointer-events: none; }
+.opening.is-leaving { opacity: 0; transition: opacity 0.35s; pointer-events: none; }

@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "astro",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "framework": null,
+  "installCommand": "npm ci --prefix portfolio-v2",
+  "buildCommand": "npm run build --prefix portfolio-v2",
+  "outputDirectory": "portfolio-v2/dist"
 }

@@ -1,0 +1,51 @@
+---
+/**
+ * Tela de abertura: aparece só na primeira visita, e nunca com movimento reduzido.
+ * `?abertura=1` mostra sempre, para conferir.
+ */
+---
+<script is:inline>
+  (() => {
+    // volta de uma primeira visita: repõe a posição sem a rolagem da abertura
+    try {
+      const back = sessionStorage.getItem("abertura-volta");
+      if (back !== null) {
+        sessionStorage.removeItem("abertura-volta");
+        history.scrollRestoration = "auto";
+        if (!location.hash) addEventListener("DOMContentLoaded", () => scrollTo({ top: Number(back), behavior: "instant" }));
+      }
+    } catch {}
+    if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const test = new URLSearchParams(location.search).get("abertura") === "1";
+    if (!test) {
+      try {
+        if (localStorage.getItem("abertura-vista")) return;
+        localStorage.setItem("abertura-vista", "1");
+      } catch {
+        return;
+      }
+    }
+    const root = document.documentElement;
+    root.dataset.abertura = test ? "teste" : "primeira";
+    // se o script não carregar, a home aparece mesmo assim
+    setTimeout(() => {
+      if (!root.dataset.aberturaPronta) delete root.dataset.abertura;
+    }, 5000);
+  })();
+</script>
+<div class="opening-track">
+  <div class="opening-stage"><slot /></div>
+</div>
+<div class="opening">
+  <canvas aria-hidden="true"></canvas>
+  <p class="opening-hint" aria-hidden="true">Role para entrar</p>
+  <button class="pill opening-skip" type="button">Pular abertura</button>
+</div>
+<script>
+  if (document.documentElement.dataset["abertura"]) {
+    import("../scripts/opening").then(({ open }) => open()).catch((error) => {
+      console.warn("abertura:", error);
+      delete document.documentElement.dataset["abertura"];
+    });
+  }
+</script>

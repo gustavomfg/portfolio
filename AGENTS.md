@@ -1,7 +1,7 @@
-# gustavo.mfg — notas para agentes
+# portfólio — notas para agentes
 
-- Site estático em Astro 7 + TypeScript estrito. `npm run dev` (o dev server roda em segundo plano: `npx astro dev stop` encerra), `npm run build` (sync, tsc e build).
-- Todo texto fica em `src/content/site.ts`; mídia em `src/content/media.ts`, com os arquivos em `assets/capturas/`. Mídia com `approved: false` só aparece no dev.
-- Sem JS o conteúdo precisa continuar completo: entradas e cenas só escondem coisas com `html.js`.
-- Animar só `transform` e `opacity`. Respeitar `prefers-reduced-motion`. Nada de scroll-jacking.
+- `portfolio-v2/`: o site definitivo, em preto e branco (Astro, `npm run dev` na porta 4322). Rode os comandos npm dentro da pasta. Contexto em `portfolio-v2/PRODUCT.md`.
+- `portfolio-v1/`: o site anterior, só como arquivo. Não mexer.
+- `vercel.json` (raiz), `.github/workflows/ci.yml` e `.github/dependabot.yml` apontam para a v2.
+- A abertura aparece só na primeira visita; `?abertura=1` mostra sempre, para conferir.
 - O projeto Aceno vem de um repositório privado: nunca publicar link, nome do repositório nem código dele.
