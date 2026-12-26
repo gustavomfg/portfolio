@@ -4,5 +4,5 @@
 - O site anterior (v1) foi removido e está no histórico do Git, no commit `252a63b`.
 - Um commit por assunto, pequeno.
 - `vercel.json` (raiz), `.github/workflows/ci.yml` e `.github/dependabot.yml` apontam para `portfolio-v2/`.
-- A abertura aparece só na primeira visita; `?abertura=1` mostra sempre, para conferir.
+- A abertura aparece em toda visita, também ao recarregar; só não aparece com movimento reduzido ou num link direto para uma seção (`#projetos`).
 - O projeto Aceno vem de um repositório privado: nunca publicar link, nome do repositório nem código dele.
