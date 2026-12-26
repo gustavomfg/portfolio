@@ -45,8 +45,8 @@ O recrutador abre o link vindo do currículo, do LinkedIn ou de uma candidatura,
 
 ## Evidence on Hand
 
-- Capturas e vídeos em `src/assets/` (Lume, Limiar e Eco); o acervo completo está em `../portfolio-v1/assets/capturas/`.
-- Trechos reais de código em `../portfolio-v1/src/content/code.ts`.
+- Capturas e vídeos em `src/assets/` (Lume, Limiar e Eco); o acervo completo da versão anterior está no histórico do Git (`252a63b`, em `portfolio-v1/assets/capturas/`).
+- Trechos reais de código no mesmo commit, em `portfolio-v1/src/content/code.ts`.
 - Release Lume `lume-v0.2.0`: pré-lançamento de 23/12/2026, com instaladores para Linux, Windows e macOS.
 - Currículo em `public/curriculo-gustavo-maquias.pdf`.
 - Certificação: Fundamentos do GitHub, DataCamp, 2026.
