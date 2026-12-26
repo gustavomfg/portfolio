@@ -34,11 +34,8 @@ dist/
 # skills:end
 skills-lock.json
 
-# Impeccable (instalado com npx impeccable install)
-/.claude/skills/impeccable
-/.claude/agents/impeccable-*
+# configurações locais do Claude Code
 /.claude/settings.local.json
-/.claude/impeccable-home
 
 # worktrees dos agentes do Claude Code
 /.claude/worktrees
