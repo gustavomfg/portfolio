@@ -90,20 +90,21 @@ export const projects: readonly Project[] = [
     repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/Limiar" },
   },
   {
-    // fonte: ~/Documentos/Eco (README.md, pom.xml, src/, testes/)
+    // fonte: ~/Documentos/Eco (README.md, pom.xml, src/, ensaios/)
     id: "eco",
     name: "Eco",
-    kicker: "Um agente de IA que mora no meu computador.",
-    title: "Cada comando roda isolado.",
+    kicker: "Um quadro infinito para estudos e projetos.",
+    title: "Cada cartão é um arquivo.",
     lede:
-      "O Eco conversa comigo, lembra do que falamos e pode mexer no meu Linux: abrir apps, ler arquivos, rodar comandos. Mas só age depois que eu permito, e cada ação roda isolada.",
-    status: "É um protótipo, em desenvolvimento.",
-    stack: ["Java 27", "Maven", "SQLite", "Quickshell", "bubblewrap"],
+      "Escrevo em cartões, desenho e ligo as ideias com setas. Depois seleciono alguns cartões e pergunto à IA sobre eles, e cada trecho que ela cita é conferido no texto.",
+    status:
+      "Versão 0.1.0, em desenvolvimento. Antes o Eco era um agente de IA; em dezembro de 2026 recomecei como quadro, e o código antigo está na tag eco-agente.",
+    stack: ["Java 27", "JavaFX", "Maven", "API do Gemini"],
     points: [
-      "Ele lembra do que falamos. A cada 8 mensagens, a conversa vira memórias curtas, guardadas em SQLite.",
-      "De tempos em tempos ele reescreve o que pensa. Cada versão fica salva e pode ser revertida.",
-      "Os comandos não veem minhas credenciais. Rodam com bubblewrap e Landlock, e as conexões TCP só saem pelas portas 80, 443 e 53.",
-      "Escrevi um script que tenta fugir da jaula e ler o token da interface. O teste falha se ele conseguir.",
+      "Meus textos não ficam presos no app. Cada cartão é um arquivo Markdown numa pasta comum, e os desenhos ficam em SVG.",
+      "A IA só recebe o que eu selecionei. Se um trecho citado não existe no cartão, aquela parte da resposta aparece como “sem fonte”.",
+      "Cada quadro pode ir para um repositório privado no GitHub. Se ele mudou nos dois lugares, a outra versão vem como um quadro separado.",
+      "As chaves ficam no cofre de senhas do sistema. Os testes rodam sem abrir janela e sem tocar nos meus quadros.",
     ],
     repo: { label: "Ver o código no GitHub", href: "https://github.com/gustavomfg/Eco" },
   },
@@ -128,25 +129,36 @@ export const projects: readonly Project[] = [
 export const heroProof: Readonly<Record<string, string>> = {
   lume: "Versão 0.2.0 em pré-lançamento, com instaladores para Linux, Windows e macOS.",
   limiar: "Versão 1.0. Uso todo dia.",
-  eco: "Protótipo em desenvolvimento. Cada comando roda isolado.",
+  eco: "Versão 0.1.0, em desenvolvimento. Cada cartão é um arquivo Markdown.",
   aceno: "Protótipo que roda só no meu computador. O código é privado.",
 };
 
 /** O projeto que o índice do topo marca como destaque (o mesmo capítulo `featured` da página). */
 export const heroFeatured = { id: "eco", label: "em destaque" } as const;
 
-/** Passos do pedido de permissão do Eco (tools/Gate.java e interface/Hud.qml). */
+/** Os três passos do Eco, um por captura (docs/ do repositório do Eco). */
 export const ecoFlow = [
-  { step: "Pedido", text: "O agente diz o que quer fazer e por quê." },
-  { step: "Botões travados", text: "Os botões ficam apagados por 0,8 s, para nada digitado sem querer decidir por mim." },
-  { step: "Comando exato", text: "O cartão mostra o comando completo e o que ele pode acessar." },
-  { step: "Decisão", text: "Permitir ou Negar, só com o mouse. Sem resposta em 60 s, é negado." },
+  {
+    step: "Escrever",
+    text: "Dois cliques criam um cartão. Dá para desenhar e escrever solto em volta dele.",
+    alt: "Eco no tema escuro: cartões sobre fotossíntese, um sol desenhado à mão e uma fórmula dentro de um retângulo.",
+  },
+  {
+    step: "Ligar",
+    text: "A seta gruda no cartão e acompanha quando ele se move.",
+    alt: "O mesmo quadro no tema claro: setas ligam o cartão Fotossíntese aos cartões Fase clara e Ciclo de Calvin.",
+  },
+  {
+    step: "Perguntar",
+    text: "O painel mostra o que vai ser enviado e, na resposta, o trecho de onde saiu cada parte. A resposta da imagem é um exemplo.",
+    alt: "Painel da IA ao lado do quadro: dois cartões selecionados, a pergunta “Como as duas fases se ligam?” e uma resposta de exemplo com o trecho de cada cartão.",
+  },
 ] as const;
 
 export const about = {
   title: "Sobre mim",
   paragraphs: [
-    "Aprendo construindo coisas que eu mesmo uso: a tela de login do meu Linux, o agente que conversa comigo, o app onde reviso código. Gosto de entender como o sistema funciona por baixo e de deixar tudo testado.",
+    "Aprendo construindo coisas que eu mesmo uso: a tela de login do meu Linux, o app onde reviso código. Gosto de entender como o sistema funciona por baixo e de deixar tudo testado.",
   ],
   facts: [
     { label: "Formação", value: "ADS na UniFil, de 2025 a 2028" },
