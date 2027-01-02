@@ -124,7 +124,7 @@ main:focus { outline: none; }
 .eco-head .giant { padding-inline: 0; }
 .eco-stage { display: none; }
 .eco-inline { width: 100%; margin-bottom: 1rem; }
-.eco-inline, .eco-stage img { filter: grayscale(1) brightness(1.7) contrast(1.05); }
+.eco-inline, .eco-stage img { filter: grayscale(1); }
 .eco-step { padding-block: 1.5rem; }
 .eco-step h4 { font-size: clamp(1.75rem, 2.6vw, 2.75rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.6rem; }
 .eco-step p { max-width: 24em; }
@@ -180,7 +180,7 @@ main:focus { outline: none; }
   .eco-flow { margin-block: clamp(3rem, 6vw, 6rem); }
   .eco-steps { grid-column: 9 / -1; grid-row: 1; }
   .js .eco-inline { display: none; }
-  .js .eco-stage { display: block; grid-column: 1 / span 8; grid-row: 1; position: sticky; top: calc(50vh - 20vw); align-self: start; aspect-ratio: 1200 / 760; }
+  .js .eco-stage { display: block; grid-column: 1 / span 8; grid-row: 1; position: sticky; top: calc(50vh - 21vw); align-self: start; aspect-ratio: 3 / 2; }
   .eco-stage img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; }
   .eco-stage img.is-on { opacity: 1; }
   .js .eco-step { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; color: var(--quiet); transition: color 0.35s; }

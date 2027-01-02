@@ -19,7 +19,7 @@ Sucesso é o visitante agir: mandar e-mail, chamar no LinkedIn, baixar o curríc
 
 ## Positioning
 
-Sem experiência formal, a prova são projetos que ele usa de verdade no próprio computador (a tela de login do Linux, o app de revisão de código, o agente), mostrados com código, terminal e capturas reais, e com o estado honesto de cada um (protótipo, pré-lançamento, versão 1.0).
+Sem experiência formal, a prova são projetos que ele usa de verdade no próprio computador (a tela de login do Linux, o app de revisão de código), mostrados com código, terminal e capturas reais, e com o estado honesto de cada um (protótipo, pré-lançamento, versão 1.0).
 
 ## Operating Context
 

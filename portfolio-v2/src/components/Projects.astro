@@ -8,10 +8,9 @@ import lumePoster from "../assets/lume/lume-chat-poster.webp";
 import limiarMp4 from "../assets/limiar/limiar-transicao.mp4?url";
 import limiarWebm from "../assets/limiar/limiar-transicao.webm?url";
 import limiarPoster from "../assets/limiar/limiar-transicao-poster.webp";
-import passo1 from "../assets/eco/eco-passo-1.webp";
-import passo2 from "../assets/eco/eco-passo-2.webp";
-import passo3 from "../assets/eco/eco-passo-3.webp";
-import passo4 from "../assets/eco/eco-passo-4.webp";
+import ecoQuadro from "../assets/eco/eco-quadro.webp";
+import ecoSetas from "../assets/eco/eco-setas.webp";
+import ecoPerguntar from "../assets/eco/eco-perguntar.webp";
 import { ecoFlow, projects, type Project } from "../content/site";
 
 const get = (id: string): Project => {
@@ -23,7 +22,7 @@ const lume = get("lume");
 const limiar = get("limiar");
 const eco = get("eco");
 const aceno = get("aceno");
-const shots = [passo1, passo2, passo3, passo4];
+const shots = [ecoQuadro, ecoSetas, ecoPerguntar];
 ---
 <div id="projetos">
   <section class="lume black" id="lume" aria-labelledby="t-lume">
@@ -82,7 +81,7 @@ const shots = [passo1, passo2, passo3, passo4];
       <ol class="eco-steps">
         {ecoFlow.map((s, i) => (
           <li class:list={["eco-step", { "is-on": i === 0 }]}>
-            <Image class="eco-inline" src={shots[i] ?? passo1} alt={`HUD do Eco, passo “${s.step}”.`} widths={[600, 1200]} sizes="100vw" />
+            <Image class="eco-inline" src={shots[i] ?? ecoQuadro} alt={s.alt} widths={[600, 1200]} sizes="100vw" />
             <h4>{s.step}</h4>
             <p>{s.text}</p>
           </li>
